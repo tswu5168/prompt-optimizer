@@ -4,6 +4,7 @@ import { createI18n } from "vue-i18n";
 import zhCN from "../i18n/locales/zh-CN";
 import zhTW from "../i18n/locales/zh-TW";
 import enUS from "../i18n/locales/en-US";
+import jaJP from "../i18n/locales/ja-JP";
 import {
   getPreference,
   setPreference,
@@ -11,10 +12,11 @@ import {
 import { UI_SETTINGS_KEYS } from "@prompt-optimizer/core";
 import type { AppServices } from "../types/services";
 
-export type SupportedLocale = "zh-CN" | "zh-TW" | "en-US";
+export type SupportedLocale = "zh-CN" | "zh-TW" | "en-US" | "ja-JP";
 
 export const DEFAULT_LOCALE: SupportedLocale = "en-US";
-export const SUPPORTED_LOCALES: SupportedLocale[] = ["zh-CN", "zh-TW", "en-US"];
+// Simon Synapse: the site offers Traditional Chinese, English and Japanese.
+export const SUPPORTED_LOCALES: SupportedLocale[] = ["zh-TW", "en-US", "ja-JP"];
 
 function normalizeLocaleCandidate(
   locale: string | null | undefined,
@@ -34,17 +36,13 @@ function normalizeLocaleCandidate(
     return 'en-US';
   }
 
-  if (lower === 'zh' || lower.startsWith('zh-')) {
-    if (
-      lower.includes('hant') ||
-      lower.startsWith('zh-tw') ||
-      lower.startsWith('zh-hk') ||
-      lower.startsWith('zh-mo')
-    ) {
-      return 'zh-TW';
-    }
+  if (lower === 'ja' || lower.startsWith('ja-')) {
+    return 'ja-JP';
+  }
 
-    return 'zh-CN';
+  // Simon Synapse: every Chinese variant uses Traditional Chinese (Taiwan).
+  if (lower === 'zh' || lower.startsWith('zh-')) {
+    return 'zh-TW';
   }
 
   return null;
@@ -102,12 +100,14 @@ const i18n = createI18n({
   fallbackLocale: {
     "zh-TW": ["zh-CN", "en-US"],
     "zh-CN": ["en-US"],
+    "ja-JP": ["en-US"],
     default: ["en-US"],
   },
   messages: {
     "zh-CN": zhCN,
     "zh-TW": zhTW,
     "en-US": enUS,
+    "ja-JP": jaJP,
   },
 });
 

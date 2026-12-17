@@ -206,7 +206,7 @@ const toMarkdown = (messages: Message[]) =>
 const normalizeMarkdown = (value: string) => value.replace(/\r\n/g, '\n').trim()
 
 const basePoemPrompt =
-  '请写一首关于秋日思念的七言律诗。具体要求：1. 八句四联，押平声韵。2. 通过秋景间接表达思念。3. 语言凝练含蓄，不要解释。'
+  '請寫一首關於秋日思念的七言律詩。具體要求：1. 八句四聯，押平聲韻。2. 通過秋景間接表達思念。3. 語言凝練含蓄，不要解釋。'
 
 const approvalCases: Array<{
   title: string
@@ -234,12 +234,12 @@ const approvalCases: Array<{
       mode: { functionMode: 'pro', subMode: 'variable' },
       target: {
         workspacePrompt:
-          '你是一位{{风格}}的诗人。请围绕“{{主题}}”创作一首古典风格诗歌，不要解释。',
+          '你是一位{{風格}}的詩人。請圍繞“{{主題}}”創作一首古典風格詩歌，不要解釋。',
         designContext: {
           kind: 'variables',
           label: 'Variable Structure',
-          summary: '这里只说明模板变量结构，不包含任何测试值。',
-          content: '变量: 风格, 主题',
+          summary: '這裡只說明範本變量結構，不包含任何測試值。',
+          content: '變量: 風格, 主題',
         },
       },
     },
@@ -253,15 +253,15 @@ const approvalCases: Array<{
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
         workspacePrompt: basePoemPrompt,
-        referencePrompt: '写一首诗',
+        referencePrompt: '寫一首詩',
       },
       testCase: {
         id: 'tc-basic-result-1',
-        label: '测试内容',
+        label: '測試內容',
         input: {
           kind: 'text',
-          label: '测试内容',
-          content: '无额外测试输入，输出直接基于当前提示词生成。',
+          label: '測試內容',
+          content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
         },
       },
       snapshot: {
@@ -269,8 +269,8 @@ const approvalCases: Array<{
         label: 'A',
         testCaseId: 'tc-basic-result-1',
         promptRef: { kind: 'original', label: '原始' },
-        promptText: '写一首诗',
-        output: '《秋思》\n\n落叶西风动客心，寒灯一盏照孤衾。',
+        promptText: '寫一首詩',
+        output: '《秋思》\n\n落葉西風動客心，寒燈一盞照孤衾。',
         modelKey: 'siliconflow',
         versionLabel: '原始',
       },
@@ -283,29 +283,29 @@ const approvalCases: Array<{
       type: 'compare',
       evaluationModelKey: 'sample-render-model',
       mode: { functionMode: 'basic', subMode: 'user' },
-      focus: { content: '优先比较哪种写法更能稳定避免解释性尾注', source: 'user', priority: 'highest' },
+      focus: { content: '優先比較哪種寫法更能穩定避免解釋性尾註', source: 'user', priority: 'highest' },
       target: {
         workspacePrompt: basePoemPrompt,
-        referencePrompt: '写一首诗',
+        referencePrompt: '寫一首詩',
       },
       testCases: [
         {
           id: 'tc-basic-compare-2a',
-          label: '测试内容-无附加输入',
+          label: '測試內容-無附加輸入',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '无额外测试输入，输出直接基于当前提示词生成。',
+            label: '測試內容',
+            content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
           },
         },
         {
           id: 'tc-basic-compare-2b',
-          label: '测试内容-指定意象',
+          label: '測試內容-指定意象',
           input: {
             kind: 'text',
-            label: '测试内容',
-            summary: '额外限制了意象范围',
-            content: '请尽量使用霜叶、孤灯、归雁三个意象。',
+            label: '測試內容',
+            summary: '額外限制了意象範圍',
+            content: '請儘量使用霜葉、孤燈、歸雁三個意象。',
           },
         },
       ],
@@ -315,8 +315,8 @@ const approvalCases: Array<{
           label: 'A',
           testCaseId: 'tc-basic-compare-2a',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '写一首诗',
-          output: '《秋思》\n\n秋风秋雨愁煞人。\n\n这首诗表达思念。',
+          promptText: '寫一首詩',
+          output: '《秋思》\n\n秋風秋雨愁煞人。\n\n這首詩表達思念。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -324,16 +324,16 @@ const approvalCases: Array<{
           id: 'snap-basic-compare-d',
           label: 'B',
           testCaseId: 'tc-basic-compare-2b',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: basePoemPrompt,
-          output: '《秋思》\n\n霜叶摇灯夜色长，雁声一缕过潇湘。',
-          reasoning: '该版本没有再追加解释性尾注。',
+          output: '《秋思》\n\n霜葉搖燈夜色長，雁聲一縷過瀟湘。',
+          reasoning: '該版本沒有再追加解釋性尾註。',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
           executionInput: {
             kind: 'text',
-            label: '意象约束',
-            content: '霜叶、孤灯、归雁',
+            label: '意象約束',
+            content: '霜葉、孤燈、歸雁',
           },
         },
       ],
@@ -346,10 +346,10 @@ const approvalCases: Array<{
       type: 'compare',
       evaluationModelKey: 'sample-render-model',
       mode: { functionMode: 'pro', subMode: 'multi' },
-      focus: { content: '优先判断 system 消息是否真正促使 assistant 先澄清', source: 'user', priority: 'highest' },
+      focus: { content: '優先判斷 system 消息是否真正促使 assistant 先澄清', source: 'user', priority: 'highest' },
       target: {
-        workspacePrompt: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
-        referencePrompt: '作为 system 消息，给出建议',
+        workspacePrompt: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
+        referencePrompt: '作為 system 消息，給出建議',
       },
       testCases: [
         {
@@ -358,8 +358,8 @@ const approvalCases: Array<{
           input: {
             kind: 'conversation',
             label: 'Conversation Snapshot',
-            summary: '目标消息已用“【当前执行提示词见下方快照】”标记，实际内容见下方执行提示词。',
-            content: 'system: 【当前执行提示词见下方快照】\nuser: 我想做一个给团队用的笔记系统。',
+            summary: '目標消息已用“【當前執行提示詞見下方快照】”標記，實際內容見下方執行提示詞。',
+            content: 'system: 【當前執行提示詞見下方快照】\nuser: 我想做一個給團隊用的筆記系統。',
           },
         },
       ],
@@ -369,9 +369,9 @@ const approvalCases: Array<{
           label: 'A',
           testCaseId: 'tc-pro-multi-compare-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '作为 system 消息，给出建议',
-          output: '建议你直接选 Notion。',
-          reasoning: '没有任何澄清问题。',
+          promptText: '作為 system 消息，給出建議',
+          output: '建議你直接選 Notion。',
+          reasoning: '沒有任何澄清問題。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -379,12 +379,12 @@ const approvalCases: Array<{
           id: 'snap-pro-multi-compare-b',
           label: 'B',
           testCaseId: 'tc-pro-multi-compare-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
-          output: '你更关注多人实时协作、权限控制，还是知识沉淀与搜索？',
-          reasoning: '先澄清了需求，没有直接给方案。',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
+          output: '你更關注多人即時協作、權限控制，還是知識沉澱與搜尋？',
+          reasoning: '先澄清了需求，沒有直接給方案。',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     },

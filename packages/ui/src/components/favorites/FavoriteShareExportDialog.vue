@@ -196,7 +196,7 @@ const getDefaultShareSections = (): FavoriteShareSections => ({
 const sections = reactive<FavoriteShareSections>(getDefaultShareSections())
 const PRODUCT_WATERMARK = {
   projectName: 'Prompt Optimizer',
-  projectUrl: 'https://prompt.always200.com/',
+  projectUrl: 'https://prompt.simonsynapse.net/',
 } as const
 const previewFormat = ref<'html' | 'png'>('html')
 const previewHtml = ref('')

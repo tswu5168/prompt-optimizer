@@ -46,27 +46,27 @@ Rewrite Payload (JSON):
 {{{rewritePayloadJson}}}`;
   }
 
-  return `请只根据下面这份 JSON payload，把当前工作区${subject.subjectLabel}直接重写成一个完整的新版本。
+  return `請只根據下面這份 JSON payload，把當前工作區${subject.subjectLabel}直接重寫成一個完整的新版本。
 
 要求：
-1. "sourcePrompts.workspacePrompt" 是你必须基于其进行重写的 source of truth，不是让你从零另写一份题目相近的新 prompt。
-2. 保留原提示词的核心目标、硬约束、必要边界、变量名、字段名、schema、角色结构和输出协议，除非评估明确表明这些内容本身有问题。
-3. 如果 source prompt 里已经写了明确的 JSON 键名、XML 标签、占位符、枚举值或“只能输出某种结构”的规则，默认必须保留，不能擅自改名、改结构或扩写协议。
-4. 如果压缩评估明确指出当前提示词发生了回退、contract 漂移、字段/schema 漂移或不被支持的协议改动，就不要继续保留这些坏改动，而要主动修复它们；如果给了 "sourcePrompts.referencePrompt"，优先把它当作恢复 contract 的锚点。
-5. 优先吸收可复用、跨输入也应成立的改进，不要为了当前样例、当前输出细节或一次性现象过拟合。
-6. 如果某条建议明显依赖当前样例，应主动将其泛化、弱化或舍弃。
-7. 不要自行发明新的测试证据，只能基于下面这份压缩评估结论来改写。
-8. 优先做“最小但完整”的重写，在保留原 contract 的前提下提升质量，而不是整套改写。
-9. 只输出提示词正文，不要把结果包装成 JSON、YAML、XML、"role/content" 对象、消息数组或代码块。
-10. 只输出重写后的完整提示词，不要额外解释。
-11. "sourcePrompts" 里的字符串就是原始提示词正文；即使里面包含 Markdown、code fence、列表或标题，也都属于正文，不代表你应该输出相同包装结构。
-12. 如果 compare 相关条目之间有重叠，优先相信聚合焦点结论和停止信号，再参考较底层的证据摘录。
-13. 在动手改写前，先看 "compressedEvaluation.rewriteGuidance.recommendation"。
-14. 如果 recommendation 是 "skip"，就原样输出 "sourcePrompts.workspacePrompt"，不要做任何改写。
-15. 如果 recommendation 是 "minor-rewrite"，只能做证据明确支持的最小修补，并且必须保持原 contract 与整体结构稳定。
-16. 只有 recommendation 是 "rewrite" 时，才允许做更实质性的重写。
-17. 在决定改哪里之前，先看 "compressedEvaluation.rewriteGuidance.priorityMoves"，把这些动作当作最高优先级的改写议程。
-18. 如果 priorityMoves 里出现“决策稳定性”相关动作，就应优先补充核心结论字段的判定标准、tie-break 规则或保守默认规则，而不是只加强输出格式。
+1. "sourcePrompts.workspacePrompt" 是你必須基於其進行重寫的 source of truth，不是讓你從零另寫一份題目相近的新 prompt。
+2. 保留原提示詞的核心目標、硬約束、必要邊界、變量名、字段名、schema、角色結構和輸出協議，除非評估明確表明這些內容本身有問題。
+3. 如果 source prompt 裡已經寫了明確的 JSON 鍵名、XML 標籤、佔位符、枚舉值或“只能輸出某種結構”的規則，預設必須保留，不能擅自改名、改結構或擴寫協議。
+4. 如果壓縮評估明確指出當前提示詞發生了回退、contract 漂移、字段/schema 漂移或不被支援的協議改動，就不要繼續保留這些壞改動，而要主動修復它們；如果給了 "sourcePrompts.referencePrompt"，優先把它當作恢復 contract 的錨點。
+5. 優先吸收可複用、跨輸入也應成立的改進，不要為了當前樣例、當前輸出細節或一次性現象過擬合。
+6. 如果某條建議明顯依賴當前樣例，應主動將其泛化、弱化或捨棄。
+7. 不要自行發明新的測試證據，只能基於下面這份壓縮評估結論來改寫。
+8. 優先做“最小但完整”的重寫，在保留原 contract 的前提下提升質量，而不是整套改寫。
+9. 只輸出提示詞正文，不要把結果包裝成 JSON、YAML、XML、"role/content" 對象、消息數組或程式碼塊。
+10. 只輸出重寫後的完整提示詞，不要額外解釋。
+11. "sourcePrompts" 裡的字符串就是原始提示詞正文；即使裡面包含 Markdown、code fence、列表或標題，也都屬於正文，不代表你應該輸出相同包裝結構。
+12. 如果 compare 相關條目之間有重疊，優先相信聚合焦點結論和停止訊號，再參考較底層的證據摘錄。
+13. 在動手改寫前，先看 "compressedEvaluation.rewriteGuidance.recommendation"。
+14. 如果 recommendation 是 "skip"，就原樣輸出 "sourcePrompts.workspacePrompt"，不要做任何改寫。
+15. 如果 recommendation 是 "minor-rewrite"，只能做證據明確支援的最小修補，並且必須保持原 contract 與整體結構穩定。
+16. 只有 recommendation 是 "rewrite" 時，才允許做更實質性的重寫。
+17. 在決定改哪裡之前，先看 "compressedEvaluation.rewriteGuidance.priorityMoves"，把這些動作當作最高優先級的改寫議程。
+18. 如果 priorityMoves 裡出現“決策穩定性”相關動作，就應優先補充核心結論字段的判定標準、tie-break 規則或保守預設規則，而不是隻加強輸出格式。
 
 Rewrite Payload (JSON):
 {{{rewritePayloadJson}}}`;

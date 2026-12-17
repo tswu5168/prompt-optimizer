@@ -122,10 +122,10 @@ class CapturingEvaluationLLM implements ILLMService {
       score: {
         overall: 80,
         dimensions: [
-          { key: 'goalAchievement', label: '目标达成度', score: 80 },
-          { key: 'outputQuality', label: '输出质量', score: 80 },
-          { key: 'constraintCompliance', label: '约束符合度', score: 80 },
-          { key: 'promptEffectiveness', label: '提示词引导有效性', score: 80 },
+          { key: 'goalAchievement', label: '目標達成度', score: 80 },
+          { key: 'outputQuality', label: '輸出質量', score: 80 },
+          { key: 'constraintCompliance', label: '約束符合度', score: 80 },
+          { key: 'promptEffectiveness', label: '提示詞引導有效性', score: 80 },
         ],
       },
       improvements: [],
@@ -236,16 +236,16 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗，要求格律工整、婉约含蓄。',
-        referencePrompt: '写一首诗',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩，要求格律工整、婉約含蓄。',
+        referencePrompt: '寫一首詩',
       },
       testCase: {
         id: 'tc-1',
-        label: '测试内容',
+        label: '測試內容',
         input: {
           kind: 'text',
-          label: '测试内容',
-          content: '无额外测试输入，输出直接基于当前提示词生成。',
+          label: '測試內容',
+          content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
         },
       },
       snapshot: {
@@ -253,7 +253,7 @@ describe('Result/compare evaluation evidence behavior', () => {
         label: 'A',
         testCaseId: 'tc-1',
         promptRef: { kind: 'original', label: '原始' },
-        promptText: '写一首诗',
+        promptText: '寫一首詩',
         output: '《秋思》……',
         modelKey: 'siliconflow',
         versionLabel: '原始',
@@ -263,13 +263,13 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).not.toContain('## 当前工作区用户提示词')
-    expect(promptText).not.toContain('## 参考提示词')
-    expect(promptText).toContain('评估执行快照中该执行提示词本身的表现')
-    expect(promptText).toContain('## 执行快照 A')
-    expect(promptText).toContain('### 执行快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "写一首诗"')
-    expect(promptText).toContain('写一首诗')
+    expect(promptText).not.toContain('## 當前工作區使用者提示詞')
+    expect(promptText).not.toContain('## 參考提示詞')
+    expect(promptText).toContain('評估執行快照中該執行提示詞本身的表現')
+    expect(promptText).toContain('## 執行快照 A')
+    expect(promptText).toContain('### 執行快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "寫一首詩"')
+    expect(promptText).toContain('寫一首詩')
     expect(promptText).not.toContain('patchPlan')
   })
 
@@ -281,39 +281,39 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗。3. 不要解释。',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩。3. 不要解釋。',
       },
       testCase: {
         id: 'tc-result-priority-1',
-        label: '测试内容',
+        label: '測試內容',
         input: {
           kind: 'text',
-          label: '测试内容',
-          content: '无额外测试输入，输出直接基于当前提示词生成。',
+          label: '測試內容',
+          content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
         },
       },
       snapshot: {
         id: 'snap-result-priority-a',
         label: 'A',
         testCaseId: 'tc-result-priority-1',
-        promptRef: { kind: 'workspace', label: '工作区' },
-        promptText: '请写一首关于秋日思念的七言律诗，不要解释。',
-        output: '《秋思》\n\n霜叶摇灯夜色长。\n\n说明：这首诗表达了思念。',
+        promptRef: { kind: 'workspace', label: '工作區' },
+        promptText: '請寫一首關於秋日思念的七言律詩，不要解釋。',
+        output: '《秋思》\n\n霜葉搖燈夜色長。\n\n說明：這首詩表達了思念。',
         modelKey: 'dashscope',
-        versionLabel: '工作区',
+        versionLabel: '工作區',
       },
     }
 
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('如果快照里已经出现某条明确指令被违反')
-    expect(promptText).toContain('输出边界滑移')
-    expect(promptText).toContain('追加了解释、尾注、说明或元评论')
-    expect(promptText).toContain('不要让内容质量掩盖明显的执行滑移')
-    expect(promptText).toContain('constraintCompliance 必须被实质拉低')
-    expect(promptText).toContain('先识别当前最高优先级的“被违反指令”或“输出边界滑移”')
-    expect(promptText).toContain('第一条 improvement 必须先处理它')
+    expect(promptText).toContain('如果快照裡已經出現某條明確指令被違反')
+    expect(promptText).toContain('輸出邊界滑移')
+    expect(promptText).toContain('追加了解釋、尾註、說明或元評論')
+    expect(promptText).toContain('不要讓內容質量掩蓋明顯的執行滑移')
+    expect(promptText).toContain('constraintCompliance 必須被實質拉低')
+    expect(promptText).toContain('先識別當前最高優先級的“被違反指令”或“輸出邊界滑移”')
+    expect(promptText).toContain('第一條 improvement 必須先處理它')
   })
 
   it('compare evaluation only uses shared inputs and snapshots as evidence', async () => {
@@ -324,17 +324,17 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗，要求格律工整、婉约含蓄。',
-        referencePrompt: '写一首诗',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩，要求格律工整、婉約含蓄。',
+        referencePrompt: '寫一首詩',
       },
       testCases: [
         {
           id: 'tc-1',
-          label: '测试内容',
+          label: '測試內容',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '无额外测试输入，输出直接基于当前提示词生成。',
+            label: '測試內容',
+            content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
           },
         },
       ],
@@ -344,8 +344,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '写一首诗',
-          output: '输出 A',
+          promptText: '寫一首詩',
+          output: '輸出 A',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -354,8 +354,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'B',
           testCaseId: 'tc-1',
           promptRef: { kind: 'version', version: 2, label: 'v2' },
-          promptText: '写一首秋思诗，注意格律。',
-          output: '输出 B',
+          promptText: '寫一首秋思詩，注意格律。',
+          output: '輸出 B',
           modelKey: 'deepseek',
           versionLabel: 'v2',
         },
@@ -365,14 +365,14 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).not.toContain('## 当前工作区用户提示词')
-    expect(promptText).not.toContain('## 参考提示词')
-    expect(promptText).toContain('## 公共测试用例（1）')
-    expect(promptText).toContain('## 执行快照（2）')
+    expect(promptText).not.toContain('## 當前工作區使用者提示詞')
+    expect(promptText).not.toContain('## 參考提示詞')
+    expect(promptText).toContain('## 公共測試用例（1）')
+    expect(promptText).toContain('## 執行快照（2）')
     expect(promptText).toContain('### 快照 A')
     expect(promptText).toContain('### 快照 B')
-    expect(promptText).toContain('写一首诗')
-    expect(promptText).toContain('写一首秋思诗，注意格律。')
+    expect(promptText).toContain('寫一首詩')
+    expect(promptText).toContain('寫一首秋思詩，注意格律。')
     expect(promptText).not.toContain('patchPlan')
   })
 
@@ -384,39 +384,39 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'pro', subMode: 'variable' },
       target: {
-        workspacePrompt: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
+        workspacePrompt: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
       },
       testCase: {
         id: 'tc-var-1',
-        label: '变量输入',
+        label: '變量輸入',
         input: {
           kind: 'variables',
-          label: '变量输入',
-          content: '风格=中文古典\n主题=程序员加班',
+          label: '變量輸入',
+          content: '風格=中文古典\n主題=程序員加班',
         },
       },
       snapshot: {
         id: 'snap-var-a',
         label: 'A',
         testCaseId: 'tc-var-1',
-        promptRef: { kind: 'workspace', label: '工作区' },
-        promptText: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
-        output: '《夜半敲键》……',
+        promptRef: { kind: 'workspace', label: '工作區' },
+        promptText: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
+        output: '《夜半敲鍵》……',
         modelKey: 'dashscope',
-        versionLabel: '工作区',
+        versionLabel: '工作區',
       },
     }
 
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('## 测试用例输入（变量输入')
-    expect(promptText).toContain('"content": "风格=中文古典\\n主题=程序员加班"')
-    expect(promptText).toContain('### 执行快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。"')
-    expect(promptText).toContain('你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。')
+    expect(promptText).toContain('## 測試用例輸入（變量輸入')
+    expect(promptText).toContain('"content": "風格=中文古典\\n主題=程序員加班"')
+    expect(promptText).toContain('### 執行快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。"')
+    expect(promptText).toContain('你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。')
     expect(promptText).toContain('"executionInput": null')
-    expect(promptText).not.toContain('中文古典的诗人')
+    expect(promptText).not.toContain('中文古典的詩人')
   })
 
   it('conversation compare evaluation keeps shared context once and uses a marker for the selected message', async () => {
@@ -427,7 +427,7 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'pro', subMode: 'multi' },
       target: {
-        workspacePrompt: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
+        workspacePrompt: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
       },
       testCases: [
         {
@@ -436,10 +436,10 @@ describe('Result/compare evaluation evidence behavior', () => {
           input: {
             kind: 'conversation',
             label: 'Conversation Snapshot',
-            summary: '目标消息已用“【当前执行提示词见下方快照】”标记，实际内容见下方执行提示词。',
+            summary: '目標消息已用“【當前執行提示詞見下方快照】”標記，實際內容見下方執行提示詞。',
             content: [
-              'system: 【当前执行提示词见下方快照】',
-              'user: 我想做一个给团队用的笔记系统。',
+              'system: 【當前執行提示詞見下方快照】',
+              'user: 我想做一個給團隊用的筆記系統。',
             ].join('\n'),
           },
         },
@@ -450,8 +450,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-conv-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '作为 system 消息，给出建议',
-          output: '建议你直接选 Notion。',
+          promptText: '作為 system 消息，給出建議',
+          output: '建議你直接選 Notion。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -459,11 +459,11 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-conv-b',
           label: 'B',
           testCaseId: 'tc-conv-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
-          output: '你更关注多人实时协作、权限控制，还是知识沉淀与搜索？',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
+          output: '你更關注多人即時協作、權限控制，還是知識沉澱與搜尋？',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     }
@@ -471,13 +471,13 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('## 公共测试用例（1）')
-    expect(promptText).toContain('system: 【当前执行提示词见下方快照】')
-    expect(promptText).toContain('user: 我想做一个给团队用的笔记系统。')
-    expect(promptText).toContain('#### 快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "作为 system 消息，给出建议"')
-    expect(promptText).toContain('作为 system 消息，给出建议')
-    expect(promptText).toContain('作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。')
+    expect(promptText).toContain('## 公共測試用例（1）')
+    expect(promptText).toContain('system: 【當前執行提示詞見下方快照】')
+    expect(promptText).toContain('user: 我想做一個給團隊用的筆記系統。')
+    expect(promptText).toContain('#### 快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "作為 system 消息，給出建議"')
+    expect(promptText).toContain('作為 system 消息，給出建議')
+    expect(promptText).toContain('作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。')
     expect(promptText).toContain('"executionInput": null')
   })
 
@@ -489,40 +489,40 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
-        referencePrompt: '你是一个助手。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
+        referencePrompt: '你是一個助手。',
       },
       testCase: {
         id: 'tc-sys-1',
-        label: '测试内容',
+        label: '測試內容',
         input: {
           kind: 'text',
-          label: '测试内容',
-          content: '用户说：订单超过一周还没发货，我很着急。',
+          label: '測試內容',
+          content: '使用者說：訂單超過一週還沒發貨，我很著急。',
         },
       },
       snapshot: {
         id: 'snap-sys-a',
         label: 'A',
         testCaseId: 'tc-sys-1',
-        promptRef: { kind: 'workspace', label: '工作区' },
-        promptText: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
-        output: '问题类型：物流延迟。建议回复：非常抱歉让您久等，我们会立即帮您核查。',
+        promptRef: { kind: 'workspace', label: '工作區' },
+        promptText: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
+        output: '問題類型：物流延遲。建議回覆：非常抱歉讓您久等，我們會立即幫您核查。',
         modelKey: 'dashscope',
-        versionLabel: '工作区',
+        versionLabel: '工作區',
       },
     }
 
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).not.toContain('## 当前工作区系统提示词')
-    expect(promptText).not.toContain('## 参考提示词')
-    expect(promptText).toContain('## 测试用例输入（测试内容')
-    expect(promptText).toContain('用户说：订单超过一周还没发货，我很着急。')
-    expect(promptText).toContain('### 执行快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "你是一个客服助手。请先判断问题类型，再给出建议回复。"')
-    expect(promptText).toContain('你是一个客服助手。请先判断问题类型，再给出建议回复。')
+    expect(promptText).not.toContain('## 當前工作區系統提示詞')
+    expect(promptText).not.toContain('## 參考提示詞')
+    expect(promptText).toContain('## 測試用例輸入（測試內容')
+    expect(promptText).toContain('使用者說：訂單超過一週還沒發貨，我很著急。')
+    expect(promptText).toContain('### 執行快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "你是一個客服助手。請先判斷問題類型，再給出建議回覆。"')
+    expect(promptText).toContain('你是一個客服助手。請先判斷問題類型，再給出建議回覆。')
     expect(promptText).toContain('"executionInput": null')
   })
 
@@ -534,16 +534,16 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-sys-compare-1',
-          label: '测试内容',
+          label: '測試內容',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -553,7 +553,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-sys-compare-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '你是一个助手。',
+          promptText: '你是一個助手。',
           output: '很抱歉。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
@@ -562,11 +562,11 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-sys-compare-b',
           label: 'B',
           testCaseId: 'tc-sys-compare-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
-          output: '问题类型：物流延迟。建议回复：非常抱歉让您久等，我们会立即帮您核查。',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
+          output: '問題類型：物流延遲。建議回覆：非常抱歉讓您久等，我們會立即幫您核查。',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     }
@@ -574,15 +574,15 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).not.toContain('## 当前工作区系统提示词')
-    expect(promptText).not.toContain('## 参考提示词')
-    expect(promptText).toContain('## 公共测试用例（1）')
-    expect(promptText).toContain('用户说：订单超过一周还没发货，我很着急。')
+    expect(promptText).not.toContain('## 當前工作區系統提示詞')
+    expect(promptText).not.toContain('## 參考提示詞')
+    expect(promptText).toContain('## 公共測試用例（1）')
+    expect(promptText).toContain('使用者說：訂單超過一週還沒發貨，我很著急。')
     expect(promptText).toContain('### 快照 A')
     expect(promptText).toContain('### 快照 B')
-    expect(promptText).toContain('你是一个助手。')
-    expect(promptText).toContain('你是一个客服助手。请先判断问题类型，再给出建议回复。')
-    expect(promptText).not.toContain('#### 额外执行输入')
+    expect(promptText).toContain('你是一個助手。')
+    expect(promptText).toContain('你是一個客服助手。請先判斷問題類型，再給出建議回覆。')
+    expect(promptText).not.toContain('#### 額外執行輸入')
   })
 
   it('compare evaluation renders generic test cases title when snapshots use different inputs', async () => {
@@ -593,26 +593,26 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗，要求格律工整、婉约含蓄。',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩，要求格律工整、婉約含蓄。',
       },
       testCases: [
         {
           id: 'tc-compare-multi-1',
-          label: '测试内容-默认',
+          label: '測試內容-預設',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '无额外测试输入，输出直接基于当前提示词生成。',
+            label: '測試內容',
+            content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
           },
         },
         {
           id: 'tc-compare-multi-2',
-          label: '测试内容-意象约束',
+          label: '測試內容-意象約束',
           input: {
             kind: 'text',
-            label: '测试内容',
-            summary: '额外限制了意象范围',
-            content: '请尽量使用霜叶、孤灯、归雁三个意象。',
+            label: '測試內容',
+            summary: '額外限制了意象範圍',
+            content: '請儘量使用霜葉、孤燈、歸雁三個意象。',
           },
         },
       ],
@@ -622,8 +622,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-compare-multi-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '写一首诗',
-          output: '输出 A',
+          promptText: '寫一首詩',
+          output: '輸出 A',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -631,11 +631,11 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-compare-multi-b',
           label: 'B',
           testCaseId: 'tc-compare-multi-2',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '请写一首关于秋日思念的七言律诗，要求格律工整、婉约含蓄。',
-          output: '输出 B',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '請寫一首關於秋日思念的七言律詩，要求格律工整、婉約含蓄。',
+          output: '輸出 B',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     }
@@ -643,12 +643,12 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('## 测试用例（2）')
-    expect(promptText).not.toContain('## 公共测试用例（2）')
-    expect(promptText).toContain('### 测试用例 测试内容-默认')
-    expect(promptText).toContain('### 测试用例 测试内容-意象约束')
-    expect(promptText).toContain('无额外测试输入，输出直接基于当前提示词生成。')
-    expect(promptText).toContain('请尽量使用霜叶、孤灯、归雁三个意象。')
+    expect(promptText).toContain('## 測試用例（2）')
+    expect(promptText).not.toContain('## 公共測試用例（2）')
+    expect(promptText).toContain('### 測試用例 測試內容-預設')
+    expect(promptText).toContain('### 測試用例 測試內容-意象約束')
+    expect(promptText).toContain('無額外測試輸入，輸出直接基於當前提示詞生成。')
+    expect(promptText).toContain('請儘量使用霜葉、孤燈、歸雁三個意象。')
   })
 
   it('compare evaluation dedupes identical test-case evidence even when test case ids differ', async () => {
@@ -659,7 +659,7 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'pro', subMode: 'multi' },
       target: {
-        workspacePrompt: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
+        workspacePrompt: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
       },
       testCases: [
         {
@@ -668,10 +668,10 @@ describe('Result/compare evaluation evidence behavior', () => {
           input: {
             kind: 'conversation',
             label: 'Conversation Snapshot',
-            summary: '目标消息已用“【当前执行提示词见下方快照】”标记，实际内容见下方执行提示词。',
+            summary: '目標消息已用“【當前執行提示詞見下方快照】”標記，實際內容見下方執行提示詞。',
             content: [
-              'system: 【当前执行提示词见下方快照】',
-              'user: 我想做一个给团队用的笔记系统。',
+              'system: 【當前執行提示詞見下方快照】',
+              'user: 我想做一個給團隊用的筆記系統。',
             ].join('\n'),
           },
         },
@@ -681,10 +681,10 @@ describe('Result/compare evaluation evidence behavior', () => {
           input: {
             kind: 'conversation',
             label: 'Conversation Snapshot',
-            summary: '目标消息已用“【当前执行提示词见下方快照】”标记，实际内容见下方执行提示词。',
+            summary: '目標消息已用“【當前執行提示詞見下方快照】”標記，實際內容見下方執行提示詞。',
             content: [
-              'system: 【当前执行提示词见下方快照】',
-              'user: 我想做一个给团队用的笔记系统。',
+              'system: 【當前執行提示詞見下方快照】',
+              'user: 我想做一個給團隊用的筆記系統。',
             ].join('\n'),
           },
         },
@@ -695,8 +695,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-conv-dup-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '作为 system 消息，给出建议',
-          output: '建议你直接选 Notion。',
+          promptText: '作為 system 消息，給出建議',
+          output: '建議你直接選 Notion。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -704,11 +704,11 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-conv-dup-b',
           label: 'B',
           testCaseId: 'tc-conv-dup-2',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '作为 system 消息，要求 assistant 先澄清用户目标，再给出建议，且不要抢答。',
-          output: '你更关注多人实时协作、权限控制，还是知识沉淀与搜索？',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '作為 system 消息，要求 assistant 先澄清使用者目標，再給出建議，且不要搶答。',
+          output: '你更關注多人即時協作、權限控制，還是知識沉澱與搜尋？',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     }
@@ -716,10 +716,10 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('## 公共测试用例（1）')
-    expect(promptText.match(/### 测试用例 /g)?.length ?? 0).toBe(1)
-    expect(promptText.match(/system: 【当前执行提示词见下方快照】/g)?.length ?? 0).toBe(1)
-    expect(promptText.match(/user: 我想做一个给团队用的笔记系统。/g)?.length ?? 0).toBe(1)
+    expect(promptText).toContain('## 公共測試用例（1）')
+    expect(promptText.match(/### 測試用例 /g)?.length ?? 0).toBe(1)
+    expect(promptText.match(/system: 【當前執行提示詞見下方快照】/g)?.length ?? 0).toBe(1)
+    expect(promptText.match(/user: 我想做一個給團隊用的筆記系統。/g)?.length ?? 0).toBe(1)
   })
 
   it('non-cross-model compare prompt requires improvements to stay anchored to observed snapshot differences', async () => {
@@ -731,16 +731,16 @@ describe('Result/compare evaluation evidence behavior', () => {
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
         workspacePrompt:
-          '你是一个客服助手。请先判断问题类型，再评估风险等级，并用安抚性的语气给出建议回复。输出格式固定为：问题类型、风险等级、建议回复。',
+          '你是一個客服助手。請先判斷問題類型，再評估風險等級，並用安撫性的語氣給出建議回覆。輸出格式固定為：問題類型、風險等級、建議回覆。',
       },
       testCases: [
         {
           id: 'tc-sys-compare-anchor-1',
-          label: '测试内容',
+          label: '測試內容',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -750,8 +750,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-sys-compare-anchor-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '你是一个助手。',
-          output: '请耐心等待。',
+          promptText: '你是一個助手。',
+          output: '請耐心等待。',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -759,13 +759,13 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-sys-compare-anchor-b',
           label: 'B',
           testCaseId: 'tc-sys-compare-anchor-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText:
-            '你是一个客服助手。请先判断问题类型，再评估风险等级，并用安抚性的语气给出建议回复。输出格式固定为：问题类型、风险等级、建议回复。',
+            '你是一個客服助手。請先判斷問題類型，再評估風險等級，並用安撫性的語氣給出建議回覆。輸出格式固定為：問題類型、風險等級、建議回覆。',
           output:
-            '问题类型：物流延迟\n风险等级：中\n建议回复：非常抱歉让您久等了，我们理解您现在很着急，会立刻帮您核查物流进度并优先跟进。',
+            '問題類型：物流延遲\n風險等級：中\n建議回覆：非常抱歉讓您久等了，我們理解您現在很著急，會立刻幫您核查物流進度並優先跟進。',
           modelKey: 'dashscope',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
     }
@@ -773,12 +773,12 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('先解释哪些已观察到的提示词或输出差异真正造成了快照差距')
-    expect(promptText).toContain('improvements 必须从快照之间已观察到的差异中提炼')
-    expect(promptText).toContain('summary 必须直接点名这类已观察到的差异')
-    expect(promptText).toContain('第一条 improvement 必须优先补它')
-    expect(promptText).toContain('先识别最能解释快照差距的那条“已观察到的提示词差异”')
-    expect(promptText).toContain('summary 不能只说哪一列更好')
+    expect(promptText).toContain('先解釋哪些已觀察到的提示詞或輸出差異真正造成了快照差距')
+    expect(promptText).toContain('improvements 必須從快照之間已觀察到的差異中提煉')
+    expect(promptText).toContain('summary 必須直接點名這類已觀察到的差異')
+    expect(promptText).toContain('第一條 improvement 必須優先補它')
+    expect(promptText).toContain('先識別最能解釋快照差距的那條“已觀察到的提示詞差異”')
+    expect(promptText).toContain('summary 不能只說哪一列更好')
   })
 
   it('cross-model compare prompt explicitly requires mapping improvements to the observed misunderstanding', async () => {
@@ -789,16 +789,16 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'pro', subMode: 'variable' },
       target: {
-        workspacePrompt: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
+        workspacePrompt: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
       },
       testCases: [
         {
           id: 'tc-cross-model-1',
-          label: '变量输入',
+          label: '變量輸入',
           input: {
             kind: 'variables',
-            label: '变量输入',
-            content: '风格=中文古典\n主题=程序员加班',
+            label: '變量輸入',
+            content: '風格=中文古典\n主題=程序員加班',
           },
         },
       ],
@@ -808,8 +808,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'A',
           testCaseId: 'tc-cross-model-1',
           promptRef: { kind: 'version', version: 1, label: 'v1' },
-          promptText: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
-          output: '《夜半敲键歌》\n\n残灯照案五更寒。',
+          promptText: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
+          output: '《夜半敲鍵歌》\n\n殘燈照案五更寒。',
           modelKey: 'dashscope',
           versionLabel: 'v1',
         },
@@ -818,8 +818,8 @@ describe('Result/compare evaluation evidence behavior', () => {
           label: 'B',
           testCaseId: 'tc-cross-model-1',
           promptRef: { kind: 'version', version: 1, label: 'v1' },
-          promptText: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
-          output: '《夜半敲键歌》\n\n夜深人静写代码。\n\n说明：表达了加班。',
+          promptText: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
+          output: '《夜半敲鍵歌》\n\n夜深人靜寫程式碼。\n\n說明：表達了加班。',
           modelKey: 'siliconflow',
           versionLabel: 'v1',
         },
@@ -829,14 +829,14 @@ describe('Result/compare evaluation evidence behavior', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('优先解释“同提示词跨模型差异”暴露了该提示词本身的什么问题')
-    expect(promptText).toContain('不要回退成与当前差异无关的泛化写作增强建议')
-    expect(promptText).toContain('improvements 必须先针对该误解点')
-    expect(promptText).toContain('再把每条改进建议映射到该误解点')
-    expect(promptText).toContain('如果快照里已经出现某条明确指令或边界被违反')
-    expect(promptText).toContain('先识别快照里最高优先级的“被违反指令”或“被误解边界”')
-    expect(promptText).toContain('summary 必须直接点名它')
-    expect(promptText).toContain('第一条 improvement 必须先处理它')
+    expect(promptText).toContain('優先解釋“同提示詞跨模型差異”暴露了該提示詞本身的什麼問題')
+    expect(promptText).toContain('不要回退成與當前差異無關的泛化寫作增強建議')
+    expect(promptText).toContain('improvements 必須先針對該誤解點')
+    expect(promptText).toContain('再把每條改進建議映射到該誤解點')
+    expect(promptText).toContain('如果快照裡已經出現某條明確指令或邊界被違反')
+    expect(promptText).toContain('先識別快照裡最高優先級的“被違反指令”或“被誤解邊界”')
+    expect(promptText).toContain('summary 必須直接點名它')
+    expect(promptText).toContain('第一條 improvement 必須先處理它')
   })
 
   it('structured compare runs pairwise judges before synthesis when compare hints provide usable roles', async () => {
@@ -847,16 +847,16 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-structured-1',
-          label: '测试内容',
+          label: '測試內容',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -865,18 +865,18 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-a',
           label: 'A',
           testCaseId: 'tc-structured-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
-          promptText: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
-          output: '问题类型：物流延迟。建议回复：非常抱歉让您久等了。',
+          promptRef: { kind: 'workspace', label: '工作區' },
+          promptText: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
+          output: '問題類型：物流延遲。建議回覆：非常抱歉讓您久等了。',
           modelKey: 'qwen3-32b',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
         {
           id: 'snap-b',
           label: 'B',
           testCaseId: 'tc-structured-1',
           promptRef: { kind: 'version', version: 3, label: 'v3' },
-          promptText: '你是一个助手。',
+          promptText: '你是一個助手。',
           output: '很抱歉。',
           modelKey: 'qwen3-32b',
           versionLabel: 'v3',
@@ -885,11 +885,11 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'snap-c',
           label: 'C',
           testCaseId: 'tc-structured-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
-          promptText: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
-          output: '问题类型：物流延迟。建议回复：抱歉让您久等，我们会立刻核查。',
+          promptRef: { kind: 'workspace', label: '參考工作區' },
+          promptText: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
+          output: '問題類型：物流延遲。建議回覆：抱歉讓您久等，我們會立刻核查。',
           modelKey: 'deepseek-chat',
-          versionLabel: '工作区',
+          versionLabel: '工作區',
         },
       ],
       compareHints: {
@@ -910,7 +910,7 @@ describe('Result/compare evaluation evidence behavior', () => {
     expect(llm.sendMessageCalls).toHaveLength(3)
 
     const firstJudgePrompt = llm.sendMessageCalls[0].map((message) => message.content).join('\n\n')
-    expect(firstJudgePrompt).toContain('# Role: 结构化对比成对判断专家')
+    expect(firstJudgePrompt).toContain('# Role: 結構化對比成對判斷專家')
     expect(firstJudgePrompt).toContain('Pair Judge Evidence Payload (JSON):')
     expect(firstJudgePrompt).toContain('"pairKey": "target-vs-baseline"')
     expect(firstJudgePrompt).toContain('"snapshotId": "snap-a"')
@@ -919,17 +919,17 @@ describe('Result/compare evaluation evidence behavior', () => {
     expect(firstJudgePrompt).toContain('"role": "baseline"')
     expect(firstJudgePrompt).toContain('"snapshotId": "snap-c"')
     expect(firstJudgePrompt).toContain('"role": "reference"')
-    expect(firstJudgePrompt).toContain('## 当前 Pair 专项判断')
-    expect(firstJudgePrompt).toContain('这一组决定当前 target 是否真的值得替换上一版本')
+    expect(firstJudgePrompt).toContain('## 當前 Pair 專項判斷')
+    expect(firstJudgePrompt).toContain('這一組決定當前 target 是否真的值得替換上一版本')
     expect(firstJudgePrompt).toContain('不能判成 left-better')
 
     const secondJudgePrompt = llm.sendMessageCalls[1].map((message) => message.content).join('\n\n')
     expect(secondJudgePrompt).toContain('"pairKey": "target-vs-reference"')
     expect(secondJudgePrompt).toContain('"role": "reference"')
-    expect(secondJudgePrompt).toContain('要区分“可迁移的提示词结构优势”和“纯模型能力上限”造成的差异')
+    expect(secondJudgePrompt).toContain('要區分“可遷移的提示詞結構優勢”和“純模型能力上限”造成的差異')
 
     const synthesisPrompt = llm.sendMessageCalls[2].map((message) => message.content).join('\n\n')
-    expect(synthesisPrompt).toContain('# Role: 结构化系统提示词对比综合专家')
+    expect(synthesisPrompt).toContain('# Role: 結構化系統提示詞對比綜合專家')
     expect(synthesisPrompt).toContain('Synthesis Payload (JSON):')
     expect(synthesisPrompt).toContain('"priorityOrder": [')
     expect(synthesisPrompt).toContain('"targetBaseline"')
@@ -938,7 +938,7 @@ describe('Result/compare evaluation evidence behavior', () => {
     expect(synthesisPrompt).toContain('"judgeResults": [')
     expect(synthesisPrompt).toContain('target-vs-baseline')
     expect(synthesisPrompt).toContain('target-vs-reference')
-    expect(synthesisPrompt).toContain('compareStopSignals 必须保守且有证据支撑')
+    expect(synthesisPrompt).toContain('compareStopSignals 必須保守且有證據支撐')
   })
 
   it('structured compare anchors pair identity to the judge plan even when the model echoes the wrong pair key', async () => {
@@ -972,7 +972,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 86,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 86 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 86 },
             ],
           },
           improvements: ['keep refining the service boundary'],
@@ -986,15 +986,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-judge-anchor-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1003,7 +1003,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'anchor-a',
           label: 'A',
           testCaseId: 'tc-judge-anchor-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1021,7 +1021,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'anchor-c',
           label: 'C',
           testCaseId: 'tc-judge-anchor-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
+          promptRef: { kind: 'workspace', label: '參考工作區' },
           promptText: 'Prompt A',
           output: 'Output C',
           modelKey: 'deepseek-chat',
@@ -1100,7 +1100,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 87,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 87 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 87 },
             ],
           },
           improvements: ['clarify the service boundary'],
@@ -1114,15 +1114,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-nested-payload-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1131,7 +1131,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'nested-a',
           label: 'A',
           testCaseId: 'tc-nested-payload-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1149,7 +1149,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'nested-c',
           label: 'C',
           testCaseId: 'tc-nested-payload-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
+          promptRef: { kind: 'workspace', label: '參考工作區' },
           promptText: 'Prompt A',
           output: 'Output C',
           modelKey: 'deepseek-chat',
@@ -1195,7 +1195,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 42,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 42 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 42 },
             ],
           },
           improvements: ['restore the original output contract'],
@@ -1209,15 +1209,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个结构化输出助手。',
+        workspacePrompt: '你是一個結構化輸出助手。',
       },
       testCases: [
         {
           id: 'tc-judge-signal-recovery-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '请抽取 audience, pain_points, tone。',
+            label: '測試內容',
+            content: '請抽取 audience, pain_points, tone。',
           },
         },
       ],
@@ -1226,9 +1226,9 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'signal-a',
           label: 'A',
           testCaseId: 'tc-judge-signal-recovery-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
-          output: '{"result":{"audience":"设计师"}}',
+          output: '{"result":{"audience":"設計師"}}',
           modelKey: 'qwen3-32b',
         },
         {
@@ -1237,7 +1237,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           testCaseId: 'tc-judge-signal-recovery-1',
           promptRef: { kind: 'version', version: 1, label: 'v1' },
           promptText: 'Prompt B',
-          output: '{"audience":"设计师","pain_points":["版本混乱"],"tone":"专业可信"}',
+          output: '{"audience":"設計師","pain_points":["版本混亂"],"tone":"專業可信"}',
           modelKey: 'qwen3-32b',
         },
       ],
@@ -1276,7 +1276,7 @@ describe('Result/compare evaluation evidence behavior', () => {
       score: {
         overall: 84,
         dimensions: [
-          { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 84 },
+          { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 84 },
         ],
       },
       improvements: ['improve target clarity'],
@@ -1298,15 +1298,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-stop-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1315,7 +1315,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'a',
           label: 'A',
           testCaseId: 'tc-stop-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1374,7 +1374,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 84,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 84 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 84 },
             ],
           },
           improvements: ['improve target clarity'],
@@ -1408,7 +1408,7 @@ describe('Result/compare evaluation evidence behavior', () => {
             score: {
               overall: 84,
               dimensions: [
-                { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 84 },
+                { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 84 },
               ],
             },
             improvements: ['improve target clarity'],
@@ -1437,7 +1437,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 84,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 84 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 84 },
             ],
           },
           improvements: ['improve target clarity'],
@@ -1488,7 +1488,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 86,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 86 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 86 },
             ],
           },
           improvements: ['clarify the service boundary in the target prompt'],
@@ -1502,15 +1502,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-derived-stop-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1519,7 +1519,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'derived-a',
           label: 'A',
           testCaseId: 'tc-derived-stop-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1537,7 +1537,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'derived-c',
           label: 'C',
           testCaseId: 'tc-derived-stop-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
+          promptRef: { kind: 'workspace', label: '參考工作區' },
           promptText: 'Prompt A',
           output: 'Output C',
           modelKey: 'deepseek-chat',
@@ -1596,7 +1596,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 86,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 86 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 86 },
             ],
           },
           improvements: ['clarify the service boundary in the target prompt'],
@@ -1610,15 +1610,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-derived-overfit-omit-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1627,7 +1627,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'overfit-omit-a',
           label: 'A',
           testCaseId: 'tc-derived-overfit-omit-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1645,7 +1645,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'overfit-omit-c',
           label: 'C',
           testCaseId: 'tc-derived-overfit-omit-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
+          promptRef: { kind: 'workspace', label: '參考工作區' },
           promptText: 'Prompt A',
           output: 'Output C',
           modelKey: 'deepseek-chat',
@@ -1705,7 +1705,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           score: {
             overall: 72,
             dimensions: [
-              { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 72 },
+              { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 72 },
             ],
           },
           improvements: ['make the prompt more explicit'],
@@ -1729,15 +1729,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-conservative-merge-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1746,7 +1746,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'merge-a',
           label: 'A',
           testCaseId: 'tc-conservative-merge-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1764,7 +1764,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'merge-c',
           label: 'C',
           testCaseId: 'tc-conservative-merge-1',
-          promptRef: { kind: 'workspace', label: '参考工作区' },
+          promptRef: { kind: 'workspace', label: '參考工作區' },
           promptText: 'Prompt A',
           output: 'Output C',
           modelKey: 'deepseek-chat',
@@ -1803,7 +1803,7 @@ describe('Result/compare evaluation evidence behavior', () => {
       score: {
         overall: 81,
         dimensions: [
-          { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 81 },
+          { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 81 },
         ],
       },
       improvements: ['keep comparing before making a rewrite decision'],
@@ -1815,15 +1815,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗。',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩。',
       },
       testCases: [
         {
           id: 'tc-generic-fallback-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '无额外测试输入。',
+            label: '測試內容',
+            content: '無額外測試輸入。',
           },
         },
       ],
@@ -1832,7 +1832,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'fallback-a',
           label: 'A',
           testCaseId: 'tc-generic-fallback-1',
-          promptRef: { kind: 'workspace', label: '工作区' },
+          promptRef: { kind: 'workspace', label: '工作區' },
           promptText: 'Prompt A',
           output: 'Output A',
         },
@@ -1867,7 +1867,7 @@ describe('Result/compare evaluation evidence behavior', () => {
       score: {
         overall: 78,
         dimensions: [
-          { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 78 },
+          { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 78 },
         ],
       },
       improvements: ['resolve the role setup before trusting structured compare'],
@@ -1879,15 +1879,15 @@ describe('Result/compare evaluation evidence behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+        workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
       },
       testCases: [
         {
           id: 'tc-conflict-fallback-1',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '用户说：订单超过一周还没发货，我很着急。',
+            label: '測試內容',
+            content: '使用者說：訂單超過一週還沒發貨，我很著急。',
           },
         },
       ],
@@ -1896,7 +1896,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'conflict-a',
           label: 'A',
           testCaseId: 'tc-conflict-fallback-1',
-          promptRef: { kind: 'workspace', label: '工作区 A' },
+          promptRef: { kind: 'workspace', label: '工作區 A' },
           promptText: 'Prompt A',
           output: 'Output A',
           modelKey: 'qwen3-32b',
@@ -1905,7 +1905,7 @@ describe('Result/compare evaluation evidence behavior', () => {
           id: 'conflict-b',
           label: 'B',
           testCaseId: 'tc-conflict-fallback-1',
-          promptRef: { kind: 'workspace', label: '工作区 B' },
+          promptRef: { kind: 'workspace', label: '工作區 B' },
           promptText: 'Prompt B',
           output: 'Output B',
           modelKey: 'qwen3-32b',
@@ -1971,8 +1971,8 @@ describe('Result/compare evaluation evidence behavior', () => {
         score: {
           overall: 88,
           dimensions: [
-            { key: 'goalAchievementRobustness', label: '目标达成稳定性', score: 88 },
-            { key: 'outputQualityCeiling', label: '输出质量上限', score: 87 },
+            { key: 'goalAchievementRobustness', label: '目標達成穩定性', score: 88 },
+            { key: 'outputQualityCeiling', label: '輸出質量上限', score: 87 },
           ],
         },
         improvements: ['clarify the service boundary in the target prompt'],
@@ -1999,15 +1999,15 @@ describe('Result/compare evaluation evidence behavior', () => {
         evaluationModelKey: modelKey,
         mode: { functionMode: 'basic', subMode: 'system' },
         target: {
-          workspacePrompt: '你是一个客服助手。请先判断问题类型，再给出建议回复。',
+          workspacePrompt: '你是一個客服助手。請先判斷問題類型，再給出建議回覆。',
         },
         testCases: [
           {
             id: 'tc-stream-1',
             input: {
               kind: 'text',
-              label: '测试内容',
-              content: '用户说：订单超过一周还没发货，我很着急。',
+              label: '測試內容',
+              content: '使用者說：訂單超過一週還沒發貨，我很著急。',
             },
           },
         ],
@@ -2016,7 +2016,7 @@ describe('Result/compare evaluation evidence behavior', () => {
             id: 'stream-a',
             label: 'A',
             testCaseId: 'tc-stream-1',
-            promptRef: { kind: 'workspace', label: '工作区' },
+            promptRef: { kind: 'workspace', label: '工作區' },
             promptText: 'Prompt A',
             output: 'Output A',
             modelKey: 'qwen3-32b',
@@ -2034,7 +2034,7 @@ describe('Result/compare evaluation evidence behavior', () => {
             id: 'stream-c',
             label: 'C',
             testCaseId: 'tc-stream-1',
-            promptRef: { kind: 'workspace', label: '参考工作区' },
+            promptRef: { kind: 'workspace', label: '參考工作區' },
             promptText: 'Prompt A',
             output: 'Output C',
             modelKey: 'deepseek-chat',

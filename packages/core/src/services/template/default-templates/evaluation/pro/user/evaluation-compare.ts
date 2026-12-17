@@ -3,13 +3,13 @@ import { createCompareTemplate } from '../../builders';
 export const template = createCompareTemplate(
   {
     id: 'evaluation-pro-variable-compare',
-    name: '变量模式对比评估',
-    description: '基于多测试快照对当前工作区变量提示词进行对比评估',
+    name: '變量模式對比評估',
+    description: '基於多測試快照對當前工作區變量提示詞進行對比評估',
     language: 'zh',
     tags: ['evaluation', 'compare', 'pro', 'user', 'variable'],
   },
   {
-    subjectLabel: '变量提示词',
-    roleName: '变量提示词对比评估专家',
+    subjectLabel: '變量提示詞',
+    roleName: '變量提示詞對比評估專家',
   }
 );

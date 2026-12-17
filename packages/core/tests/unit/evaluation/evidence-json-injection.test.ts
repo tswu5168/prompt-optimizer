@@ -199,10 +199,10 @@ describe('Evaluation template JSON evidence injection', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '# Role\n请输出 {"mode":"strict"}\n保留 {{topic}} 占位符',
+        workspacePrompt: '# Role\n請輸出 {"mode":"strict"}\n保留 {{topic}} 佔位符',
       },
       focus: {
-        content: '检查输出约束是否足够清晰',
+        content: '檢查輸出約束是否足夠清晰',
         source: 'user',
         priority: 'highest',
       },
@@ -211,9 +211,9 @@ describe('Evaluation template JSON evidence injection', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('分析证据（JSON）')
-    expect(promptText).toContain('"workspacePrompt": "# Role\\n请输出 {\\"mode\\":\\"strict\\"}\\n保留 {{topic}} 占位符"')
-    expect(promptText).toContain('"focusBrief": "检查输出约束是否足够清晰"')
+    expect(promptText).toContain('分析證據（JSON）')
+    expect(promptText).toContain('"workspacePrompt": "# Role\\n請輸出 {\\"mode\\":\\"strict\\"}\\n保留 {{topic}} 佔位符"')
+    expect(promptText).toContain('"focusBrief": "檢查輸出約束是否足夠清晰"')
   })
 
   it('result evaluation renders test input and snapshot as JSON evidence', async () => {
@@ -224,37 +224,37 @@ describe('Evaluation template JSON evidence injection', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'pro', subMode: 'variable' },
       target: {
-        workspacePrompt: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
+        workspacePrompt: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
       },
       testCase: {
         id: 'tc-var-json-1',
-        label: '变量输入',
+        label: '變量輸入',
         input: {
           kind: 'variables',
-          label: '变量输入',
-          content: '风格=中文古典\n主题=程序员加班',
+          label: '變量輸入',
+          content: '風格=中文古典\n主題=程序員加班',
         },
       },
       snapshot: {
         id: 'snap-var-json-a',
         label: 'A',
         testCaseId: 'tc-var-json-1',
-        promptRef: { kind: 'workspace', label: '工作区' },
-        promptText: '你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。',
-        output: '《夜半敲键》',
+        promptRef: { kind: 'workspace', label: '工作區' },
+        promptText: '你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。',
+        output: '《夜半敲鍵》',
         modelKey: 'dashscope',
-        versionLabel: '工作区',
+        versionLabel: '工作區',
       },
     }
 
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('测试用例输入证据（JSON）')
-    expect(promptText).toContain('"content": "风格=中文古典\\n主题=程序员加班"')
-    expect(promptText).toContain('执行快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "你是一位{{风格}}的诗人。请写一首关于“{{主题}}”的诗，不要解释。"')
-    expect(promptText).toContain('"output": "《夜半敲键》"')
+    expect(promptText).toContain('測試用例輸入證據（JSON）')
+    expect(promptText).toContain('"content": "風格=中文古典\\n主題=程序員加班"')
+    expect(promptText).toContain('執行快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "你是一位{{風格}}的詩人。請寫一首關於“{{主題}}”的詩，不要解釋。"')
+    expect(promptText).toContain('"output": "《夜半敲鍵》"')
   })
 
   it('generic compare evaluation renders snapshots as JSON evidence blocks', async () => {
@@ -265,16 +265,16 @@ describe('Evaluation template JSON evidence injection', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'user' },
       target: {
-        workspacePrompt: '请写一首关于秋日思念的七言律诗，要求格律工整、婉约含蓄。',
+        workspacePrompt: '請寫一首關於秋日思念的七言律詩，要求格律工整、婉約含蓄。',
       },
       testCases: [
         {
           id: 'tc-compare-json-1',
-          label: '测试内容',
+          label: '測試內容',
           input: {
             kind: 'text',
-            label: '测试内容',
-            content: '无额外测试输入，输出直接基于当前提示词生成。',
+            label: '測試內容',
+            content: '無額外測試輸入，輸出直接基於當前提示詞生成。',
           },
         },
       ],
@@ -284,8 +284,8 @@ describe('Evaluation template JSON evidence injection', () => {
           label: 'A',
           testCaseId: 'tc-compare-json-1',
           promptRef: { kind: 'original', label: '原始' },
-          promptText: '写一首诗',
-          output: '输出 A',
+          promptText: '寫一首詩',
+          output: '輸出 A',
           modelKey: 'siliconflow',
           versionLabel: '原始',
         },
@@ -294,8 +294,8 @@ describe('Evaluation template JSON evidence injection', () => {
           label: 'B',
           testCaseId: 'tc-compare-json-1',
           promptRef: { kind: 'version', version: 2, label: 'v2' },
-          promptText: '写一首秋思诗，注意格律。',
-          output: '输出 B',
+          promptText: '寫一首秋思詩，注意格律。',
+          output: '輸出 B',
           modelKey: 'deepseek',
           versionLabel: 'v2',
         },
@@ -305,11 +305,11 @@ describe('Evaluation template JSON evidence injection', () => {
     await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((message) => message.content).join('\n\n')
-    expect(promptText).toContain('测试用例证据（JSON）')
-    expect(promptText).toContain('快照证据（JSON）')
-    expect(promptText).toContain('"promptText": "写一首诗"')
-    expect(promptText).toContain('"promptText": "写一首秋思诗，注意格律。"')
-    expect(promptText).toContain('"output": "输出 A"')
-    expect(promptText).toContain('"output": "输出 B"')
+    expect(promptText).toContain('測試用例證據（JSON）')
+    expect(promptText).toContain('快照證據（JSON）')
+    expect(promptText).toContain('"promptText": "寫一首詩"')
+    expect(promptText).toContain('"promptText": "寫一首秋思詩，注意格律。"')
+    expect(promptText).toContain('"output": "輸出 A"')
+    expect(promptText).toContain('"output": "輸出 B"')
   })
 })

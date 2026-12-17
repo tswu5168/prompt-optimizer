@@ -39,24 +39,24 @@ describe('rewrite-from-evaluation', () => {
         subMode: 'system',
       },
       workspacePrompt: [
-        '你是风险分级助手。',
-        '只输出 JSON 对象，字段为 level, rationale, next_action。',
-        '不要输出解释或代码块。',
+        '你是風險分級助手。',
+        '只輸出 JSON 對象，字段為 level, rationale, next_action。',
+        '不要輸出解釋或程式碼塊。',
       ].join('\n'),
-      referencePrompt: '你是风险分级助手。输出 level, rationale, next_action。',
+      referencePrompt: '你是風險分級助手。輸出 level, rationale, next_action。',
       result: {
         ...createEvaluationResponse(88, 'compare'),
-        summary: '当前版本比上一版本更稳定，但和参考模型相比还有轻微格式差距。',
+        summary: '當前版本比上一版本更穩定，但和參考模型相比還有輕微格式差距。',
         improvements: [
-          '把输出结构约束写得更前置，并明确结尾不要附加解释。',
-          '把输出结构约束写得更前置，并明确结尾不要附加解释。',
+          '把輸出結構約束寫得更前置，並明確結尾不要附加解釋。',
+          '把輸出結構約束寫得更前置，並明確結尾不要附加解釋。',
         ],
         patchPlan: [
           {
             op: 'replace',
-            instruction: '将输出格式要求前置，并保留禁止附加说明的边界。',
-            oldText: '请回答问题。',
-            newText: '请先按固定结构回答，并且不要附加解释。',
+            instruction: '將輸出格式要求前置，並保留禁止附加說明的邊界。',
+            oldText: '請回答問題。',
+            newText: '請先按固定結構回答，並且不要附加解釋。',
           },
         ],
         metadata: {
@@ -76,7 +76,7 @@ describe('rewrite-from-evaluation', () => {
               pairSignal: 'improved',
               verdict: 'left-better',
               confidence: 'high',
-              analysis: '当前版本结构更清晰，漏项更少。',
+              analysis: '當前版本結構更清晰，漏項更少。',
             },
             pairHighlights: [
               {
@@ -86,16 +86,16 @@ describe('rewrite-from-evaluation', () => {
                 pairSignal: 'improved',
                 verdict: 'left-better',
                 confidence: 'high',
-                analysis: '当前版本结构更清晰，漏项更少。',
+                analysis: '當前版本結構更清晰，漏項更少。',
               },
             ],
             learnableSignals: [
-              '保留显式步骤结构。',
-              '保留显式步骤结构。',
+              '保留顯式步驟結構。',
+              '保留顯式步驟結構。',
             ],
             overfitWarnings: [
-              '不要为了这条样例单独添加领域规则。',
-              '不要为了这条样例单独添加领域规则。',
+              '不要為了這條樣例單獨添加領域規則。',
+              '不要為了這條樣例單獨添加領域規則。',
             ],
             conflictSignals: [
               'sampleOverfitRiskVisible',
@@ -106,9 +106,9 @@ describe('rewrite-from-evaluation', () => {
     });
 
     expect(input).toContain('Rewrite Payload (JSON):');
-    expect(input).toContain('"evaluationTypeLabel": "对比评估"');
-    expect(input).toContain('"workspacePrompt": "你是风险分级助手。\\n只输出 JSON 对象');
-    expect(input).toContain('"referencePrompt": "你是风险分级助手。输出 level, rationale, next_action。"');
+    expect(input).toContain('"evaluationTypeLabel": "對比評估"');
+    expect(input).toContain('"workspacePrompt": "你是風險分級助手。\\n只輸出 JSON 對象');
+    expect(input).toContain('"referencePrompt": "你是風險分級助手。輸出 level, rationale, next_action。"');
     expect(input).toContain('"compareStopSignals"');
     expect(input).toContain('"compareInsights"');
     expect(input).toContain('"rewriteGuidance"');
@@ -117,7 +117,7 @@ describe('rewrite-from-evaluation', () => {
     expect(input).toContain('"focusSummaryLines"');
     expect(input).toContain('"supportEvidenceLines"');
     expect(input).toContain('"sampleOverfitRiskVisible"');
-    expect(input).toContain('只输出提示词正文');
+    expect(input).toContain('只輸出提示詞正文');
     expect(input).toContain('如果 recommendation 是 "skip"');
     expect(input).toContain('先看 "compressedEvaluation.rewriteGuidance.priorityMoves"');
   });
@@ -166,11 +166,11 @@ describe('rewrite-from-evaluation', () => {
       },
       result: {
         ...createEvaluationResponse(82, 'result'),
-        improvements: ['先澄清再建议。'],
+        improvements: ['先澄清再建議。'],
       },
     });
 
-    expect(context.subjectLabel).toBe('多消息 system 提示词');
+    expect(context.subjectLabel).toBe('多消息 system 提示詞');
     expect(context.hasDimensionScoreLines).toBe(true);
     expect(context.hasRewriteTargetLines).toBe(true);
     expect(context.isResultEvaluation).toBe(true);
@@ -185,36 +185,36 @@ describe('rewrite-from-evaluation', () => {
         subMode: 'system',
       },
       language: 'zh',
-      workspacePrompt: '当前工作区 prompt',
+      workspacePrompt: '當前工作區 prompt',
       referencePrompt: '上一版 prompt',
       result: {
         ...createEvaluationResponse(81, 'compare'),
-        summary: '比较总结',
-        improvements: ['改进 A'],
+        summary: '比較總結',
+        improvements: ['改進 A'],
         metadata: {
           compareStopSignals: {
             targetVsBaseline: 'improved',
             stopRecommendation: 'continue',
           },
           compareInsights: {
-            learnableSignals: ['结构信号'],
-            overfitWarnings: ['样例拟合风险'],
+            learnableSignals: ['結構訊號'],
+            overfitWarnings: ['樣例擬合風險'],
             conflictSignals: ['sampleOverfitRiskVisible'],
           },
         },
       },
     });
 
-    expect(payload.scenario.evaluationTypeLabel).toBe('对比评估');
-    expect(payload.sourcePrompts.workspacePrompt).toBe('当前工作区 prompt');
+    expect(payload.scenario.evaluationTypeLabel).toBe('對比評估');
+    expect(payload.sourcePrompts.workspacePrompt).toBe('當前工作區 prompt');
     expect(payload.sourcePrompts.referencePrompt).toBe('上一版 prompt');
     expect(payload.compressedEvaluation.compareStopSignals?.targetVsBaseline).toBe('improved');
-    expect(payload.compressedEvaluation.compareInsights?.learnableSignals).toEqual(['结构信号']);
+    expect(payload.compressedEvaluation.compareInsights?.learnableSignals).toEqual(['結構訊號']);
     expect(payload.compressedEvaluation.rewriteGuidance.recommendation).toBe('rewrite');
     expect(payload.compressedEvaluation.rewriteGuidance.focusAreas).toEqual(['generalization']);
-    expect(payload.compressedEvaluation.rewriteGuidance.priorityMoves[0]).toContain('样例触发式规则');
-    expect(payload.compressedEvaluation.learnableSignalLines).toEqual(['结构信号']);
-    expect(payload.compressedEvaluation.overfitWarningLines).toEqual(['样例拟合风险']);
+    expect(payload.compressedEvaluation.rewriteGuidance.priorityMoves[0]).toContain('樣例觸發式規則');
+    expect(payload.compressedEvaluation.learnableSignalLines).toEqual(['結構訊號']);
+    expect(payload.compressedEvaluation.overfitWarningLines).toEqual(['樣例擬合風險']);
   });
 
   it('marks flat no-gap compare results as skip for rewrite gating', () => {
@@ -225,11 +225,11 @@ describe('rewrite-from-evaluation', () => {
         subMode: 'system',
       },
       language: 'zh',
-      workspacePrompt: '当前工作区 prompt',
+      workspacePrompt: '當前工作區 prompt',
       referencePrompt: '上一版 prompt',
       result: {
         ...createEvaluationResponse(84, 'compare'),
-        summary: '核心结论等价，没有明显改进空间。',
+        summary: '核心結論等價，沒有明顯改進空間。',
         metadata: {
           compareStopSignals: {
             targetVsBaseline: 'flat',

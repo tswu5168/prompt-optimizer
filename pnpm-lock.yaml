@@ -381,6 +381,12 @@ importers:
       '@prompt-optimizer/ui':
         specifier: workspace:*
         version: link:../ui
+      diff:
+        specifier: ^8.0.4
+        version: 8.0.4
+      opencc-js:
+        specifier: ^1.0.5
+        version: 1.4.2
       vue:
         specifier: ^3.5.31
         version: 3.5.42(typescript@5.9.3)
@@ -3266,6 +3272,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -4123,6 +4130,9 @@ packages:
         optional: true
       zod:
         optional: true
+
+  opencc-js@1.4.2:
+    resolution: {integrity: sha512-EdcspgdROiCCZDM+jZR6Pa670xW+EW2QhctPBQ8gRjg6lrx4IHEl+2s+kt5izk/TkxVRgdWuFgaGkaEdIUfdaw==}
 
   optionator@0.9.4:
     resolution: {integrity: sha512-6IpQ7mKUxRcZNLIObR0hz7lxsapSSIYNZJwXPGeF0mTVqGKFIXj1DQcMoT22S3ROcLyY/rz0PWaWZ9ayWmad9g==}
@@ -9455,6 +9465,8 @@ snapshots:
       '@smithy/signature-v4': 5.7.3
       ws: 8.23.0
       zod: 4.6.7
+
+  opencc-js@1.4.2: {}
 
   optionator@0.9.4:
     dependencies:

@@ -1,6 +1,6 @@
-export default {
+const messages = {
   "workspace": {
-    "viewFullPrompt": "查看全文",
+    "viewFullPrompt": "檢視全文",
     "helpAbout": "說明與關於",
     "systemMode": "系統提示詞",
     "userMode": "使用者提示詞",
@@ -14,9 +14,8 @@ export default {
     "currentPromptReference": "目前提示詞參考",
     "collapseContent": "收起",
     "expandContent": "展開全文",
-
-    "optimizeViews": "優化檢視",
-    "optimizeWorkspace": "優化工作區",
+    "optimizeViews": "最佳化檢視",
+    "optimizeWorkspace": "最佳化工作區",
     "testViews": "測試檢視",
     "testConfig": "測試設定",
     "testResults": "測試結果",
@@ -33,7 +32,7 @@ export default {
     "sourceText": "文字",
     "title": "工作區",
     "regions": "工作區域",
-    "optimize": "優化",
+    "optimize": "最佳化",
     "test": "測試",
     "generating": "生成中",
     "running": "執行中",
@@ -49,12 +48,14 @@ export default {
     "textComparison": "文字對照",
     "previousVersion": "上一版本",
     "promptReference": "參照目前提示詞",
-    "templateCategory": "優化範本分類",
-    "viewPrompt": "查看提示詞",
+    "templateCategory": "最佳化範本分類",
+    "viewPrompt": "檢視提示詞",
     "goToEdit": "前往編輯",
     "generationDetails": "生成詳情",
-    "imageOrderHint": "左右滑動查看參考圖，點箭頭調整圖片順序。",
+    "imageOrderHint": "左右滑動檢視參考圖，點箭頭調整圖片順序。",
     "moveImageEarlier": "將圖{index}前移",
     "moveImageLater": "將圖{index}後移"
   }
-} as const
+};
+
+export default messages;

@@ -1,4 +1,4 @@
-export default {
+const messages = {
   "video": {
     "reverse": {
       "action": "復刻",
@@ -12,8 +12,8 @@ export default {
       "modeFramesHint": "在本機均勻抽取關鍵畫面交給圖片識別模型（相容 GPT-4o、Claude 等視覺模型），無需上傳原影片。",
       "noUnderstandingModel": "請先在「模型連線 → 功能預設」中設定影片理解模型或圖像識別模型",
       "chooseFile": "選擇影片檔案",
-      "dropText": "點擊或拖曳影片到此處",
-      "dropTextCompact": "點擊選擇影片檔案",
+      "dropText": "點選或拖曳影片到此處",
+      "dropTextCompact": "點選選擇影片檔案",
       "dropActive": "放開即可上傳影片",
       "formatsHint": "支援 MP4、WebM、MOV 等常見影片格式，也可直接貼上",
       "replaceFile": "更換",
@@ -66,7 +66,7 @@ export default {
     },
     "connectionHint": "以唯讀請求驗證 API 金鑰。",
     "connectionOK": "連線驗證成功。",
-    "customEstimate": "部分任務按服務商實際價格計費，請查看服務商帳單。",
+    "customEstimate": "部分任務按服務商實際價格計費，請檢視服務商帳單。",
     "modelId": "內建模型",
     "key": "API 金鑰",
     "keyPlaceholder": "留白時使用已設定的環境金鑰",
@@ -76,7 +76,7 @@ export default {
     "templatePreviewFeedback": "只把運鏡改成固定機位。",
     "templatePreviewBrief": "一艘紅帆船在清晨駛過海灣",
     "replace": "取代已編輯的提示詞？",
-    "replaceHint": "重新優化會取代編輯框中手動修改的提示詞。",
+    "replaceHint": "重新最佳化會取代編輯框中手動修改的提示詞。",
     "removeRef": "移除 {name}",
     "imageMode": "影片輸入模式",
     "referenceMode": "多圖參考",
@@ -116,11 +116,11 @@ export default {
     "open": "在新分頁開啟",
     "refresh": "查詢任務",
     "cancel": "取消任務",
-    "linkExpired": "影片連結已過期，可查詢任務查看可用連結。",
+    "linkExpired": "影片連結已過期，可查詢任務檢視可用連結。",
     "taskId": "任務 ID · {id}",
-    "unknownHint": "服務商可能已收到請求。再次付費產生前請先查看服務商控制台。",
+    "unknownHint": "服務商可能已收到請求。再次付費產生前請先檢視服務商控制台。",
     "acknowledge": "停止本機追蹤",
-    "untrackConfirm": "請先查看服務商控制台。任務可能仍在執行並產生費用。停止本機追蹤後可以發起新任務。",
+    "untrackConfirm": "請先檢視服務商控制台。任務可能仍在執行並產生費用。停止本機追蹤後可以發起新任務。",
     "downloadFallback": "服務商限制直接下載，已在新分頁開啟，可在播放器中儲存。",
     "downloadFallbackBlocked": "服務商限制直接下載，請按一下「在新分頁開啟」後在播放器中儲存。",
     "roles": {
@@ -152,7 +152,7 @@ export default {
       "firstFrameRequired": "請新增首幀後再產生影片。",
       "missingImage": "有參考圖無法讀取，請重新新增。",
       "key": "請設定 API 金鑰後產生影片。",
-      "textModel": "請選擇可用的優化模型。",
+      "textModel": "請選擇可用的最佳化模型。",
       "prompt": "需要可直接使用的影片提示詞。",
       "save": "無法儲存工作階段，請檢查儲存空間及其他已開啟的視窗。",
       "unavailable": "目前環境無法產生影片。",
@@ -169,7 +169,7 @@ export default {
       "auth": "服務商拒絕了 API 金鑰。"
     },
     "warning": {
-      "imageListOnly": "這次優化未讀取圖片內容。產生影片時仍會使用目前模式的圖片。"
+      "imageListOnly": "這次最佳化未讀取圖片內容。產生影片時仍會使用目前模式的圖片。"
     },
     "textMode": "文生影片",
     "referenceBadge": "最多 {n} 張參考圖",
@@ -202,4 +202,6 @@ export default {
       "clip": "按影片支數計費"
     }
   }
-} as const
+};
+
+export default messages;

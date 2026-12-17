@@ -6,15 +6,15 @@ const messages = {
     },
     "user": {
       "label": "變數模式",
-      "tooltip": "用 {'{{'}變數{'}}'} 編寫可重複使用模板，在右側填入變數值測試"
+      "tooltip": "用 {'{{'}變數{'}}'} 編寫可重複使用範本，在右側填入變數值測試"
     },
     "system": {
       "label": "多訊息模式",
-      "tooltip": "在多輪對話情境中，選定某條 system/user 訊息進行優化與測試",
-      "selectMessageHint": "請先選擇一條 system/user 訊息，即可查看並對比它的原始與優化版本"
+      "tooltip": "在多輪對話情境中，選定某條 system/user 訊息進行最佳化與測試",
+      "selectMessageHint": "請先選擇一條 system/user 訊息，即可檢視並對比它的原始與最佳化版本"
     },
     "actions": {
-      "globalVariables": "全局變數",
+      "globalVariables": "全域變數",
       "contextVariables": "情境變數",
       "tools": "工具管理",
       "toolManager": "工具管理"
@@ -30,9 +30,9 @@ const messages = {
       "renderedContent": "渲染內容",
       "emptyContent": "暫無內容可預覽",
       "modeExplanation": "模式說明",
-      "userOptimizeHint": "使用者優化模式：變數將在優化時替換為實際值。",
-      "systemOptimizeHint": "系統優化模式：多則訊息將作為對話情境發送，變數替換為實際值。",
-      "testPhaseHint": "測試階段：對話將發送到模型進行測試，變數替換為實際值。"
+      "userOptimizeHint": "使用者最佳化模式：變數將在最佳化時替換為實際值。",
+      "systemOptimizeHint": "系統最佳化模式：多則訊息將作為對話情境傳送，變數替換為實際值。",
+      "testPhaseHint": "測試階段：對話將傳送到模型進行測試，變數替換為實際值。"
     }
   },
   "contextEditor": {
@@ -162,12 +162,12 @@ const messages = {
       }
     },
     "variableManagement": "變數管理",
-    "variableManagementHint": "臨時變數僅在目前工作階段有效；全域變數跨工作階段持久保存",
+    "variableManagementHint": "臨時變數僅在目前工作階段有效；全域變數跨工作階段持久儲存",
     "temporaryVariables": "臨時變數",
     "temporaryVariableCount": "{count} 個臨時變數",
     "temporaryVariableHint": "僅目前工作階段有效",
     "globalVariables": "全域: {count}",
-    "globalVariableHint": "跨工作階段持久保存",
+    "globalVariableHint": "跨工作階段持久儲存",
     "noVariables": "暫無變數",
     "addFirstVariable": "新增第一個變數",
     "variableName": "變數名稱",
@@ -224,9 +224,9 @@ const messages = {
       }
     },
     "importPlaceholders": {
-      "openai": "OpenAI API 請求格式（下方示例）：",
-      "langfuse": "LangFuse 追蹤資料格式（下方示例）：",
-      "conversation": "標準會話 JSON 格式（下方示例）：",
+      "openai": "OpenAI API 請求格式（下方範例）：",
+      "langfuse": "LangFuse 追蹤資料格式（下方範例）：",
+      "conversation": "標準會話 JSON 格式（下方範例）：",
       "smart": "貼上任意支援的 JSON（OpenAI、LangFuse 或會話陣列），系統會自動辨識格式。"
     },
     "consoleErrors": {
@@ -251,7 +251,7 @@ const messages = {
       "adjustContents": "調整備份內容",
       "downloadBackup": "下載備份檔案",
       "backupTo": "備份到 {provider}",
-      "viewBackup": "查看這份備份",
+      "viewBackup": "檢視這份備份",
       "downloadStarted": "已產生並開始下載備份檔案。",
       "cloudBackupCreated": "雲端備份已建立。",
       "restoreTitle": "從備份還原",
@@ -288,9 +288,9 @@ const messages = {
     },
     "import": {
       "title": "匯入資料",
-      "description": "從本機檔案還原應用資料及對應工作區的草稿、測試結果，兼容舊版 JSON。",
+      "description": "從本機檔案還原應用資料及對應工作區的草稿、測試結果，相容舊版 JSON。",
       "selectFile": "點選選擇本機資料檔案或拖曳到此處",
-      "supportFormat": "支援目前匯出檔案，也兼容歷史 .json 檔案",
+      "supportFormat": "支援目前匯出檔案，也相容歷史 .json 檔案",
       "scopeTitle": "匯入內容",
       "settingsTitle": "匯入設定",
       "packagePreview": "匯入檔案包含：{sections}",
@@ -318,7 +318,7 @@ const messages = {
     },
     "sections": {
       "appData": "應用資料",
-      "appDataHint": "各模式工作區草稿、測試結果、歷史記錄、模型、模板、情境和使用者設定",
+      "appDataHint": "各模式工作區草稿、測試結果、歷史記錄、模型、範本、情境和使用者設定",
       "appDataImages": "相關圖片",
       "appDataImagesHint": "工作區輸入圖，以及測試結果和歷史中引用的圖片",
       "favoritesBundle": "收藏",
@@ -433,11 +433,11 @@ const messages = {
           "title": "建立帳戶 API 權杖",
           "description": "建立帳戶 API 權杖，權限選物件讀取/寫入，並僅綁定上一步的 bucket。",
           "tokenAction": "開啟 R2 API Tokens",
-          "docsAction": "查看 R2 文件"
+          "docsAction": "檢視 R2 文件"
         }
       },
       "accountId": "Account ID",
-      "cloudflareAccountHint": "在 Cloudflare Dashboard 右側帳戶資訊中查看。",
+      "cloudflareAccountHint": "在 Cloudflare Dashboard 右側帳戶資訊中檢視。",
       "cloudflareBucketHint": "建議使用專用 bucket，例如 prompt-optimizer-backups。",
       "cloudflareEndpoint": "R2 Endpoint 將自動使用：{endpoint}",
       "cloudflareBackupPath": "R2 備份路徑為：{path}",
@@ -467,7 +467,7 @@ const messages = {
       "connectionSetupTitle": "連線目前備份方式",
       "connectionReadyTitle": "目前備份方式已連線",
       "connectionMissingConfig": "請先補齊必要設定。",
-      "connectionNeedsCheck": "設定已儲存，請點擊「儲存並連線」確認可用。",
+      "connectionNeedsCheck": "設定已儲存，請點選「儲存並連線」確認可用。",
       "connectionChecking": "正在檢測遠端儲存：列表、寫入、讀取和清理測試檔案...",
       "connectionFailedGeneric": "遠端儲存檢測未通過",
       "connectionSuccess": "遠端儲存連線成功",
@@ -523,7 +523,7 @@ const messages = {
         "restore": {
           "start": "正在準備還原...",
           "restore-validate": "正在校驗遠端備份資源：{item} {count}",
-          "restore-write": "正在寫入本地資料：{item} {count}",
+          "restore-write": "正在寫入本機資料：{item} {count}",
           "done": "還原完成"
         },
         "cleanup": {
@@ -539,9 +539,9 @@ const messages = {
       "usedSize": "已用約 {size}",
       "calculating": "正在統計用量…",
       "unavailable": "暫時無法讀取用量",
-      "partialSize": "部分項目無法讀取，以上為已統計的用量。可點擊重新整理再試。",
+      "partialSize": "部分項目無法讀取，以上為已統計的用量。可點選重新整理再試。",
       "sizeNote": "本機應用程式資料估算，包含已儲存的工作區與圖片。",
-      "details": "查看用量明細",
+      "details": "檢視用量明細",
       "favoriteData": "收藏內容（估算）",
       "backupScope": "備份內容：{scope}",
       "localHelp": "儲存至檔案，或從現有檔案還原至目前裝置。",
@@ -549,7 +549,7 @@ const messages = {
       "exportFile": "匯出備份檔案",
       "restoreFile": "從檔案還原",
       "dropFile": "選擇或拖入 ZIP / JSON",
-      "cloudHelp": "將目前資料備份至雲端，並在此查看及還原現有備份。",
+      "cloudHelp": "將目前資料備份至雲端，並在此檢視及還原現有備份。",
       "useCode": "使用匯入碼",
       "doneConnection": "收合",
       "createCloud": "建立雲端備份",
@@ -559,10 +559,10 @@ const messages = {
       "cancelRestore": "取消還原"
     },
     "storage": {
-      "title": "儲存占用",
+      "title": "儲存佔用",
       "total": "總計（含估算）",
-      "totalNote": "主資料為估算值，圖片與備份為實際占用。",
-      "totalNoteShort": "主資料為估算，圖片為實際占用",
+      "totalNote": "主資料為估算值，圖片與備份為實際佔用。",
+      "totalNoteShort": "主資料為估算，圖片為實際佔用",
       "appMainData": "應用主資料（估算）",
       "appMainDataNote": "依應用匯出資料估算，包含模型、範本、歷史、上下文、設定及已儲存的工作區草稿與測試結果。",
       "imageCache": "會話/結果圖片快取",
@@ -572,10 +572,10 @@ const messages = {
       "path": "資料目錄路徑",
       "openDir": "開啟目錄",
       "refresh": "重新整理",
-      "refreshFailed": "重新整理儲存占用失敗"
+      "refreshFailed": "重新整理儲存佔用失敗"
     },
     "warning": "匯入會取代備份中對應工作區的草稿和測試結果，並覆蓋或更新所選歷史記錄、模型配置、情境、收藏和設定；請先備份重要資料。"
   }
-} as const;
+};
 
 export default messages;

@@ -1,10 +1,9 @@
-export default {
+const messages = {
   "arena": {
-    benchmarks: '測評題',
-    inputBusy: '請等待目前測試完成後再更換測評題',
-    columns: '測試欄',
-    capacity: '輸出達到共用儲存容量限制，已保留部分內容。',
-
+    "benchmarks": "測評題",
+    "inputBusy": "請等待目前測試完成後再更換測評題",
+    "columns": "測試欄",
+    "capacity": "輸出達到共用儲存容量限制，已保留部分內容。",
     "title": "競技場",
     "prompt": "提示詞",
     "promptPlaceholder": "輸入同一條提示詞，橫向對比各欄模型或參數的實際輸出（若想改寫提示詞本身，請前往基礎/情境工作區）",
@@ -19,6 +18,8 @@ export default {
     "missingImage": "圖片無法使用，請重新新增或執行。",
     "incomplete": "請填寫提示詞、連線設定和實際模型。",
     "unavailable": "模型設定或服務無法使用，請檢查設定。",
-    "emptyOutput": "模型沒有傳回可顯示的內容。",
+    "emptyOutput": "模型沒有傳回可顯示的內容。"
   }
-}
+};
+
+export default messages;

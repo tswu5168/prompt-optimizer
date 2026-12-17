@@ -77,10 +77,10 @@ describe('Prompt-iterate evaluation templates', () => {
       expect(system).toContain('## Workflow')
       expect(system).toContain('Focus Brief')
       expect(system).toContain('patchPlan')
-      expect(system).toContain('只输出合法 JSON')
+      expect(system).toContain('只輸出合法 JSON')
 
-      expect(user).toContain('## 当前工作区')
-      expect(user).toContain('### 分析证据（JSON）')
+      expect(user).toContain('## 當前工作區')
+      expect(user).toContain('### 分析證據（JSON）')
       expect(user).toContain('"focusBrief":')
     }
   })

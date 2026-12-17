@@ -281,7 +281,7 @@ export function useEvaluation(
     if (options.language?.value) {
       return options.language.value
     }
-    return locale.value.startsWith('en') ? 'en' : 'zh'
+    return locale.value.startsWith('zh') ? 'zh' : 'en'
   }
 
   const getModeConfig = (): EvaluationModeConfig => ({

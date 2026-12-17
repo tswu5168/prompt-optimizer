@@ -35,27 +35,29 @@ describe('i18n bootstrap helpers', () => {
     expect(resolveDefaultLocale('')).toBe('en-US')
   })
 
-  it('maps Chinese browser languages to supported Chinese locales', () => {
-    expect(resolveDefaultLocale('zh-CN')).toBe('zh-CN')
-    expect(resolveDefaultLocale('zh-SG')).toBe('zh-CN')
+  it('maps every Chinese browser language to Traditional Chinese (Taiwan)', () => {
+    expect(resolveDefaultLocale('zh-CN')).toBe('zh-TW')
+    expect(resolveDefaultLocale('zh-SG')).toBe('zh-TW')
     expect(resolveDefaultLocale('zh-TW')).toBe('zh-TW')
     expect(resolveDefaultLocale('zh-HK')).toBe('zh-TW')
     expect(resolveDefaultLocale('zh-Hant')).toBe('zh-TW')
   })
 
-  it('keeps supported saved locales', () => {
-    expect(sanitizeSupportedLocale('zh-CN')).toBe('zh-CN')
+  it('keeps supported saved locales and maps zh-CN to zh-TW', () => {
+    expect(sanitizeSupportedLocale('zh-CN')).toBe('zh-TW')
     expect(sanitizeSupportedLocale('zh-TW')).toBe('zh-TW')
     expect(sanitizeSupportedLocale('en-US')).toBe('en-US')
+    expect(sanitizeSupportedLocale('ja-JP')).toBe('ja-JP')
   })
 
   it('normalizes legacy short locale values', () => {
-    expect(sanitizeSupportedLocale('zh')).toBe('zh-CN')
+    expect(sanitizeSupportedLocale('zh')).toBe('zh-TW')
     expect(sanitizeSupportedLocale('en')).toBe('en-US')
+    expect(sanitizeSupportedLocale('ja')).toBe('ja-JP')
   })
 
   it('falls back to en-US for unsupported saved locales', () => {
-    expect(sanitizeSupportedLocale('ja-JP')).toBe('en-US')
+    expect(sanitizeSupportedLocale('ko-KR')).toBe('en-US')
     expect(sanitizeSupportedLocale('')).toBe('en-US')
     expect(sanitizeSupportedLocale(undefined)).toBe('en-US')
   })
@@ -75,9 +77,9 @@ describe('i18n bootstrap helpers', () => {
 
     await initializeI18nWithStorage()
 
-    expect(i18n.global.locale.value).toBe('zh-CN')
+    expect(i18n.global.locale.value).toBe('zh-TW')
     expect(get).toHaveBeenCalledWith(UI_SETTINGS_KEYS.PREFERRED_LANGUAGE, null)
-    expect(set).toHaveBeenCalledWith(UI_SETTINGS_KEYS.PREFERRED_LANGUAGE, 'zh-CN')
+    expect(set).toHaveBeenCalledWith(UI_SETTINGS_KEYS.PREFERRED_LANGUAGE, 'zh-TW')
   })
 
   it('normalizes legacy zh preference during initialization instead of overwriting it with English', async () => {
@@ -95,8 +97,8 @@ describe('i18n bootstrap helpers', () => {
 
     await initializeI18nWithStorage()
 
-    expect(i18n.global.locale.value).toBe('zh-CN')
-    expect(set).toHaveBeenCalledWith(UI_SETTINGS_KEYS.PREFERRED_LANGUAGE, 'zh-CN')
+    expect(i18n.global.locale.value).toBe('zh-TW')
+    expect(set).toHaveBeenCalledWith(UI_SETTINGS_KEYS.PREFERRED_LANGUAGE, 'zh-TW')
   })
 
   it('uses endonyms for language switcher labels in every locale bundle', () => {
@@ -104,6 +106,7 @@ describe('i18n bootstrap helpers', () => {
       'zh-CN': '简体中文',
       'zh-TW': '繁體中文',
       'en-US': 'English',
+      'ja-JP': '日本語',
     }
 
     expect(zhCN.settings.languageSwitcher.languages).toEqual(expected)

@@ -1,11 +1,15 @@
 {
-  "name": "prompt-optimizer",
+  // Simon Synapse Prompt Optimizer on Cloudflare Pages (same setup as 天紀紫微斗數).
+  // Build command (set in the Pages dashboard):
+  //   pnpm -F @prompt-optimizer/core build && pnpm -F @prompt-optimizer/ui build && pnpm -F @prompt-optimizer/web build
+  // Secret (dashboard only, never committed): OPENROUTER_API_KEY
+  // Optional KV binding: PROMPT_KV (daily counters only)
+  "name": "simon-prompt-optimizer",
+  "pages_build_output_dir": "packages/web/dist",
   "compatibility_date": "2026-05-27",
-  "build": {
-    "command": "pnpm -F @prompt-optimizer/core build && pnpm -F @prompt-optimizer/ui build && pnpm -F @prompt-optimizer/web build"
-  },
-  "assets": {
-    "directory": "packages/web/dist",
-    "not_found_handling": "single-page-application"
+  "vars": {
+    "ALLOWED_ORIGINS": "https://prompt.simonsynapse.net",
+    "DAILY_LIMIT_GLOBAL": "300",
+    "DAILY_LIMIT_PER_IP": "60"
   }
 }

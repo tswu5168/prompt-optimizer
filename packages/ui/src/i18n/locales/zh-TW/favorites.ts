@@ -4,7 +4,7 @@ const messages = {
     "page": {
       "title": "收藏夾",
       "returnToWorkspace": "返回工作區",
-      "closeTitle": "關閉收藏夾並返回優化工作區"
+      "closeTitle": "關閉收藏夾並返回最佳化工作區"
     },
     "sourceAsset": {
       "tooltip": "關聯收藏",
@@ -19,7 +19,7 @@ const messages = {
       "title": "版本",
       "current": "目前",
       "itemLabel": "v{version}",
-      "previewTitle": "查看版本 v{version}",
+      "previewTitle": "檢視版本 v{version}",
       "closePreview": "關閉",
       "currentVersion": "目前版本 v{version}",
       "createdAt": "建立 {time}",
@@ -64,21 +64,21 @@ const messages = {
       "emptyDescription": "還沒有收藏任何提示詞",
       "importDialog": {
         "title": "匯入收藏",
-          "sourceLabel": "資料來源",
-          "sourceFile": "上傳檔案",
-          "sourcePaste": "貼上 JSON",
-          "sourceGarden": "Prompt Garden",
-          "selectFile": "選擇 Zip / JSON / 分享 HTML / 原始 PNG 檔案",
-          "uploadHint": "點選或拖曳收藏檔案到此處匯入",
-          "supportFormat": "同一入口支援 .po-favorites.zip、.json、分享 .html/.htm、原始 .png",
-          "orPasteJson": "或貼上匯出的收藏 JSON",
-          "pastePlaceholder": "貼上收藏資料...",
-          "gardenTitle": "從 Prompt Garden 匯入收藏",
-          "gardenHint": "可以先去 Garden 發現文生圖提示詞，再貼上匯入碼或包含 importCode 的連結儲存到收藏。",
-          "gardenDiscover": "去 Garden 發現",
-          "gardenPlaceholder": "輸入匯入碼，例如 ZH-NB-001{'@'}ex-001",
-          "gardenCodeRequired": "請先貼上 Prompt Garden 匯入碼",
-          "mergeStrategy": "合併策略",
+        "sourceLabel": "資料來源",
+        "sourceFile": "上傳檔案",
+        "sourcePaste": "貼上 JSON",
+        "sourceGarden": "Prompt Garden",
+        "selectFile": "選擇 Zip / JSON / 分享 HTML / 原始 PNG 檔案",
+        "uploadHint": "點選或拖曳收藏檔案到此處匯入",
+        "supportFormat": "同一入口支援 .po-favorites.zip、.json、分享 .html/.htm、原始 .png",
+        "orPasteJson": "或貼上匯出的收藏 JSON",
+        "pastePlaceholder": "貼上收藏資料...",
+        "gardenTitle": "從 Prompt Garden 匯入收藏",
+        "gardenHint": "可以先去 Garden 發現文生圖提示詞，再貼上匯入碼或包含 importCode 的連結儲存到收藏。",
+        "gardenDiscover": "去 Garden 發現",
+        "gardenPlaceholder": "輸入匯入碼，例如 ZH-NB-001{'@'}ex-001",
+        "gardenCodeRequired": "請先貼上 Prompt Garden 匯入碼",
+        "mergeStrategy": "合併策略",
         "skipDuplicate": "跳過重複",
         "overwriteDuplicate": "覆蓋重複",
         "createCopy": "建立副本",
@@ -121,7 +121,7 @@ const messages = {
         "deleteFailed": "刪除失敗",
         "copySuccess": "已複製到剪貼簿",
         "copyFailed": "複製失敗",
-        "copiedOptimized": "已複製優化後的提示詞",
+        "copiedOptimized": "已複製最佳化後的提示詞",
         "copiedReasoning": "已複製推理內容",
         "copiedAll": "已複製內容",
         "shareComingSoon": "分享功能即將上線",
@@ -130,7 +130,7 @@ const messages = {
       "preview": {
         "title": "收藏詳情",
         "updatedAt": "更新於 {time}",
-        "selectFavorite": "選擇一條收藏後即可在這裡查看詳情",
+        "selectFavorite": "選擇一條收藏後即可在這裡檢視詳情",
         "backToList": "返回列表",
         "listTitle": "收藏列表",
         "contentTitle": "正文內容",
@@ -352,7 +352,7 @@ const messages = {
         "titleSuffix": "Prompt Optimizer 收藏分享",
         "eyebrow": "Prompt Optimizer 收藏分享",
         "metaPrefix": "Prompt Optimizer 收藏分享",
-        "headerImportNote": "匯入：訪問 https://prompt.always200.com/ → 收藏夾 → 匯入 → 上傳此 HTML 檔案。",
+        "headerImportNote": "匯入：訪問 https://prompt.simonsynapse.net/ → 收藏夾 → 匯入 → 上傳此 HTML 檔案。",
         "copy": "複製",
         "copied": "已複製",
         "copyFailed": "複製失敗",
@@ -361,9 +361,9 @@ const messages = {
         "output": "輸出",
         "importNoteTitle": "匯入說明",
         "current": "目前",
-        "htmlImportNoteBody1": "匯入：訪問 https://prompt.always200.com/ → 收藏夾 → 匯入 → 上傳此 HTML 檔案。",
+        "htmlImportNoteBody1": "匯入：訪問 https://prompt.simonsynapse.net/ → 收藏夾 → 匯入 → 上傳此 HTML 檔案。",
         "htmlImportNoteBody2": "請使用原始 HTML 檔案恢復內嵌資料和圖片。",
-        "pngImportNoteText": "匯入：訪問 https://prompt.always200.com/ → 收藏夾 → 匯入 → 上傳原始 PNG 檔案。\n必須使用原圖；截圖、壓縮、轉格式或重新儲存會遺失匯入資料。",
+        "pngImportNoteText": "匯入：訪問 https://prompt.simonsynapse.net/ → 收藏夾 → 匯入 → 上傳原始 PNG 檔案。\n必須使用原圖；截圖、壓縮、轉格式或重新儲存會遺失匯入資料。",
         "exampleTitle": "範例 {index}",
         "exampleOutputAlt": "範例 {index} 輸出",
         "exampleInputAlt": "範例 {index} 輸入",
@@ -375,18 +375,18 @@ const messages = {
       }
     },
     "dialog": {
+      "createTitle": "新建收藏",
+      "editTitle": "編輯收藏",
+      "saveTitle": "儲存到收藏夾",
+      "saveTarget": {
         "createTitle": "新建收藏",
-        "editTitle": "編輯收藏",
-        "saveTitle": "儲存到收藏夾",
-        "saveTarget": {
-          "createTitle": "新建收藏",
-          "updateTitle": "更新收藏",
-          "create": "新建收藏",
-          "update": "更新已有",
-          "targetPlaceholder": "選擇要更新的收藏",
-          "targetMissing": "請選擇一個已有收藏，或切換為新建收藏。"
-        },
-        "basicInfo": "基礎資訊",
+        "updateTitle": "更新收藏",
+        "create": "新建收藏",
+        "update": "更新已有",
+        "targetPlaceholder": "選擇要更新的收藏",
+        "targetMissing": "請選擇一個已有收藏，或切換為新建收藏。"
+      },
+      "basicInfo": "基礎資訊",
       "changed": "已修改",
       "pendingChanges": {
         "title": "待儲存變更",
@@ -404,8 +404,8 @@ const messages = {
       "functionModeLabel": "功能模式",
       "descriptionLabel": "描述",
       "descriptionPlaceholder": "描述這個提示詞的用途和特點",
-      "optimizationModeLabel": "優化模式",
-      "optimizationModePlaceholder": "選擇優化模式",
+      "optimizationModeLabel": "最佳化模式",
+      "optimizationModePlaceholder": "選擇最佳化模式",
       "imageModeLabel": "圖像模式",
       "imageModePlaceholder": "選擇圖像模式",
       "tagsLabel": "標籤",
@@ -560,9 +560,9 @@ const messages = {
         "uncategorized": "未分類",
         "uncategorizedDesc": "預設分類",
         "systemPrompt": "系統提示詞",
-        "systemPromptDesc": "優化後的系統提示詞",
+        "systemPromptDesc": "最佳化後的系統提示詞",
         "userPrompt": "使用者提示詞",
-        "userPromptDesc": "優化後的使用者提示詞",
+        "userPromptDesc": "最佳化後的使用者提示詞",
         "creativeWriting": "創意寫作",
         "creativeWritingDesc": "創意寫作相關的提示詞",
         "programming": "程式開發",
@@ -572,6 +572,6 @@ const messages = {
       }
     }
   }
-} as const;
+};
 
 export default messages;

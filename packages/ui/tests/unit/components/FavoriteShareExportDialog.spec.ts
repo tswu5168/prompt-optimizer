@@ -128,7 +128,7 @@ vi.mock('vue-i18n', async (importOriginal) => {
           'favorites.share.document.titleSuffix': i18nLocale.value === 'zh-CN' ? 'Prompt Optimizer 收藏分享' : 'Prompt Optimizer Favorite Share',
           'favorites.share.document.eyebrow': i18nLocale.value === 'zh-CN' ? 'Prompt Optimizer 收藏分享' : 'Prompt Optimizer Favorite Share',
           'favorites.share.document.metaPrefix': i18nLocale.value === 'zh-CN' ? '收藏分享' : 'Prompt Optimizer favorite share',
-          'favorites.share.document.headerImportNote': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.always200.com/ → 收藏夹 → 导入 → 上传此 HTML 文件。' : 'Import: open https://prompt.always200.com/ -> Favorites -> Import -> upload this HTML file.',
+          'favorites.share.document.headerImportNote': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.simonsynapse.net/ → 收藏夹 → 导入 → 上传此 HTML 文件。' : 'Import: open https://prompt.simonsynapse.net/ -> Favorites -> Import -> upload this HTML file.',
           'favorites.share.document.copy': i18nLocale.value === 'zh-CN' ? '复制' : 'Copy',
           'favorites.share.document.copied': i18nLocale.value === 'zh-CN' ? '已复制' : 'Copied',
           'favorites.share.document.copyFailed': i18nLocale.value === 'zh-CN' ? '复制失败' : 'Failed',
@@ -137,9 +137,9 @@ vi.mock('vue-i18n', async (importOriginal) => {
           'favorites.share.document.output': i18nLocale.value === 'zh-CN' ? '输出' : 'Output',
           'favorites.share.document.importNoteTitle': i18nLocale.value === 'zh-CN' ? '导入说明' : 'Import Note',
           'favorites.share.document.current': i18nLocale.value === 'zh-CN' ? '当前' : 'current',
-          'favorites.share.document.htmlImportNoteBody1': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.always200.com/ → 收藏夹 → 导入 → 上传此 HTML 文件。' : 'Import: open https://prompt.always200.com/ -> Favorites -> Import -> upload this HTML file.',
+          'favorites.share.document.htmlImportNoteBody1': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.simonsynapse.net/ → 收藏夹 → 导入 → 上传此 HTML 文件。' : 'Import: open https://prompt.simonsynapse.net/ -> Favorites -> Import -> upload this HTML file.',
           'favorites.share.document.htmlImportNoteBody2': i18nLocale.value === 'zh-CN' ? '请使用原始 HTML 文件恢复数据。' : 'Use the original HTML file to restore data.',
-          'favorites.share.document.pngImportNoteText': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.always200.com/ → 收藏夹 → 导入 → 上传原始 PNG 文件。\n必须使用原图。' : 'Import: open https://prompt.always200.com/ -> Favorites -> Import -> upload the original PNG file.',
+          'favorites.share.document.pngImportNoteText': i18nLocale.value === 'zh-CN' ? '导入：访问 https://prompt.simonsynapse.net/ → 收藏夹 → 导入 → 上传原始 PNG 文件。\n必须使用原图。' : 'Import: open https://prompt.simonsynapse.net/ -> Favorites -> Import -> upload the original PNG file.',
           'favorites.share.document.exampleTitle': i18nLocale.value === 'zh-CN' ? `示例 ${params?.index ?? ''}` : `Example ${params?.index ?? ''}`,
           'favorites.share.document.exampleOutputAlt': i18nLocale.value === 'zh-CN' ? `示例 ${params?.index ?? ''} 输出` : `Example ${params?.index ?? ''} output`,
           'favorites.share.document.exampleInputAlt': i18nLocale.value === 'zh-CN' ? `示例 ${params?.index ?? ''} 输入` : `Example ${params?.index ?? ''} input`,
@@ -262,7 +262,7 @@ describe('FavoriteShareExportDialog', () => {
       }),
       branding: {
         projectName: 'Prompt Optimizer',
-        projectUrl: 'https://prompt.always200.com/',
+        projectUrl: 'https://prompt.simonsynapse.net/',
       },
     }))
     expect(wrapper.find('[data-testid="favorite-share-preview-html"]').exists()).toBe(true)

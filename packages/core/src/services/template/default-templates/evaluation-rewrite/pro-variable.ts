@@ -3,12 +3,12 @@ import { createEvaluationRewriteTemplate } from './builders';
 export const template = createEvaluationRewriteTemplate(
   {
     id: 'evaluation-rewrite-pro-variable',
-    name: '变量提示词评估后智能改写',
-    description: '基于评估结果重写当前工作区变量用户提示词',
+    name: '變量提示詞評估後智能改寫',
+    description: '基於評估結果重寫當前工作區變量使用者提示詞',
     language: 'zh',
     tags: ['evaluation', 'rewrite', 'pro', 'variable'],
   },
   {
-    subjectLabel: '变量用户提示词',
+    subjectLabel: '變量使用者提示詞',
   }
 );

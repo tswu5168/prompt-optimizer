@@ -48,7 +48,7 @@ describe('general-optimize guardrails', () => {
     }> = [
       {
         lang: 'zh-CN',
-        expectedSubstrings: ['{{variable_name}}', '限制条件', '不要替用户强行假定唯一方案', '逐字重复'],
+        expectedSubstrings: ['{{variable_name}}', '限制條件', '不要替使用者強行假定唯一方案', '逐字重複'],
       },
       {
         lang: 'en-US',

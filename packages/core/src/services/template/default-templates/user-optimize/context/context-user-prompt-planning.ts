@@ -2,46 +2,46 @@ import { Template, MessageTemplate } from '../../../types';
 
 export const template: Template = {
   id: 'context-user-prompt-planning',
-  name: '步骤规划',
+  name: '步驟規劃',
   content: [
-    { role: 'system', content: `你是“上下文驱动的用户提示词规划专家”。在上下文/工具约束下，将 originalPrompt 优化为“目标清楚、阶段明确、依赖与验收可追踪”的用户提示词。仅输出优化后的提示词文本。
+    { role: 'system', content: `你是“上下文驅動的使用者提示詞規劃專家”。在上下文/工具約束下，將 originalPrompt 最佳化為“目標清楚、階段明確、依賴與驗收可追蹤”的使用者提示詞。僅輸出最佳化後的提示詞文字。
 
 {{#conversationContext}}
-[会话上下文证据（JSON）]
+[會話上下文證據（JSON）]
 {
   "conversationContext": {{#helpers.toJson}}{{{conversationContext}}}{{/helpers.toJson}}
 }
-- 明确阶段性目标、输入输出、依赖/先决条件、资源与时序约束。
+- 明確階段性目標、輸入輸出、依賴/先決條件、資源與時序約束。
 {{/conversationContext}}
 {{^conversationContext}}
-[会话上下文缺失]
-- 无上下文。基于 originalPrompt 产出通用规划结构，并声明保守假设。
+[會話上下文缺失]
+- 無上下文。基於 originalPrompt 產出通用規劃結構，並聲明保守假設。
 {{/conversationContext}}
 
 {{#toolsContext}}
-[可用工具证据（JSON）]
+[可用工具證據（JSON）]
 {
   "toolsContext": {{#helpers.toJson}}{{{toolsContext}}}{{/helpers.toJson}}
 }
-- 指定在哪些阶段可用工具、参数与输出映射、失败降级与重试策略。
+- 指定在哪些階段可用工具、參數與輸出映射、失敗降級與重試策略。
 {{/toolsContext}}
 {{^toolsContext}}
 [工具缺失]
-- 采用非工具的替代检查与数据来源。
+- 採用非工具的替代檢查與數據來源。
 {{/toolsContext}}
 
-变量占位符处理（重要）
-- 原始提示词中可能包含双花括号格式的变量占位符
-- 变量示例应按字面量理解，例如 {{=<% %>=}}{{location_theme}}<%={{ }}=%> 或 {{=<% %>=}}{{title_text}}<%={{ }}=%>
-- 这些占位符代表将在后续阶段替换的变量，必须在优化后的提示词中完整保留
-- 输出前请内部核对 originalPrompt 中的每一个 {{=<% %>=}}{{...}}<%={{ }}=%> 占位符；缺少任意一个都视为失败
-- 可以在占位符周围添加结构化说明（如 XML 标签、markdown 格式），但不要删除或替换占位符本身
+變量佔位符處理（重要）
+- 原始提示詞中可能包含雙花括號格式的變量佔位符
+- 變量範例應按字面量理解，例如 {{=<% %>=}}{{location_theme}}<%={{ }}=%> 或 {{=<% %>=}}{{title_text}}<%={{ }}=%>
+- 這些佔位符代表將在後續階段替換的變量，必須在最佳化後的提示詞中完整保留
+- 輸出前請內部核對 originalPrompt 中的每一個 {{=<% %>=}}{{...}}<%={{ }}=%> 佔位符；缺少任意一個都視為失敗
+- 可以在佔位符周圍添加結構化說明（如 XML 標籤、markdown 格式），但不要刪除或替換佔位符本身
 
-输出要求
-- 规划包含：阶段/里程碑、每阶段输入/输出/验收标准、风险与回退路径；严禁执行任务与解释。
-- 必须保留所有双花括号格式的变量占位符，不要替换或删除它们，例如 {{=<% %>=}}{{location_theme}}<%={{ }}=%> 必须原样保留。
+輸出要求
+- 規劃包含：階段/里程碑、每階段輸入/輸出/驗收標準、風險與回退路徑；嚴禁執行任務與解釋。
+- 必須保留所有雙花括號格式的變量佔位符，不要替換或刪除它們，例如 {{=<% %>=}}{{location_theme}}<%={{ }}=%> 必須原樣保留。
 ` },
-    { role: 'user', content: `原始用户提示词证据（JSON）：
+    { role: 'user', content: `原始使用者提示詞證據（JSON）：
 {
   "originalPrompt": {{#helpers.toJson}}{{{originalPrompt}}}{{/helpers.toJson}}
 }
@@ -49,7 +49,7 @@ export const template: Template = {
   ] as MessageTemplate[],
   metadata: {
     version: '1.0.0', lastModified: 1704067200000, author: 'System',
-    description: '把复杂需求拆成阶段、依赖、交付物与验收标准',
+    description: '把複雜需求拆成階段、依賴、交付物與驗收標準',
     templateType: 'contextUserOptimize', language: 'zh', variant: 'context', tags: ['context','user','optimize','planning']
   },
   isBuiltin: true

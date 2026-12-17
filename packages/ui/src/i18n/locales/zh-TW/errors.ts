@@ -3,7 +3,7 @@ const messages = {
     "evaluation": {
       "validation": "評估請求驗證錯誤: {details}",
       "model_not_found": "評估模型錯誤: 模型 \"{context}\" 不存在或未啟用",
-      "template_not_found": "評估模板錯誤: 模板 \"{context}\" 不存在",
+      "template_not_found": "評估範本錯誤: 範本 \"{context}\" 不存在",
       "parse": "評估結果解析錯誤: {details}",
       "execution": "評估執行錯誤: {details}"
     },
@@ -12,21 +12,21 @@ const messages = {
       "config": "配置錯誤: {details}",
       "validation": "驗證錯誤: {details}",
       "initialization": "初始化錯誤: {details}",
-      "api_key_required": "優化失敗: API密鑰不能為空",
-      "model_not_found": "優化失敗: 模型不存在",
-      "template_invalid": "優化失敗: 提示詞格式無效",
-      "empty_input": "優化失敗: 提示詞不能為空",
-      "optimization_failed": "優化失敗",
+      "api_key_required": "最佳化失敗: API金鑰不能為空",
+      "model_not_found": "最佳化失敗: 模型不存在",
+      "template_invalid": "最佳化失敗: 提示詞格式無效",
+      "empty_input": "最佳化失敗: 提示詞不能為空",
+      "optimization_failed": "最佳化失敗",
       "iteration_failed": "迭代失敗",
       "test_failed": "測試失敗",
-      "model_key_required": "優化失敗: 模型Key不能為空",
-      "input_too_long": "優化失敗: 輸入內容過長"
+      "model_key_required": "最佳化失敗: 模型Key不能為空",
+      "input_too_long": "最佳化失敗: 輸入內容過長"
     },
     "history": {
       "not_found": "未找到ID為 \"{context}\" 的歷史記錄",
       "chain": "歷史記錄鏈錯誤: {details}",
       "record_not_found": "記錄不存在: {details}",
-      "storage": "歷史記錄存儲錯誤: {details}",
+      "storage": "歷史記錄儲存錯誤: {details}",
       "validation": "記錄驗證錯誤: {details}"
     },
     "compare": {
@@ -34,25 +34,25 @@ const messages = {
       "calculation": "對比計算錯誤: {details}"
     },
     "storage": {
-      "read": "存儲讀取錯誤: {details}",
-      "write": "存儲寫入錯誤: {details}",
-      "delete": "存儲刪除錯誤: {details}",
-      "clear": "存儲清空錯誤: {details}",
-      "config": "存儲設定錯誤: {details}"
+      "read": "儲存讀取錯誤: {details}",
+      "write": "儲存寫入錯誤: {details}",
+      "delete": "儲存刪除錯誤: {details}",
+      "clear": "儲存清空錯誤: {details}",
+      "config": "儲存設定錯誤: {details}"
     },
     "model": {
       "validation": "模型驗證錯誤: {details}",
       "config": "模型配置錯誤: {details}"
     },
     "template": {
-      "load": "模板加載錯誤: {details}",
-      "not_found": "模板不存在: {context}",
-      "validation": "模板驗證錯誤: {details}",
-      "cache": "模板緩存錯誤: {details}",
-      "storage": "模板存儲錯誤: {details}"
+      "load": "範本載入錯誤: {details}",
+      "not_found": "範本不存在: {context}",
+      "validation": "範本驗證錯誤: {details}",
+      "cache": "範本快取錯誤: {details}",
+      "storage": "範本儲存錯誤: {details}"
     },
     "prompt": {
-      "optimization": "優化錯誤: {details}",
+      "optimization": "最佳化錯誤: {details}",
       "iteration": "迭代錯誤: {details}",
       "test": "測試錯誤: {details}",
       "service_dependency": "服務依賴錯誤: {details}"
@@ -62,7 +62,7 @@ const messages = {
       "already_exists": "收藏已存在",
       "category_not_found": "分類不存在: {context}",
       "validation": "驗證錯誤: {details}",
-      "storage": "存儲錯誤: {details}",
+      "storage": "儲存錯誤: {details}",
       "tag": "標籤錯誤: {details}",
       "tag_already_exists": "標籤已存在: {context}",
       "tag_not_found": "標籤不存在: {context}",
@@ -107,21 +107,21 @@ const messages = {
       "minimum_violation": "無法刪除最後一個上下文",
       "invalid_id": "無效的上下文ID: {context}",
       "import_format": "上下文匯入格式錯誤: {details}",
-      "invalid_store": "上下文存儲資料無效: {details}",
-      "storage": "上下文存儲錯誤: {details}",
+      "invalid_store": "上下文儲存資料無效: {details}",
+      "storage": "上下文儲存錯誤: {details}",
       "electron_api_unavailable": "目前環境不支援上下文服務"
     },
     "variable_extraction": {
-      "validation": "變量提取請求驗證錯誤: {details}",
-      "model_not_found": "變量提取模型不存在或未啟用: {context}",
-      "parse": "變量提取結果解析錯誤: {details}",
-      "execution": "變量提取執行錯誤: {details}"
+      "validation": "變數提取請求驗證錯誤: {details}",
+      "model_not_found": "變數提取模型不存在或未啟用: {context}",
+      "parse": "變數提取結果解析錯誤: {details}",
+      "execution": "變數提取執行錯誤: {details}"
     },
     "variable_value_generation": {
-      "validation": "變量值生成請求驗證錯誤: {details}",
-      "model_not_found": "變量值生成模型不存在或未啟用: {context}",
-      "parse": "變量值生成結果解析錯誤: {details}",
-      "execution": "變量值生成執行錯誤: {details}"
+      "validation": "變數值生成請求驗證錯誤: {details}",
+      "model_not_found": "變數值生成模型不存在或未啟用: {context}",
+      "parse": "變數值生成結果解析錯誤: {details}",
+      "execution": "變數值生成執行錯誤: {details}"
     },
     "import_export": {
       "export_failed": "匯出失敗: {details}",
@@ -139,6 +139,6 @@ const messages = {
       "ipc_serialization_failed": "IPC 序列化失敗: {details}"
     }
   }
-} as const;
+};
 
 export default messages;

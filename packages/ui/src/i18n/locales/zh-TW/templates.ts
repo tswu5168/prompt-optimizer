@@ -1,17 +1,17 @@
 const messages = {
   "templateManager": {
-    "title": "優化範本管理",
-    "optimizeTemplates": "系統提示詞優化範本",
-    "iterateTemplates": "迭代優化範本",
-    "iterateTemplatesSystem": "迭代優化範本（System）",
-    "iterateTemplatesUser": "迭代優化範本（User）",
-    "optimizeTemplatesContext": "系統提示詞優化範本（情境）",
-    "iterateTemplatesContext": "迭代優化範本（情境）",
-    "optimizeTemplateList": "系統提示詞優化範本清單",
-    "iterateTemplateList": "迭代優化範本清單",
-    "userOptimizeTemplates": "使用者提示詞優化範本",
-    "userOptimizeTemplatesContext": "使用者提示詞優化範本（情境）",
-    "userOptimizeTemplateList": "使用者提示詞優化範本清單",
+    "title": "最佳化範本管理",
+    "optimizeTemplates": "系統提示詞最佳化範本",
+    "iterateTemplates": "迭代最佳化範本",
+    "iterateTemplatesSystem": "迭代最佳化範本（System）",
+    "iterateTemplatesUser": "迭代最佳化範本（User）",
+    "optimizeTemplatesContext": "系統提示詞最佳化範本（情境）",
+    "iterateTemplatesContext": "迭代最佳化範本（情境）",
+    "optimizeTemplateList": "系統提示詞最佳化範本清單",
+    "iterateTemplateList": "迭代最佳化範本清單",
+    "userOptimizeTemplates": "使用者提示詞最佳化範本",
+    "userOptimizeTemplatesContext": "使用者提示詞最佳化範本（情境）",
+    "userOptimizeTemplateList": "使用者提示詞最佳化範本清單",
     "videoIterateTemplates": "影片 · 按回饋迭代",
     "videoOptimizeTemplates": "影片 · 提示詞生成",
     "imageText2ImageTemplates": "圖像 · 文生圖範本",
@@ -45,7 +45,7 @@ const messages = {
     "preview": "預覽",
     "fullscreen": "全螢幕",
     "fullscreenEdit": "全螢幕編輯",
-    "characterCount": "{count} 個字符",
+    "characterCount": "{count} 個字元",
     "convertToAdvanced": "轉換為進階格式",
     "migrationDescription": "將簡單範本轉換為進階訊息格式，提供更靈活的控制能力。",
     "originalTemplate": "原始範本",
@@ -107,7 +107,7 @@ const messages = {
     "languageChangeError": "切換內建範本語言失敗",
     "languageInitError": "初始化內建範本語言失敗",
     "type": {
-      "optimize": "優化",
+      "optimize": "最佳化",
       "iterate": "迭代"
     },
     "view": "檢視",
@@ -144,6 +144,6 @@ const messages = {
       "readFailed": "讀取檔案失敗"
     }
   }
-} as const;
+};
 
 export default messages;

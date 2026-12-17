@@ -3,13 +3,13 @@ import { createCompareTemplate } from '../../builders';
 export const template = createCompareTemplate(
   {
     id: 'evaluation-basic-system-compare',
-    name: '系统提示词对比评估',
-    description: '基于多测试快照对当前工作区系统提示词进行对比评估',
+    name: '系統提示詞對比評估',
+    description: '基於多測試快照對當前工作區系統提示詞進行對比評估',
     language: 'zh',
     tags: ['evaluation', 'compare', 'basic', 'system'],
   },
   {
-    subjectLabel: '系统提示词',
-    roleName: '系统提示词对比评估专家',
+    subjectLabel: '系統提示詞',
+    roleName: '系統提示詞對比評估專家',
   }
 );

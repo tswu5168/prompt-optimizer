@@ -24,7 +24,7 @@ const messages = {
     },
     "input": {
       "originalPrompt": "原始提示詞",
-      "originalPromptPlaceholder": "請輸入需要優化的圖像生成提示詞",
+      "originalPromptPlaceholder": "請輸入需要最佳化的圖像生成提示詞",
       "multiImagePromptPlaceholder": "請使用圖1 / 圖2 / 圖3 來描述圖片關係和生成目標",
       "image": "圖片",
       "imageAlt": "圖{index}",
@@ -38,21 +38,21 @@ const messages = {
       "replaceImage": "替換",
       "replaceImageAriaLabel": "替換圖片",
       "requestSize": "{count} 張圖片 · 預估 API 上傳 {size}",
-      "requestSizeWillCompress": "{count} 張圖片 · 預估 API 上傳 {size} · 優化前將自動壓縮至約 {limit}",
-      "optimizeTemplate": "優化範本",
+      "requestSizeWillCompress": "{count} 張圖片 · 預估 API 上傳 {size} · 最佳化前將自動壓縮至約 {limit}",
+      "optimizeTemplate": "最佳化範本",
       "templatePlaceholder": "請選擇範本",
       "textModel": "文字模型",
       "modelPlaceholder": "選擇模型",
-      "optimizing": "優化中...",
-      "cancelOptimization": "取消優化",
-      "optimizationCancelled": "已取消優化",
+      "optimizing": "最佳化中...",
+      "cancelOptimization": "取消最佳化",
+      "optimizationCancelled": "已取消最佳化",
       "firstTokenTimeout": "模型在 90 秒內未回傳任何內容，請檢查網路、模型能力或稍後重試",
-      "totalTimeout": "優化超過 3 分鐘，已自動停止；已回傳的內容會保留",
-      "optimizePrompt": "優化提示詞",
+      "totalTimeout": "最佳化超過 3 分鐘，已自動停止；已回傳的內容會保留",
+      "optimizePrompt": "最佳化提示詞",
       "extractFromImage": "參考圖",
       "extracting": "提取中",
       "extractCompleted": "圖片提取完成",
-      "extractCompletedWithVariables": "圖片提取完成，已識別 {count} 個本地變數並填入初始值",
+      "extractCompletedWithVariables": "圖片提取完成，已識別 {count} 個本機變數並填入初始值",
       "extractFailed": "圖片提取失敗"
     },
     "referenceImage": {
@@ -86,14 +86,14 @@ const messages = {
       "generateFailed": "圖像生成失敗",
       "missingRequiredFields": "請先選擇圖像模型（可在「模型連線 → 圖像」中新增）並確保有有效的提示詞",
       "missingVariables": "偵測到缺失或未填變數：{vars}",
-      "forbiddenTemplateSyntax": "不支援使用未轉義 Mustache 語法（如三花括號或 & 標籤），請使用一般變數占位符",
+      "forbiddenTemplateSyntax": "不支援使用未轉義 Mustache 語法（如三花括號或 & 標籤），請使用一般變數佔位符",
       "inputImageRequired": "請先上傳輸入圖像（圖生圖模式需要輸入圖）",
       "multiImageUnsupported": "目前模型不支援多圖輸入，請切換到支援多圖輸入的圖像模型",
       "generationCompleted": "圖像生成完成"
     },
     "results": {
       "originalPromptResult": "原始提示詞",
-      "optimizedPromptResult": "優化提示詞",
+      "optimizedPromptResult": "最佳化提示詞",
       "testResult": "測試結果",
       "download": "下載",
       "downloadFailed": "下載失敗",
@@ -103,7 +103,7 @@ const messages = {
       "copyError": "複製失敗",
       "textOutput": "文字輸出",
       "noOriginalResult": "暫無原始結果",
-      "noOptimizedResult": "暫無優化結果",
+      "noOptimizedResult": "暫無最佳化結果",
       "noGenerationResult": "暫無生成結果",
       "noImageModelTitle": "尚未設定圖像模型",
       "noImageModelDescription": "圖像生成需單獨設定生圖模型（與文字模型分開管理）。",
@@ -237,8 +237,8 @@ const messages = {
       "quickSwitch": {
         "title": "切換目前圖像模型",
         "placeholder": "選擇圖像模型",
-        "modelTagTitle": "點擊切換目前圖像配置的模型",
-        "fetchFailed": "取得線上圖像模型列表失敗：{error}，可繼續選擇本地預設模型。",
+        "modelTagTitle": "點選切換目前圖像配置的模型",
+        "fetchFailed": "取得線上圖像模型列表失敗：{error}，可繼續選擇本機預設模型。",
         "updateSuccess": "已切換為 {model}",
         "updateFailed": "切換圖像模型失敗：{error}"
       }
@@ -389,6 +389,6 @@ const messages = {
     "noReleasesFound": "未找到發布版本。此專案可能尚未發布任何版本。",
     "noStableReleasesFound": "未找到穩定版本。可能只有預發布版本可用。"
   }
-} as const;
+};
 
 export default messages;

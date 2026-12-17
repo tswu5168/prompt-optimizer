@@ -63,12 +63,12 @@ describe('Image result evaluation template guardrails', () => {
     const template = await templateManager.getTemplate('evaluation-image-text2image-result')
     const system = getFirstMessageContent(template, 'system')
 
-    expect(system).toContain('幸运命中')
-    expect(system).toContain('结果未遵循已明确提示')
-    expect(system).toContain('不是把一次幸运结果反向展开成“复刻这张图”的新长提示词')
-    expect(system).toContain('负面提示词')
-    expect(system).toContain('随机种子')
-    expect(system).toContain('只有同时满足以下条件时，才允许给 patchPlan')
+    expect(system).toContain('幸運命中')
+    expect(system).toContain('結果未遵循已明確提示')
+    expect(system).toContain('不是把一次幸運結果反向展開成“復刻這張圖”的新長提示詞')
+    expect(system).toContain('負面提示詞')
+    expect(system).toContain('隨機種子')
+    expect(system).toContain('只有同時滿足以下條件時，才允許給 patchPlan')
   })
 
   it('en-US template distinguishes lucky hits, prompt drift, and patch gating', async () => {

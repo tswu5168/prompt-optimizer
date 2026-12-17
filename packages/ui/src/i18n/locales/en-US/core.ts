@@ -90,7 +90,7 @@ const messages = {
     "context": "Context",
     "copySuccess": "Copied to clipboard",
     "copyFailed": "Copy Failed",
-    "appName": "Prompt Optimizer",
+    "appName": "Simon Prompt Optimizer",
     "selectFile": "Select File",
     "exporting": "Exporting...",
     "importing": "Importing...",
@@ -156,7 +156,7 @@ const messages = {
   "nav": {
     "home": "Home",
     "dashboard": "Dashboard",
-    "promptOptimizer": "Prompt Optimizer",
+    "promptOptimizer": "Simon Prompt Optimizer",
     "modelManager": "Model Connections",
     "history": "History",
     "templates": "Templates",
@@ -178,7 +178,7 @@ const messages = {
     }
   },
   "about": {
-    "title": "Prompt Optimizer",
+    "title": "Simon Prompt Optimizer",
     "website": "Website",
     "websiteLabel": "always200.com",
     "documentation": "Docs",
@@ -250,6 +250,7 @@ const messages = {
       "ariaLabel": "Switch language ({language})",
       "languages": {
         "zh-CN": "简体中文",
+        "ja-JP": "日本語",
         "zh-TW": "繁體中文",
         "en-US": "English"
       }

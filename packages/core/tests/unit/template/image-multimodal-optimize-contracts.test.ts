@@ -8,10 +8,10 @@ import { template as multiimageOptimizeZh } from '../../../src/services/template
 
 describe('image multimodal optimize template contracts', () => {
   const context: TemplateContext = {
-    originalPrompt: '保留图1中的人物，把他融合到图2的海边场景中',
+    originalPrompt: '保留圖1中的人物，把他融合到圖2的海邊場景中',
     hasInputImages: true,
     inputImageCount: 2,
-    inputImagesJson: '[{"index":1,"label":"图1","mimeType":"image/png"},{"index":2,"label":"图2","mimeType":"image/jpeg"}]',
+    inputImagesJson: '[{"index":1,"label":"圖1","mimeType":"image/png"},{"index":2,"label":"圖2","mimeType":"image/jpeg"}]',
   }
 
   it.each([
@@ -22,7 +22,7 @@ describe('image multimodal optimize template contracts', () => {
     const messages = TemplateProcessor.processTemplate(template, context)
     const combined = messages.map((message) => message.content).join('\n')
 
-    expect(combined).toContain('图片')
+    expect(combined).toContain('圖片')
     expect(combined).not.toContain('"b64"')
     expect(combined).not.toContain('{{inputImagesJson}}')
   })
@@ -31,9 +31,9 @@ describe('image multimodal optimize template contracts', () => {
     const messages = TemplateProcessor.processTemplate(multiimageOptimizeZh, context)
     const combined = messages.map((message) => message.content).join('\n')
 
-    expect(combined).toContain('图1')
-    expect(combined).toContain('图2')
-    expect(combined).toContain('图片')
+    expect(combined).toContain('圖1')
+    expect(combined).toContain('圖2')
+    expect(combined).toContain('圖片')
     expect(combined).not.toContain('"b64"')
     expect(combined).not.toContain('{{inputImagesJson}}')
   })

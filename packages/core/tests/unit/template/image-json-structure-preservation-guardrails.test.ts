@@ -56,10 +56,10 @@ function getFirstMessageContent(template: Template, role: MessageTemplate['role'
 
 function getRenderedFirstMessageContent(template: Template, role: MessageTemplate['role']): string {
   const messages = TemplateProcessor.processTemplate(template, {
-    originalPrompt: '生成 {{subject_name}} 在 {{scene}} 中的图像，保持 {{style_hint}} 风格',
-    lastOptimizedPrompt: '城市线描海报，地点为 {{location_theme}}，标题为 {{title_text}}',
-    iterateInput: '强化 {{visual_mood}} 并补充 {{local_clues}}',
-    promptContent: '请根据 {{location_theme}} 生成标题为 {{title_text}} 的海报',
+    originalPrompt: '生成 {{subject_name}} 在 {{scene}} 中的圖像，保持 {{style_hint}} 風格',
+    lastOptimizedPrompt: '城市線描海報，地點為 {{location_theme}}，標題為 {{title_text}}',
+    iterateInput: '強化 {{visual_mood}} 並補充 {{local_clues}}',
+    promptContent: '請根據 {{location_theme}} 生成標題為 {{title_text}} 的海報',
     inputImageCount: 2,
   })
   const message = messages.find((item) => item.role === role)
@@ -95,10 +95,10 @@ describe('Image JSON structure preservation guardrails', () => {
       const system = getFirstMessageContent(template, 'system')
       const renderedSystem = getRenderedFirstMessageContent(template, 'system')
 
-      expect(system).toContain('待优化内容本身是 JSON 对象、JSON 数组、JSON 风格对象')
-      expect(system).toContain('保留所有原始占位符')
-      expect(system).toContain('不要把自然语言输入包装成')
-      expect(renderedSystem).toContain('缺少任意一个')
+      expect(system).toContain('待最佳化內容本身是 JSON 對象、JSON 數組、JSON 風格對象')
+      expect(system).toContain('保留所有原始佔位符')
+      expect(system).toContain('不要把自然語言輸入包裝成')
+      expect(renderedSystem).toContain('缺少任意一個')
       expect(renderedSystem).toContain('{{placeholder}}')
       expect(renderedSystem).toContain('"{{subject}}"')
     }
@@ -142,12 +142,12 @@ describe('Image JSON structure preservation guardrails', () => {
     const zhUser = getRenderedFirstMessageContent(zhTemplate, 'user')
     const enUser = getRenderedFirstMessageContent(enTemplate, 'user')
 
-    expect(zhSystem).toContain('硬约束保真优先级')
-    expect(zhSystem).toContain('输出前保真自检')
-    expect(zhSystem).toContain('条件分支与显式短语保留')
-    expect(zhSystem).toContain('可验证短语保留')
-    expect(zhUser).toContain('缺少任意一个占位符都算失败')
-    expect(zhUser).toContain('硬约束短语尽量原词复用')
+    expect(zhSystem).toContain('硬約束保真優先級')
+    expect(zhSystem).toContain('輸出前保真自檢')
+    expect(zhSystem).toContain('條件分支與顯式短語保留')
+    expect(zhSystem).toContain('可驗證短語保留')
+    expect(zhUser).toContain('缺少任意一個佔位符都算失敗')
+    expect(zhUser).toContain('硬約束短語儘量原詞複用')
     expect(zhUser).toContain('{{...}}')
 
     expect(enSystem).toContain('Hard-Constraint Preservation Priority')
@@ -169,12 +169,12 @@ describe('Image JSON structure preservation guardrails', () => {
     const system = getFirstMessageContent(template, 'system')
     const renderedSystem = getRenderedFirstMessageContent(template, 'system')
 
-    expect(system).toContain('优先沿用原有 JSON 结构')
-    expect(system).toContain('保留所有原始占位符')
-    expect(system).toContain('不要把占位符替换成泛化名词')
-    expect(system).toContain('不要为了“更完整”而随意重命名字段或新增顶层字段')
-    expect(system).toContain('默认保持原有顶层字段集合不变')
-    expect(system).toContain('输出的顶层 key 集合必须与输入保持一致')
+    expect(system).toContain('優先沿用原有 JSON 結構')
+    expect(system).toContain('保留所有原始佔位符')
+    expect(system).toContain('不要把佔位符替換成泛化名詞')
+    expect(system).toContain('不要為了“更完整”而隨意重命名字段或新增頂層字段')
+    expect(system).toContain('預設保持原有頂層字段集合不變')
+    expect(system).toContain('輸出的頂層 key 集合必須與輸入保持一致')
     expect(renderedSystem).toContain('{{subject}}')
     expect(renderedSystem).toContain('{{title_text}}')
   })
@@ -208,9 +208,9 @@ describe('Image JSON structure preservation guardrails', () => {
     const template = await templateManager.getTemplate('image-iterate-general')
     const system = getFirstMessageContent(template, 'system')
 
-    expect(system).toContain('以 lastOptimizedPrompt 本身的结构为准')
-    expect(system).toContain('即使 iterateInput 没有提到 JSON，也要保持已有结构化 JSON 输出')
-    expect(system).toContain('保留所有原始占位符')
+    expect(system).toContain('以 lastOptimizedPrompt 本身的結構為準')
+    expect(system).toContain('即使 iterateInput 沒有提到 JSON，也要保持已有結構化 JSON 輸出')
+    expect(system).toContain('保留所有原始佔位符')
   })
 
   it('en-US image iterate template follows lastOptimizedPrompt structure instead of iterateInput phrasing', async () => {
@@ -293,7 +293,7 @@ describe('Image JSON structure preservation guardrails', () => {
       const rendered = getRenderedFirstMessageContent(template, role)
 
       expect(rendered).toContain(expected)
-      expect(rendered).toMatch(/缺少任意一个|missing any one/)
+      expect(rendered).toMatch(/缺少任意一個|missing any one/)
       expect(rendered).not.toContain('{{=<% %>=}}')
       expect(rendered).not.toContain('<%={{ }}=%>')
     }
@@ -340,7 +340,7 @@ describe('Image JSON structure preservation guardrails', () => {
 
     const zhVariableExtraction = await zhTemplateManager.getTemplate('variable-extraction')
     const enVariableExtraction = await enTemplateManager.getTemplate('variable-extraction')
-    expect(getRenderedFirstMessageContent(zhVariableExtraction, 'system')).toContain('{{变量}}')
+    expect(getRenderedFirstMessageContent(zhVariableExtraction, 'system')).toContain('{{變量}}')
     expect(getRenderedFirstMessageContent(enVariableExtraction, 'system')).toContain('{{variable}}')
 
     const cases = [
@@ -358,7 +358,7 @@ describe('Image JSON structure preservation guardrails', () => {
 
       expect(renderedSystem).toContain('{{location_theme}}')
       expect(renderedSystem).toContain('{{title_text}}')
-      expect(renderedSystem).toMatch(/缺少任意一个|missing any one/)
+      expect(renderedSystem).toMatch(/缺少任意一個|missing any one/)
       expect(renderedSystem).not.toContain('{{=<% %>=}}')
       expect(renderedSystem).not.toContain('<%={{ }}=%>')
     }
@@ -391,7 +391,7 @@ describe('Image JSON structure preservation guardrails', () => {
 
       expect(renderedSystem).toContain(expected)
       if (templateId === 'iterate' || templateId.startsWith('user-prompt-')) {
-        expect(renderedSystem).toMatch(/缺少任意一个|missing any one/)
+        expect(renderedSystem).toMatch(/缺少任意一個|missing any one/)
       }
       expect(renderedSystem).not.toContain('{{=<% %>=}}')
       expect(renderedSystem).not.toContain('<%={{ }}=%>')
@@ -420,7 +420,7 @@ describe('Image JSON structure preservation guardrails', () => {
     const zhTemplate = await zhTemplateManager.getTemplate('image2image-json-structured-optimize')
     const enTemplate = await enTemplateManager.getTemplate('image2image-json-structured-optimize-en')
 
-    const originalPrompt = '编辑 "{{subject_name}}"，保留 {{style_hint}} 风格。\n背景为 {{scene}}。'
+    const originalPrompt = '編輯 "{{subject_name}}"，保留 {{style_hint}} 風格。\n背景為 {{scene}}。'
     const expectedVariables = ['{{scene}}', '{{style_hint}}', '{{subject_name}}']
 
     for (const template of [zhTemplate, enTemplate]) {

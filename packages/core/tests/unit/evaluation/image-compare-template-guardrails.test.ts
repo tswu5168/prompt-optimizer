@@ -63,15 +63,15 @@ describe('Image compare evaluation template guardrails', () => {
     const template = await templateManager.getTemplate('evaluation-image-text2image-compare')
     const system = getFirstMessageContent(template, 'system')
 
-    expect(system).toContain('不允许主场优势')
-    expect(system).toContain('不能来自 workspacePrompt 自己额外写进去的细节')
-    expect(system).toContain('不要把“更贴近 workspacePrompt”误写成“更贴近 originalIntent”')
+    expect(system).toContain('不允許主場優勢')
+    expect(system).toContain('不能來自 workspacePrompt 自己額外寫進去的細節')
+    expect(system).toContain('不要把“更貼近 workspacePrompt”誤寫成“更貼近 originalIntent”')
     expect(system).toContain('mixed / limited advantage')
-    expect(system).toContain('workspaceAdvantage 通常不应超过 75')
-    expect(system).toContain('负面提示词')
-    expect(system).toContain('随机种子')
-    expect(system).toContain('如果 workspace 已经明显赢了且没有暴露出实质缺口，improvements 可以为空数组')
-    expect(system).toContain('只有同时满足以下条件时，才允许给 patchPlan')
+    expect(system).toContain('workspaceAdvantage 通常不應超過 75')
+    expect(system).toContain('負面提示詞')
+    expect(system).toContain('隨機種子')
+    expect(system).toContain('如果 workspace 已經明顯贏了且沒有暴露出實質缺口，improvements 可以為空數組')
+    expect(system).toContain('只有同時滿足以下條件時，才允許給 patchPlan')
   })
 
   it('en-US template forbids workspace bias and broad-intent overclaiming', async () => {

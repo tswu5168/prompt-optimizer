@@ -1,8 +1,8 @@
 const messages = {
   "promptOptimizer": {
-    "title": "提示詞優化器",
-    "inputPlaceholder": "請輸入需要優化的prompt...",
-    "optimize": "優化",
+    "title": "Simon 提示詞最佳化",
+    "inputPlaceholder": "請輸入需要最佳化的prompt...",
+    "optimize": "最佳化",
     "analyze": "分析",
     "analyzeTooltip": "僅診斷目前提示詞本身的品質與改進建議，不會修改原文或呼叫右側測試",
     "analyzing": "分析中...",
@@ -11,26 +11,26 @@ const messages = {
     "share": "分享",
     "export": "匯出",
     "originalPrompt": "原始提示詞",
-    "optimizeModel": "優化模型",
-    "templateLabel": "優化模板",
-    "originalPromptPlaceholder": "請輸入需要優化的原始提示詞...",
-    "optimizationMode": "優化模式",
-    "systemPrompt": "系統提示詞優化",
-    "userPrompt": "使用者提示詞優化",
+    "optimizeModel": "最佳化模型",
+    "templateLabel": "最佳化範本",
+    "originalPromptPlaceholder": "請輸入需要最佳化的原始提示詞...",
+    "optimizationMode": "最佳化模式",
+    "systemPrompt": "系統提示詞最佳化",
+    "userPrompt": "使用者提示詞最佳化",
     "systemPromptInput": "系統提示詞",
     "userPromptInput": "使用者提示詞",
     "systemPromptPlaceholder": "輸入設定 AI 角色、規則與輸出邊界的系統提示詞（例如：你是一位資深客服助手，回覆前先核對訂單號…）",
     "userPromptPlaceholder": "輸入想交給 AI 完成的具體任務（例如：幫我寫一封禮貌的週報催交郵件，100字以內…）",
-    "systemPromptHelp": "優化 AI 角色與長期規則（System Prompt），右側需搭配模擬使用者輸入驗證",
-    "userPromptHelp": "優化單條任務提示詞（如寫郵件、改文案），右側可直接執行看效果",
+    "systemPromptHelp": "最佳化 AI 角色與長期規則（System Prompt），右側需搭配模擬使用者輸入驗證",
+    "userPromptHelp": "最佳化單條任務提示詞（如寫郵件、改文案），右側可直接執行看效果",
     "contextManagement": "情境管理",
-    "optimizationContext": "優化情境",
+    "optimizationContext": "最佳化情境",
     "conversationContext": "對話情境",
-    "contextHelp": "在情境模式下，您可以新增對話情境來幫助 AI 更好地理解優化需求",
-    "contextTitle": "優化情境",
-    "contextDescription": "為優化提供對話背景，幫助AI更好地理解優化目標",
+    "contextHelp": "在情境模式下，您可以新增對話情境來幫助 AI 更好地理解最佳化需求",
+    "contextTitle": "最佳化情境",
+    "contextDescription": "為最佳化提供對話背景，幫助AI更好地理解最佳化目標",
     "enterPrompt": "輸入提示詞",
-    "placeholder": "請輸入需要優化的提示詞...",
+    "placeholder": "請輸入需要最佳化的提示詞...",
     "defaultOptimizationContext": {
       "proMulti": {
         "system": "你是一位詩人",
@@ -49,9 +49,9 @@ const messages = {
     "customBadge": "自訂",
     "predefinedDescriptions": {
       "originalPrompt": "目前原始提示詞內容",
-      "lastOptimizedPrompt": "最後一次優化的提示詞結果",
-      "iterateInput": "迭代優化的輸入內容",
-      "currentPrompt": "目前使用的提示詞（優化後或原始）",
+      "lastOptimizedPrompt": "最後一次最佳化的提示詞結果",
+      "iterateInput": "迭代最佳化的輸入內容",
+      "currentPrompt": "目前使用的提示詞（最佳化後或原始）",
       "userQuestion": "使用者問題或輸入",
       "conversationContext": "目前對話情境資訊",
       "toolsContext": "可用工具資訊（由系統自動注入）"
@@ -189,8 +189,8 @@ const messages = {
       "openEditor": "開啟編輯器"
     },
     "title": "對話管理",
-    "optimizeMessage": "優化選取的訊息",
-    "selectForOptimization": "選擇此訊息進行優化",
+    "optimizeMessage": "最佳化選取的訊息",
+    "selectForOptimization": "選擇此訊息進行最佳化",
     "selected": "已選取",
     "messageCount": "共 {count} 則訊息",
     "stats": {
@@ -202,7 +202,7 @@ const messages = {
     "quickTemplates": "快速範本",
     "clearAll": "清空全部",
     "noMessages": "暫無對話訊息",
-    "emptyHint": "新增 system / user / assistant 多輪訊息還原真實情境，點選其中一條即可單獨優化。",
+    "emptyHint": "新增 system / user / assistant 多輪訊息還原真實情境，點選其中一條即可單獨最佳化。",
     "addFirst": "新增第一則訊息",
     "addFirstMessage": "在下方新增您的第一則訊息",
     "addMessage": "新增訊息",
@@ -231,8 +231,8 @@ const messages = {
       "userPromptComparison": "對比使用者提示詞效果",
       "testSystemPrompt": "請測試這個系統提示詞的效果",
       "compareSystemPrompt": "請展示這個系統提示詞的能力",
-      "systemPromptOptimizeDefault": "系統提示詞優化預設情境",
-      "systemPromptOptimizeDefaultDesc": "預設的系統提示詞優化對話範本，包含原始提示詞和使用者問題",
+      "systemPromptOptimizeDefault": "系統提示詞最佳化預設情境",
+      "systemPromptOptimizeDefaultDesc": "預設的系統提示詞最佳化對話範本，包含原始提示詞和使用者問題",
       "systemDefault": "預設測試",
       "systemRoleTest": "角色能力展示",
       "systemCapabilityDemo": "功能示範",
@@ -279,7 +279,7 @@ const messages = {
     "clickToCreateVariable": "點選建立變數並開啟變數管理器",
     "clickToCopyVariable": "點選複製變數名稱到剪貼簿",
     "syncToTest": {
-      "success": "優化情境已同步到測試區域",
+      "success": "最佳化情境已同步到測試區域",
       "notSupported": "目前測試面板不支援對話同步"
     }
   },
@@ -293,12 +293,12 @@ const messages = {
     "sourceGlobal": "全域變數",
     "sourceTemporary": "臨時變數",
     "sourcePredefined": "預定義變數",
-    "autoCompleteHint": "輸入 {'{{'} 查看可用變數",
+    "autoCompleteHint": "輸入 {'{{'} 檢視可用變數",
     "emptyValue": "(空)",
     "valuePreview": "值: {value}"
   },
   "variableGuide": {
-    "inlineHint": "支援變數功能：輸入 {doubleBraces} 觸發自動補全 · 選中文字可提取為變數 · 懸停查看變數值"
+    "inlineHint": "支援變數功能：輸入 {doubleBraces} 觸發自動補全 · 選中文字可提取為變數 · 懸停檢視變數值"
   },
   "variableExtraction": {
     "dialogTitle": "提取為變數",
@@ -334,22 +334,22 @@ const messages = {
     }
   },
   "prompt": {
-    "optimized": "優化工作區",
-    "optimizing": "優化中...",
-    "continueOptimize": "繼續優化",
+    "optimized": "最佳化工作區",
+    "optimizing": "最佳化中...",
+    "continueOptimize": "繼續最佳化",
     "analyze": "分析",
     "originalVersion": "原始",
-    "originalVersionTooltip": "未經優化的原始輸入，編輯保存後將創建新版本",
+    "originalVersionTooltip": "未經最佳化的原始輸入，編輯儲存後將建立新版本",
     "applyToConversation": "套用到對話",
     "copy": "複製",
     "applyToTest": "套用到測試",
     "appliedToTest": "已套用到測試區，對話範本已自動配置",
-    "optimizedPlaceholder": "優化後的提示詞將顯示在這裡...",
-    "iterateDirection": "請輸入需要優化的方向：",
+    "optimizedPlaceholder": "最佳化後的提示詞將顯示在這裡...",
+    "iterateDirection": "請輸入需要最佳化的方向：",
     "iteratePlaceholder": "例如：使提示詞更簡潔、增加特定功能描述等...",
-    "confirmOptimize": "確認優化",
+    "confirmOptimize": "確認最佳化",
     "saveChanges": "儲存修改",
-    "saveChangesNote": "本地編輯已儲存",
+    "saveChangesNote": "本機編輯已儲存",
     "unsavedChangesConfirm": "目前內容有未儲存的變更，切換版本將遺失這些內容。是否繼續？",
     "iterateTitle": "選擇迭代範本",
     "selectIterateTemplate": "請選擇迭代範本：",
@@ -361,7 +361,7 @@ const messages = {
     },
     "error": {
       "noTemplate": "請先選擇迭代範本",
-      "noOptimizedPrompt": "請先優化提示詞"
+      "noOptimizedPrompt": "請先最佳化提示詞"
     }
   },
   "output": {
@@ -377,9 +377,9 @@ const messages = {
     }
   },
   "optimization": {
-    "contextTitle": "優化情境",
-    "contextDescription": "為優化提供對話背景，幫助AI更好地理解優化目標"
+    "contextTitle": "最佳化情境",
+    "contextDescription": "為最佳化提供對話背景，幫助AI更好地理解最佳化目標"
   }
-} as const;
+};
 
 export default messages;

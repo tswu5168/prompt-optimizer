@@ -108,7 +108,7 @@ class RuleBasedEvaluationLLM implements ILLMService {
     this.lastMessages = messages
     const text = messages.map((m) => m.content).join('\n\n')
 
-    const hasWorkspacePrompt = text.includes('## 当前工作区系统提示词')
+    const hasWorkspacePrompt = text.includes('## 當前工作區系統提示詞')
     const hasIterateRequirement = text.includes('"iterateRequirement":')
     const hasFocusBrief = text.includes('"focusBrief":')
 
@@ -116,20 +116,20 @@ class RuleBasedEvaluationLLM implements ILLMService {
       score: {
         overall: hasWorkspacePrompt && hasIterateRequirement && hasFocusBrief ? 92 : 60,
         dimensions: [
-          { key: 'goalClarity', label: '目标清晰度', score: 92 },
-          { key: 'instructionCompleteness', label: '指令完备度', score: 91 },
-          { key: 'structuralExecutability', label: '结构可执行性', score: 92 },
-          { key: 'ambiguityControl', label: '歧义控制', score: 93 },
-          { key: 'robustness', label: '稳健性', score: 92 },
+          { key: 'goalClarity', label: '目標清晰度', score: 92 },
+          { key: 'instructionCompleteness', label: '指令完備度', score: 91 },
+          { key: 'structuralExecutability', label: '結構可執行性', score: 92 },
+          { key: 'ambiguityControl', label: '歧義控制', score: 93 },
+          { key: 'robustness', label: '穩健性', score: 92 },
         ],
       },
       improvements: [
         hasFocusBrief
-          ? '优先围绕聚焦问题收敛输出结构要求。'
-          : '需要显式声明聚焦问题。',
+          ? '優先圍繞聚焦問題收斂輸出結構要求。'
+          : '需要顯式聲明聚焦問題。',
       ],
       patchPlan: [],
-      summary: hasFocusBrief ? '聚焦结构问题' : '缺少聚焦信息',
+      summary: hasFocusBrief ? '聚焦結構問題' : '缺少聚焦信息',
     })
   }
 
@@ -199,12 +199,12 @@ describe('Prompt-iterate template behavior', () => {
       evaluationModelKey: modelKey,
       mode: { functionMode: 'basic', subMode: 'system' },
       target: {
-        workspacePrompt: '# Profile\n...\n\n# Workflow\n...\n\n# Output\n默认只输出标题+正文',
-        referencePrompt: '旧版本（参考）',
+        workspacePrompt: '# Profile\n...\n\n# Workflow\n...\n\n# Output\n預設只輸出標題+正文',
+        referencePrompt: '舊版本（參考）',
       },
-      iterateRequirement: '需要简化最终输出结构，但不要误删提示词的章节骨架。',
+      iterateRequirement: '需要簡化最終輸出結構，但不要誤刪提示詞的章節骨架。',
       focus: {
-        content: '优先检查输出结构是否过重，而不是要求删除 Profile / Workflow 这些章节。',
+        content: '優先檢查輸出結構是否過重，而不是要求刪除 Profile / Workflow 這些章節。',
         source: 'user',
         priority: 'highest',
       },
@@ -213,14 +213,14 @@ describe('Prompt-iterate template behavior', () => {
     const result = await service.evaluate(request)
 
     const promptText = llm.lastMessages.map((m) => m.content).join('\n\n')
-    expect(promptText).toContain('## 当前工作区系统提示词')
-    expect(promptText).toContain('### 分析证据（JSON）')
+    expect(promptText).toContain('## 當前工作區系統提示詞')
+    expect(promptText).toContain('### 分析證據（JSON）')
     expect(promptText).toContain('"iterateRequirement":')
     expect(promptText).toContain('"focusBrief":')
-    expect(promptText).toContain('需要简化最终输出结构')
-    expect(promptText).toContain('优先检查输出结构是否过重')
+    expect(promptText).toContain('需要簡化最終輸出結構')
+    expect(promptText).toContain('優先檢查輸出結構是否過重')
 
-    expect(result.summary).toBe('聚焦结构问题')
-    expect(result.improvements.join('\n')).toContain('聚焦问题')
+    expect(result.summary).toBe('聚焦結構問題')
+    expect(result.improvements.join('\n')).toContain('聚焦問題')
   })
 })

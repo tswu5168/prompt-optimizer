@@ -44,11 +44,6 @@ interface LanguageOption {
 
 const availableLanguages = computed<LanguageOption[]>(() => [
   {
-    key: 'zh-CN',
-    label: t('settings.languageSwitcher.languages.zh-CN'),
-    locale: 'zh-CN'
-  },
-  {
     key: 'zh-TW',
     label: t('settings.languageSwitcher.languages.zh-TW'),
     locale: 'zh-TW'
@@ -57,6 +52,11 @@ const availableLanguages = computed<LanguageOption[]>(() => [
     key: 'en-US',
     label: t('settings.languageSwitcher.languages.en-US'),
     locale: 'en-US'
+  },
+  {
+    key: 'ja-JP',
+    label: t('settings.languageSwitcher.languages.ja-JP'),
+    locale: 'ja-JP'
   }
 ])
 
@@ -77,7 +77,7 @@ const dropdownOptions = computed<DropdownOption[]>(() => {
 })
 
 const isSupportedLocale = (value: unknown): value is SupportedLocale =>
-  value === 'zh-CN' || value === 'zh-TW' || value === 'en-US'
+  value === 'zh-TW' || value === 'en-US' || value === 'ja-JP'
 
 const handleLanguageSelect = async (key: string) => {
   if (!isSupportedLocale(key)) return

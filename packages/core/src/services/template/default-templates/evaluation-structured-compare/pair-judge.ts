@@ -3,8 +3,8 @@ import { createStructuredCompareTemplate } from './builders';
 export const template = createStructuredCompareTemplate(
   {
     id: 'evaluation-structured-compare-pair-judge',
-    name: '结构化对比成对判断',
-    description: '对单个 structured compare pair 做中间判断',
+    name: '結構化對比成對判斷',
+    description: '對單個 structured compare pair 做中間判斷',
     language: 'zh',
     tags: ['evaluation', 'structured-compare', 'pair-judge'],
   },
