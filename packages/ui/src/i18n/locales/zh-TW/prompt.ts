@@ -1,6 +1,6 @@
 const messages = {
   "promptOptimizer": {
-    "title": "Simon 提示詞最佳化",
+    "title": "賽腦爺 提示詞最佳話",
     "inputPlaceholder": "請輸入需要最佳化的prompt...",
     "optimize": "最佳化",
     "analyze": "分析",

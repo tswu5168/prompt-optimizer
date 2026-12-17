@@ -15,6 +15,7 @@
     </div>
     <PwaControls :prepare-for-update="prepareForUpdate" @update-lock="updateLocked = $event" />
     <SimonLab />
+    <AdDock />
 </template>
 
 <script setup lang="ts">
@@ -29,6 +30,7 @@ import { PromptOptimizerApp } from "@prompt-optimizer/ui";
 import { ref } from 'vue';
 import PwaControls from './pwa/PwaControls.vue';
 import SimonLab from './simon/SimonLab.vue';
+import AdDock from './simon/AdDock.vue';
 import type { WorkspaceUpdateHost, UpdatePreparation } from './pwa/update';
 
 const workspace = ref<WorkspaceUpdateHost | null>(null);

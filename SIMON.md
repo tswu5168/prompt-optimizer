@@ -1,4 +1,4 @@
-# Simon 提示詞最佳化（Simon Synapse 改版）
+# 賽腦爺 提示詞最佳話（Simon Synapse 改版）
 
 本專案改自開源專案 [Prompt Optimizer](https://github.com/linshenkx/prompt-optimizer)（作者 linshenkx），依 AGPL-3.0 授權公開修改後的原始碼。
 

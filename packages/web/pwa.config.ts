@@ -11,8 +11,8 @@ export function createPwaPlugin() {
     devOptions: { enabled: false },
     manifest: {
       id: './',
-      name: 'Simon 提示詞最佳化',
-      short_name: 'Simon Prompt',
+      name: '賽腦爺 提示詞最佳話',
+      short_name: '提示詞最佳話',
       description: '免費、不儲存資料的 AI 提示詞最佳化工具，附毒舌評審與台灣用語檢查。',
       lang: 'zh-TW',
       start_url: './',

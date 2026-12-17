@@ -490,7 +490,8 @@ textarea {
 .simon-quota-title { margin: 4px 0 8px; font-size: 20px; font-weight: 900; }
 .simon-quota-body { margin: 0 0 8px; line-height: 1.7; font-size: 15px; }
 @media (max-width: 600px) {
-  .simon-fab { left: 12px; bottom: 12px; padding: 10px 16px; font-size: 14px; }
+  /* Sit above the mobile bottom navigation bar. */
+  .simon-fab { left: 12px; bottom: 76px; padding: 10px 16px; font-size: 14px; }
   .simon-scores .score strong { font-size: 48px; }
   .simon-primary { margin-left: 0; }
 }

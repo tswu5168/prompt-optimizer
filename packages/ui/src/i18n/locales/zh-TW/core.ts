@@ -88,7 +88,7 @@ const messages = {
     "context": "上下文",
     "copySuccess": "複製成功",
     "copyFailed": "複製失敗",
-    "appName": "Simon 提示詞最佳化",
+    "appName": "賽腦爺 提示詞最佳話",
     "selectFile": "選擇檔案",
     "exporting": "匯出中...",
     "importing": "匯入中...",
@@ -156,7 +156,7 @@ const messages = {
   "nav": {
     "home": "首頁",
     "dashboard": "儀表板",
-    "promptOptimizer": "Simon 提示詞最佳化",
+    "promptOptimizer": "賽腦爺 提示詞最佳話",
     "modelManager": "模型連線",
     "history": "歷史紀錄",
     "templates": "最佳化範本",
@@ -178,7 +178,7 @@ const messages = {
     }
   },
   "about": {
-    "title": "Simon 提示詞最佳化",
+    "title": "賽腦爺 提示詞最佳話",
     "website": "官網",
     "websiteLabel": "always200.com",
     "documentation": "文件站",
