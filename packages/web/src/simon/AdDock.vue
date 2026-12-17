@@ -1,6 +1,6 @@
 <template>
-  <aside v-if="enabled && !collapsed" class="simon-ad-dock" :class="{ 'is-dark': dark }" aria-label="Advertisement">
-    <span class="simon-ad-dock__label">{{ label }}</span>
+  <aside v-if="enabled && !collapsed" class="simon-ad-dock" :aria-label="label">
+    <span class="simon-ad-dock__label" aria-hidden="true">{{ label }}</span>
     <ins
       ref="slot"
       class="adsbygoogle simon-ad-dock__slot"
@@ -32,7 +32,6 @@ type AdWindow = Window & { adsbygoogle?: unknown[]; googlefc?: GoogleFc }
 
 const enabled = typeof window !== 'undefined' && /(^|\.)simonsynapse\.net$/.test(window.location.hostname)
 const collapsed = ref(false)
-const dark = ref(false)
 const canManagePrivacy = ref(false)
 const slot = ref<HTMLElement | null>(null)
 
@@ -41,7 +40,6 @@ const label = computed(() => ({ 'zh-TW': '廣告', 'en-US': 'Ad', 'ja-JP': '広�
 const privacyLabel = computed(() => ({ 'zh-TW': '隱私權設定', 'en-US': 'Privacy settings', 'ja-JP': 'プライバシー設定' })[locale.value])
 
 let observer: MutationObserver | undefined
-let themeObserver: MutationObserver | undefined
 
 function setReserved(on: boolean) {
   document.documentElement.classList.toggle('simon-has-ad', on)
@@ -64,17 +62,15 @@ onMounted(() => {
   if (!enabled) return
   const w = window as AdWindow
   setReserved(true)
-  const syncDark = () => (dark.value = document.documentElement.classList.contains('dark'))
-  syncDark()
-  themeObserver = new MutationObserver(syncDark)
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 
   // Consent message (Privacy & messaging in AdSense): show a "privacy settings" link once it is ready.
   w.googlefc = w.googlefc || {}
   w.googlefc.callbackQueue = w.googlefc.callbackQueue || []
   w.googlefc.callbackQueue.push({ CONSENT_API_READY: () => (canManagePrivacy.value = true) })
 
-  loadScript()
+  // Ads wait until the page has finished loading, so they never compete with the app itself.
+  if (document.readyState === 'complete') loadScript()
+  else window.addEventListener('load', loadScript, { once: true })
   try {
     ;(w.adsbygoogle = w.adsbygoogle || []).push({})
   } catch {
@@ -94,7 +90,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   observer?.disconnect()
-  themeObserver?.disconnect()
+  window.removeEventListener('load', loadScript)
   setReserved(false)
 })
 </script>
@@ -107,6 +103,8 @@ html.simon-has-ad .compact-viewport-frame {
   max-height: calc(100dvh - var(--simon-ad-h)) !important;
 }
 html.simon-has-ad .simon-fab { bottom: calc(var(--simon-ad-h) + 12px) !important; }
+/* Dark theme follows the app's own switch (html.dark), no script needed. */
+html.dark .simon-ad-dock { background: #1c1f24; border-top-color: #3a414b; }
 @media (max-width: 600px) {
   html.simon-has-ad { --simon-ad-h: 64px; }
   html.simon-has-ad .simon-fab { bottom: calc(var(--simon-ad-h) + 76px) !important; }
@@ -131,7 +129,6 @@ html.simon-has-ad .simon-fab { bottom: calc(var(--simon-ad-h) + 12px) !important
   border-top: 1px solid #7d8b84;
   overflow: hidden;
 }
-.simon-ad-dock.is-dark { background: #1c1f24; border-top-color: #3a414b; }
 .simon-ad-dock__label {
   position: absolute;
   left: 8px;

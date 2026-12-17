@@ -1,155 +1,171 @@
 <template>
-  <button class="simon-fab" type="button" @click="open = true">
+  <button class="simon-fab" type="button" aria-haspopup="dialog" @click="open = true">
     <span class="simon-fab__fire" aria-hidden="true"></span>
     {{ t.fab }}
   </button>
 
-  <div v-if="open" class="simon-overlay" :class="{ 'is-dark': dark }" @click.self="open = false">
-    <div class="simon-dialog" role="dialog" aria-modal="true" :aria-label="t.title">
-      <header class="simon-head">
-        <div>
-          <h2>{{ t.title }}</h2>
-          <p>{{ t.subtitle }}</p>
+  <!-- Native modal dialog: top layer, focus trap, Esc / back gesture, light dismiss. -->
+  <dialog
+    ref="labDialog"
+    class="simon-dialog"
+    closedby="any"
+    aria-labelledby="simon-lab-title"
+    @close="open = false"
+    @click="lightDismiss"
+  >
+    <header class="simon-head">
+      <div>
+        <h2 id="simon-lab-title">{{ t.title }}</h2>
+        <p>{{ t.subtitle }}</p>
+      </div>
+      <button class="simon-close" type="button" :aria-label="t.close" @click="open = false">×</button>
+    </header>
+
+    <nav class="simon-tabs" role="tablist" :aria-label="t.title" @keydown="onTabKey">
+      <button
+        v-for="key in tabKeys"
+        :id="`simon-tab-${key}`"
+        :key="key"
+        type="button"
+        role="tab"
+        :aria-selected="tab === key"
+        :aria-controls="`simon-panel-${key}`"
+        :tabindex="tab === key ? 0 : -1"
+        :class="{ active: tab === key }"
+        @click="tab = key"
+      >{{ t.tabs[key] }}</button>
+    </nav>
+
+    <!-- Prompt Roast -->
+    <section v-if="tab === 'roast'" id="simon-panel-roast" class="simon-body" role="tabpanel" aria-labelledby="simon-tab-roast">
+      <label class="simon-label" for="simon-roast-input">{{ t.roast.inputLabel }}</label>
+      <textarea id="simon-roast-input" v-model="roastInput" rows="5" :placeholder="t.roast.placeholder" :maxlength="MAX_PROMPT_CHARS"></textarea>
+      <div class="simon-row">
+        <span id="simon-heat-label" class="simon-label">{{ t.roast.heat }}</span>
+        <div class="simon-heat" role="group" aria-labelledby="simon-heat-label">
+          <button
+            v-for="h in heats"
+            :key="h"
+            type="button"
+            :aria-pressed="heat === h"
+            :class="['heat-' + h, { active: heat === h }]"
+            @click="heat = h"
+          >{{ t.roast.heats[h] }}</button>
         </div>
-        <button class="simon-close" type="button" :aria-label="t.close" @click="open = false">×</button>
-      </header>
+        <button class="simon-primary" type="button" :disabled="loading" @click="runRoast">
+          {{ result ? t.roast.retry : t.roast.submit }}
+        </button>
+      </div>
+      <p class="simon-note">{{ t.roast.note }}</p>
 
-      <nav class="simon-tabs" role="tablist">
-        <button
-          v-for="key in tabKeys"
-          :key="key"
-          type="button"
-          role="tab"
-          :aria-selected="tab === key"
-          :class="{ active: tab === key }"
-          @click="tab = key"
-        >{{ t.tabs[key] }}</button>
-      </nav>
+      <p class="simon-loading" role="status">{{ loading ? loadingLine : '' }}</p>
+      <p v-if="error" class="simon-error" role="alert">{{ error }}</p>
 
-      <!-- Prompt Roast -->
-      <section v-if="tab === 'roast'" class="simon-body">
-        <label class="simon-label" for="simon-roast-input">{{ t.roast.inputLabel }}</label>
-        <textarea id="simon-roast-input" v-model="roastInput" rows="5" :placeholder="t.roast.placeholder" :maxlength="MAX_PROMPT_CHARS"></textarea>
-        <div class="simon-row">
-          <span class="simon-label">{{ t.roast.heat }}</span>
-          <div class="simon-heat">
-            <button
-              v-for="h in heats"
-              :key="h"
-              type="button"
-              :class="['heat-' + h, { active: heat === h }]"
-              @click="heat = h"
-            >{{ t.roast.heats[h] }}</button>
+      <div v-if="result && !loading" class="simon-result">
+        <div class="simon-scores">
+          <div class="score">
+            <span>{{ t.roast.before }}</span>
+            <strong :style="{ color: scoreColor(result.score) }">{{ shownBefore }}</strong>
           </div>
-          <button class="simon-primary" type="button" :disabled="loading" @click="runRoast">
-            {{ result ? t.roast.retry : t.roast.submit }}
-          </button>
-        </div>
-        <p class="simon-note">{{ t.roast.note }}</p>
-
-        <p v-if="loading" class="simon-loading">{{ loadingLine }}</p>
-        <p v-if="error" class="simon-error">{{ error }}</p>
-
-        <div v-if="result && !loading" class="simon-result">
-          <div class="simon-scores">
-            <div class="score">
-              <span>{{ t.roast.before }}</span>
-              <strong :style="{ color: scoreColor(result.score) }">{{ shownBefore }}</strong>
-            </div>
-            <div class="arrow">→</div>
-            <div class="score">
-              <span>{{ t.roast.after }}</span>
-              <strong :style="{ color: scoreColor(result.improvedScore) }">{{ shownAfter }}</strong>
-            </div>
-          </div>
-          <p v-if="result.nickname || result.rank" class="simon-badge">
-            <span v-if="result.nickname">{{ t.roast.nickname }}：{{ result.nickname }}</span>
-            <span v-if="result.rank">{{ result.rank }}</span>
-          </p>
-          <blockquote class="simon-roast">{{ result.roast }}</blockquote>
-          <div v-if="result.issues.length" class="simon-block">
-            <h3>{{ t.roast.issues }}</h3>
-            <ol><li v-for="(issue, i) in result.issues" :key="i">{{ issue }}</li></ol>
-          </div>
-          <div class="simon-block">
-            <h3>{{ t.roast.improved }}</h3>
-            <pre class="simon-pre">{{ result.improvedPrompt }}</pre>
-          </div>
-          <p v-if="result.comeback" class="simon-comeback">{{ t.roast.comeback }}：{{ result.comeback }}</p>
-          <div class="simon-row">
-            <button class="simon-secondary" type="button" @click="copy(result.improvedPrompt, 'roast')">
-              {{ copied === 'roast' ? t.roast.copied : t.roast.copy }}
-            </button>
-            <button class="simon-primary" type="button" @click="downloadCard">{{ t.roast.card }}</button>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="score">
+            <span>{{ t.roast.after }}</span>
+            <strong :style="{ color: scoreColor(result.improvedScore) }">{{ shownAfter }}</strong>
           </div>
         </div>
-      </section>
-
-      <!-- Taiwan wording check -->
-      <section v-else-if="tab === 'taiwan'" class="simon-body">
-        <p class="simon-note">{{ t.taiwan.intro }}</p>
-        <textarea v-model="twInput" rows="6" :placeholder="t.taiwan.placeholder"></textarea>
-        <div class="simon-row">
-          <button class="simon-primary" type="button" :disabled="twLoading || !twInput.trim()" @click="runTaiwan">
-            {{ twLoading ? t.taiwan.loading : t.taiwan.submit }}
-          </button>
-        </div>
-        <div v-if="twResult" class="simon-result">
-          <p class="simon-badge">
-            <span>{{ twResult.changes ? format(t.taiwan.found, { n: twResult.changes }) : t.taiwan.none }}</span>
-          </p>
-          <h3>{{ t.taiwan.result }}</h3>
-          <div class="simon-pre simon-diff">
-            <template v-for="(part, i) in twResult.parts" :key="i">
-              <mark
-                v-if="part.changed"
-                :class="{ ambiguous: part.ambiguous }"
-                :title="part.removed ? part.removed + ' → ' + part.value : part.value"
-              >{{ part.value }}</mark>
-              <template v-else>{{ part.value }}</template>
-            </template>
-          </div>
-          <p v-if="twResult.parts.some(p => p.ambiguous)" class="simon-note">{{ t.taiwan.hint }}</p>
-          <div class="simon-row">
-            <button class="simon-secondary" type="button" @click="copy(twResult.output, 'taiwan')">
-              {{ copied === 'taiwan' ? t.taiwan.copied : t.taiwan.copy }}
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- About -->
-      <section v-else class="simon-body simon-about">
-        <h3>{{ t.about.disclaimerTitle }}</h3>
-        <p>{{ t.about.disclaimer }}</p>
-        <h3>{{ t.about.privacyTitle }}</h3>
-        <p>{{ t.about.privacy }}</p>
-        <h3>{{ t.about.limitTitle }}</h3>
-        <p>{{ t.about.limit }}</p>
-        <h3>{{ t.about.sourceTitle }}</h3>
-        <p>{{ t.about.source }}</p>
-        <p class="simon-links">
-          <a :href="SOURCE_URL" target="_blank" rel="noopener">{{ t.about.sourceLink }}</a>
-          <a :href="UPSTREAM_URL" target="_blank" rel="noopener">{{ t.about.upstreamLink }}</a>
-          <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>
+        <p v-if="result.nickname || result.rank" class="simon-badge">
+          <span v-if="result.nickname">{{ t.roast.nickname }}：{{ result.nickname }}</span>
+          <span v-if="result.rank">{{ result.rank }}</span>
         </p>
-      </section>
-    </div>
-  </div>
-  <canvas ref="cardCanvas" class="simon-hidden-canvas" aria-hidden="true"></canvas>
-
-  <!-- Popup: every free model has been tried and none has quota -->
-  <div v-if="noQuotaOpen" class="simon-overlay simon-overlay--top" :class="{ 'is-dark': dark }" @click.self="noQuotaOpen = false">
-    <div class="simon-dialog simon-dialog--small" role="alertdialog" aria-modal="true" :aria-label="t.noQuota.title">
-      <div class="simon-body">
-        <h2 class="simon-quota-title">{{ t.noQuota.title }}</h2>
-        <p class="simon-quota-body">{{ t.noQuota.body }}</p>
+        <blockquote class="simon-roast">{{ result.roast }}</blockquote>
+        <div v-if="result.issues.length" class="simon-block">
+          <h3>{{ t.roast.issues }}</h3>
+          <ol><li v-for="(issue, i) in result.issues" :key="i">{{ issue }}</li></ol>
+        </div>
+        <div class="simon-block">
+          <h3 id="simon-improved-title">{{ t.roast.improved }}</h3>
+          <pre class="simon-pre" role="region" tabindex="0" aria-labelledby="simon-improved-title">{{ result.improvedPrompt }}</pre>
+        </div>
+        <p v-if="result.comeback" class="simon-comeback">{{ t.roast.comeback }}：{{ result.comeback }}</p>
         <div class="simon-row">
-          <button class="simon-primary" type="button" @click="noQuotaOpen = false">{{ t.noQuota.ok }}</button>
+          <button class="simon-secondary" type="button" @click="copy(result.improvedPrompt, 'roast')">
+            {{ copied === 'roast' ? t.roast.copied : t.roast.copy }}
+          </button>
+          <button class="simon-primary" type="button" @click="downloadCard">{{ t.roast.card }}</button>
         </div>
       </div>
+    </section>
+
+    <!-- Taiwan wording check -->
+    <section v-else-if="tab === 'taiwan'" id="simon-panel-taiwan" class="simon-body" role="tabpanel" aria-labelledby="simon-tab-taiwan">
+      <p id="simon-tw-intro" class="simon-note">{{ t.taiwan.intro }}</p>
+      <textarea v-model="twInput" rows="6" :placeholder="t.taiwan.placeholder" aria-labelledby="simon-tw-intro"></textarea>
+      <div class="simon-row">
+        <button class="simon-primary" type="button" :disabled="twLoading || !twInput.trim()" @click="runTaiwan">
+          {{ twLoading ? t.taiwan.loading : t.taiwan.submit }}
+        </button>
+      </div>
+      <div v-if="twResult" class="simon-result">
+        <p class="simon-badge" role="status">
+          <span>{{ twResult.changes ? format(t.taiwan.found, { n: twResult.changes }) : t.taiwan.none }}</span>
+        </p>
+        <h3 id="simon-tw-result-title">{{ t.taiwan.result }}</h3>
+        <div class="simon-pre simon-diff" role="region" tabindex="0" aria-labelledby="simon-tw-result-title">
+          <template v-for="(part, i) in twResult.parts" :key="i">
+            <mark
+              v-if="part.changed"
+              :class="{ ambiguous: part.ambiguous }"
+              :title="part.removed ? part.removed + ' → ' + part.value : part.value"
+            >{{ part.value }}</mark>
+            <template v-else>{{ part.value }}</template>
+          </template>
+        </div>
+        <p v-if="twResult.parts.some(p => p.ambiguous)" class="simon-note">{{ t.taiwan.hint }}</p>
+        <div class="simon-row">
+          <button class="simon-secondary" type="button" @click="copy(twResult.output, 'taiwan')">
+            {{ copied === 'taiwan' ? t.taiwan.copied : t.taiwan.copy }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section v-else id="simon-panel-about" class="simon-body simon-about" role="tabpanel" aria-labelledby="simon-tab-about">
+      <h3>{{ t.about.disclaimerTitle }}</h3>
+      <p>{{ t.about.disclaimer }}</p>
+      <h3>{{ t.about.privacyTitle }}</h3>
+      <p>{{ t.about.privacy }}</p>
+      <h3>{{ t.about.limitTitle }}</h3>
+      <p>{{ t.about.limit }}</p>
+      <h3>{{ t.about.sourceTitle }}</h3>
+      <p>{{ t.about.source }}</p>
+      <p class="simon-links">
+        <a :href="SOURCE_URL" target="_blank" rel="noopener">{{ t.about.sourceLink }}</a>
+        <a :href="UPSTREAM_URL" target="_blank" rel="noopener">{{ t.about.upstreamLink }}</a>
+        <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">AGPL-3.0</a>
+      </p>
+    </section>
+  </dialog>
+
+  <!-- Popup: every free model has been tried and none has quota -->
+  <dialog
+    ref="quotaDialog"
+    class="simon-dialog simon-dialog--small"
+    role="alertdialog"
+    closedby="any"
+    aria-labelledby="simon-quota-title"
+    aria-describedby="simon-quota-body"
+    @close="noQuotaOpen = false"
+    @click="lightDismiss"
+  >
+    <div class="simon-body">
+      <h2 id="simon-quota-title" class="simon-quota-title">{{ t.noQuota.title }}</h2>
+      <p id="simon-quota-body" class="simon-quota-body">{{ t.noQuota.body }}</p>
+      <div class="simon-row">
+        <button class="simon-primary" type="button" autofocus @click="noQuotaOpen = false">{{ t.noQuota.ok }}</button>
+      </div>
     </div>
-  </div>
+  </dialog>
 </template>
 
 <script setup lang="ts">
@@ -157,8 +173,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { i18n } from '@prompt-optimizer/ui'
 import { SIMON_MESSAGES, SOURCE_URL, UPSTREAM_URL, toSimonLocale } from './messages'
 import { MAX_PROMPT_CHARS, RoastError, roastPrompt, type Heat, type RoastResult } from './roast'
-import { checkTaiwanWording, type TaiwanCheckResult } from './taiwan'
-import { downloadCanvas, drawScoreCard } from './scoreCard'
+import type { TaiwanCheckResult } from './taiwan'
 import { NO_QUOTA_EVENT } from './quotaGuard'
 
 type TabKey = 'roast' | 'taiwan' | 'about'
@@ -168,16 +183,56 @@ const heats: Heat[] = ['gentle', 'normal', 'hell']
 const locale = computed(() => toSimonLocale(String(i18n.global.locale.value || 'en-US')))
 const t = computed(() => SIMON_MESSAGES[locale.value])
 
+// ---------- dialogs ----------
+const labDialog = ref<HTMLDialogElement | null>(null)
+const quotaDialog = ref<HTMLDialogElement | null>(null)
 const open = ref(false)
 const noQuotaOpen = ref(false)
+
+/** Keep a <dialog> in step with its open flag (showModal puts it in the top layer). */
+function bindDialog(flag: typeof open, el: typeof labDialog) {
+  watch(flag, (v) => {
+    const d = el.value
+    if (!d) return
+    if (v && !d.open) d.showModal()
+    else if (!v && d.open) d.close()
+  })
+}
+bindDialog(open, labDialog)
+bindDialog(noQuotaOpen, quotaDialog)
+
+/** Light-dismiss fallback for browsers without <dialog closedby> (Safari). */
+const supportsClosedBy = typeof HTMLDialogElement !== 'undefined' && 'closedBy' in HTMLDialogElement.prototype
+function lightDismiss(event: MouseEvent) {
+  if (supportsClosedBy) return
+  const d = event.currentTarget as HTMLDialogElement
+  if (event.target !== d) return
+  const r = d.getBoundingClientRect()
+  const inside = r.top <= event.clientY && event.clientY <= r.bottom && r.left <= event.clientX && event.clientX <= r.right
+  if (!inside) d.close()
+}
+
 function onNoQuota() {
-  syncDark()
   noQuotaOpen.value = true
 }
-const tab = ref<TabKey>('roast')
-const dark = ref(false)
 
-// Roast
+// ---------- tabs (arrow keys move between tabs) ----------
+const tab = ref<TabKey>('roast')
+function onTabKey(e: KeyboardEvent) {
+  const i = tabKeys.indexOf(tab.value)
+  const next =
+    e.key === 'ArrowRight' ? (i + 1) % tabKeys.length
+    : e.key === 'ArrowLeft' ? (i - 1 + tabKeys.length) % tabKeys.length
+    : e.key === 'Home' ? 0
+    : e.key === 'End' ? tabKeys.length - 1
+    : -1
+  if (next < 0) return
+  e.preventDefault()
+  tab.value = tabKeys[next]
+  document.getElementById(`simon-tab-${tabKeys[next]}`)?.focus()
+}
+
+// ---------- roast ----------
 const roastInput = ref('')
 const heat = ref<Heat>('hell')
 const loading = ref(false)
@@ -186,7 +241,6 @@ const error = ref('')
 const result = ref<RoastResult | null>(null)
 const shownBefore = ref(0)
 const shownAfter = ref(0)
-const cardCanvas = ref<HTMLCanvasElement | null>(null)
 let loadingTimer: ReturnType<typeof setInterval> | undefined
 
 const loadingLine = computed(() => {
@@ -201,13 +255,19 @@ function scoreColor(score: number): string {
 }
 
 function animateScores(r: RoastResult) {
+  // Respect reduced motion: show the final numbers at once.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    shownBefore.value = r.score
+    shownAfter.value = r.improvedScore
+    return
+  }
   shownBefore.value = 0
   shownAfter.value = 0
   const start = performance.now()
   const duration = 1200
   const step = (now: number) => {
     const p = Math.min(1, (now - start) / duration)
-    const eased = 1 - Math.pow(1 - p, 3)
+    const eased = 1 - (1 - p) ** 3
     shownBefore.value = Math.round(r.score * eased)
     shownAfter.value = Math.round(r.improvedScore * eased)
     if (p < 1) requestAnimationFrame(step)
@@ -237,13 +297,15 @@ async function runRoast() {
   }
 }
 
-function downloadCard() {
-  if (!result.value || !cardCanvas.value) return
-  drawScoreCard(cardCanvas.value, result.value, t.value, locale.value)
-  downloadCanvas(cardCanvas.value, `prompt-power-${result.value.score}-to-${result.value.improvedScore}.png`)
+async function downloadCard() {
+  if (!result.value) return
+  // The card renderer loads only when someone asks for a card.
+  const { renderScoreCard, downloadBlob } = await import('./scoreCard')
+  const blob = await renderScoreCard(result.value, t.value, locale.value)
+  if (blob) downloadBlob(blob, `prompt-power-${result.value.score}-to-${result.value.improvedScore}.png`)
 }
 
-// Taiwan wording
+// ---------- Taiwan wording ----------
 const twInput = ref('')
 const twLoading = ref(false)
 const twResult = ref<TaiwanCheckResult | null>(null)
@@ -251,6 +313,8 @@ const twResult = ref<TaiwanCheckResult | null>(null)
 async function runTaiwan() {
   twLoading.value = true
   try {
+    // OpenCC and the diff engine load only when the check is used.
+    const { checkTaiwanWording } = await import('./taiwan')
     twResult.value = await checkTaiwanWording(twInput.value)
   } finally {
     twLoading.value = false
@@ -261,42 +325,25 @@ function format(template: string, values: Record<string, string | number>): stri
   return template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ''))
 }
 
-// Shared
+// ---------- shared ----------
 const copied = ref<'' | 'roast' | 'taiwan'>('')
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
 async function copy(text: string, which: 'roast' | 'taiwan') {
   try {
     await navigator.clipboard.writeText(text)
     copied.value = which
-    setTimeout(() => (copied.value = ''), 1500)
+    clearTimeout(copiedTimer)
+    copiedTimer = setTimeout(() => (copied.value = ''), 1500)
   } catch {
     /* clipboard unavailable */
   }
 }
 
-function syncDark() {
-  dark.value = document.documentElement.classList.contains('dark')
-}
-let observer: MutationObserver | undefined
-function onKey(e: KeyboardEvent) {
-  if (e.key !== 'Escape') return
-  if (noQuotaOpen.value) noQuotaOpen.value = false
-  else open.value = false
-}
-onMounted(() => {
-  syncDark()
-  observer = new MutationObserver(syncDark)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-  window.addEventListener('keydown', onKey)
-  window.addEventListener(NO_QUOTA_EVENT, onNoQuota)
-})
+onMounted(() => window.addEventListener(NO_QUOTA_EVENT, onNoQuota))
 onBeforeUnmount(() => {
-  observer?.disconnect()
-  window.removeEventListener('keydown', onKey)
   window.removeEventListener(NO_QUOTA_EVENT, onNoQuota)
   clearInterval(loadingTimer)
-})
-watch(open, (v) => {
-  if (v) syncDark()
+  clearTimeout(copiedTimer)
 })
 </script>
 
@@ -333,10 +380,10 @@ watch(open, (v) => {
   height: 4px;
   border-radius: 4px;
   background: #e0483d;
-  transform: rotate(-1.5deg);
+  rotate: -1.5deg;
 }
 
-.simon-overlay {
+.simon-dialog {
   --bg: #ffffff;
   --fg: #17212b;
   --muted: #364152;
@@ -344,28 +391,15 @@ watch(open, (v) => {
   --soft: #f2f5f3;
   --red: #b42318;
   --green: #1f6b52;
-  position: fixed;
-  inset: 0;
-  z-index: 2100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(8px, 2vw, 24px);
-  background: rgba(23, 33, 43, 0.5);
-}
-.simon-overlay.is-dark {
-  --bg: #1c1f24;
-  --fg: #f1f3f5;
-  --muted: #c5ccd6;
-  --line: #3a414b;
-  --soft: #262a31;
-  --red: #f0776d;
-  --green: #5fc39b;
-}
-.simon-dialog {
-  width: min(820px, 100%);
-  max-height: min(92dvh, 100%);
+  --edge: clamp(8px, 2vw, 24px);
+  box-sizing: border-box;
+  width: min(820px, 100% - 2 * var(--edge));
+  max-width: none;
+  max-height: min(92dvh, 100dvh - 2 * var(--edge));
+  margin: auto;
+  padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   background: var(--bg);
   color: var(--fg);
   border-radius: 12px;
@@ -374,6 +408,11 @@ watch(open, (v) => {
   font-size: clamp(15px, 0.9rem + 0.2vw, 17px);
   line-height: 1.75;
   letter-spacing: 0.02em;
+}
+.simon-dialog::backdrop {
+  background: rgba(23, 33, 43, 0.5);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 .simon-head {
   display: flex;
@@ -469,6 +508,8 @@ textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 .simon-secondary { border: 1px solid var(--fg); background: var(--bg); color: var(--fg); }
 .simon-note { color: var(--muted); font-size: 15px; margin: 6px 0; }
 .simon-loading { font-weight: 700; color: var(--red); font-family: var(--ui-font-serif, serif); }
+/* The status line stays in the page (for screen readers) but takes no room while idle. */
+.simon-loading:empty { display: contents; }
 .simon-error { color: var(--red); font-weight: 700; }
 .simon-result { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px; }
 .simon-scores { display: flex; align-items: flex-end; justify-content: center; gap: clamp(16px, 5vw, 48px); }
@@ -511,7 +552,7 @@ textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 .simon-block li + li { margin-top: 4px; }
 .simon-pre {
   white-space: pre-wrap;
-  word-break: break-word;
+  overflow-wrap: anywhere;
   background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -520,18 +561,18 @@ textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
   line-height: 1.8;
   max-height: 340px;
   overflow: auto;
+  overscroll-behavior: contain;
   margin: 0;
   font-family: inherit;
 }
+.simon-pre:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
 .simon-comeback { color: var(--green); font-weight: 700; font-family: var(--ui-font-serif, serif); }
 .simon-diff mark { background: #cfe8db; color: inherit; border-radius: 3px; padding: 0 2px; }
 .simon-diff mark.ambiguous { background: #f6dfa8; }
 .simon-about p { margin: 0 0 10px; }
 .simon-links { display: flex; gap: 20px; flex-wrap: wrap; }
 .simon-links a { color: var(--green); font-weight: 700; text-underline-offset: 3px; }
-.simon-hidden-canvas { display: none; }
-.simon-overlay--top { z-index: 2200; }
-.simon-dialog--small { width: min(460px, 100%); }
+.simon-dialog--small { width: min(460px, 100% - 2 * var(--edge)); }
 .simon-quota-title {
   margin: 4px 0 8px;
   font-family: var(--ui-font-serif, serif);
@@ -545,5 +586,18 @@ textarea:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
   .simon-fab { left: 12px; bottom: 76px; padding: 8px 14px 10px; font-size: 15px; }
   .simon-primary { margin-left: 0; width: 100%; }
   .simon-dialog { border-radius: 10px; }
+}
+</style>
+
+<style>
+/* Dark theme follows the app's own switch (html.dark), no script needed. */
+html.dark .simon-dialog {
+  --bg: #1c1f24;
+  --fg: #f1f3f5;
+  --muted: #c5ccd6;
+  --line: #3a414b;
+  --soft: #262a31;
+  --red: #f0776d;
+  --green: #5fc39b;
 }
 </style>

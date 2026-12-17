@@ -147,9 +147,21 @@ export function drawScoreCard(canvas: HTMLCanvasElement, result: RoastResult, t:
   ctx.fillText(SITE_HOST, W / 2, H - 80)
 }
 
-export function downloadCanvas(canvas: HTMLCanvasElement, filename: string): void {
+/** Draws the card off-screen and returns it as a PNG blob (nothing is added to the page). */
+export async function renderScoreCard(result: RoastResult, t: SimonMessages, locale: SimonLocale): Promise<Blob | null> {
+  // Make sure the web fonts are ready so the card uses them instead of a fallback.
+  await document.fonts?.ready
+  const canvas = document.createElement('canvas')
+  drawScoreCard(canvas, result, t, locale)
+  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'))
+}
+
+export function downloadBlob(blob: Blob, filename: string): void {
+  const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.download = filename
-  link.href = canvas.toDataURL('image/png')
+  link.href = url
   link.click()
+  // Give the download a moment to start before releasing the memory.
+  setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
