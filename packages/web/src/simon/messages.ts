@@ -42,6 +42,7 @@ const zhTW = {
     rateLimited: '評審罵累了（次數已達上限），請稍後再來。',
     failed: '評審突然斷線，請稍後再試。',
     parseFailed: '評審講話太激動，內容沒辦法解析，請再試一次。',
+    noQuota: '目前所有免費模型都沒有額度，請之後再試。',
     note: '只嗆提示詞，不嗆人。內容不會被儲存。',
   },
   taiwan: {
@@ -67,6 +68,11 @@ const zhTW = {
     upstreamLink: '原始專案',
     limitTitle: '使用限制',
     limit: '免費模型有次數限制：每人每分鐘約 10 次、每天約 60 次，全站每天也有上限。尖峰時段可能較慢。',
+  },
+  noQuota: {
+    title: '目前沒有可用額度',
+    body: '所有免費模型都已經輪流試過，目前都沒有額度可以使用。請之後再試。',
+    ok: '我知道了',
   },
   cardTitle: '提示詞戰力鑑定書',
   cardFooter: '免費・不儲存・先被罵再變強',
@@ -100,6 +106,7 @@ const enUS: typeof zhTW = {
     rateLimited: 'The judge needs a break (limit reached). Please try again later.',
     failed: 'The judge lost connection. Please try again later.',
     parseFailed: 'The judge got too worked up to make sense. Please try again.',
+    noQuota: 'No free model has quota right now. Please try again later.',
     note: 'We roast prompts, never people. Nothing is stored.',
   },
   taiwan: {
@@ -125,6 +132,11 @@ const enUS: typeof zhTW = {
     upstreamLink: 'Original project',
     limitTitle: 'Limits',
     limit: 'Free models are rate limited: about 10 requests per minute and 60 per day per person, plus a daily cap for the whole site. Peak hours may be slower.',
+  },
+  noQuota: {
+    title: 'No quota available',
+    body: 'Every free model has been tried and none has quota left right now. Please try again later.',
+    ok: 'OK',
   },
   cardTitle: 'Prompt Power Certificate',
   cardFooter: 'Free · Nothing stored · Roasted to perfection',
@@ -158,6 +170,7 @@ const jaJP: typeof zhTW = {
     rateLimited: '審査員が疲れました（回数の上限に達しました）。しばらくしてからどうぞ。',
     failed: '審査員の接続が切れました。しばらくしてからお試しください。',
     parseFailed: '審査員が興奮しすぎて内容を読み取れませんでした。もう一度お試しください。',
+    noQuota: '現在すべての無料モデルの枠がありません。しばらくしてからお試しください。',
     note: '酷評するのはプロンプトだけ、人ではありません。内容は保存されません。',
   },
   taiwan: {
@@ -183,6 +196,11 @@ const jaJP: typeof zhTW = {
     upstreamLink: '元のプロジェクト',
     limitTitle: '利用制限',
     limit: '無料モデルには回数制限があります（1 人あたり毎分約 10 回、1 日約 60 回、サイト全体にも 1 日の上限あり）。混雑時は遅くなることがあります。',
+  },
+  noQuota: {
+    title: '利用できる枠がありません',
+    body: 'すべての無料モデルを順番に試しましたが、現在利用できる枠がありません。しばらくしてからもう一度お試しください。',
+    ok: 'OK',
   },
   cardTitle: 'プロンプト戦闘力鑑定書',
   cardFooter: '無料・保存なし・酷評で強くなる',

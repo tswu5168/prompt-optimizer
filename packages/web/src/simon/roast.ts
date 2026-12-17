@@ -18,7 +18,7 @@ export interface RoastResult {
 }
 
 export class RoastError extends Error {
-  constructor(public kind: 'rateLimited' | 'failed' | 'parseFailed' | 'tooLong') {
+  constructor(public kind: 'rateLimited' | 'failed' | 'parseFailed' | 'tooLong' | 'noQuota') {
     super(kind)
   }
 }
@@ -144,7 +144,7 @@ export async function roastPrompt(prompt: string, heat: Heat, locale: SimonLocal
   } catch {
     throw new RoastError('failed')
   }
-  if (res.status === 429) throw new RoastError('rateLimited')
+  if (res.status === 429) throw new RoastError(res.headers.get('x-simon-no-quota') === '1' ? 'noQuota' : 'rateLimited')
   if (res.status === 413) throw new RoastError('tooLong')
   if (!res.ok) throw new RoastError('failed')
 

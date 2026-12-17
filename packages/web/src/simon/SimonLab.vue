@@ -137,6 +137,19 @@
     </div>
   </div>
   <canvas ref="cardCanvas" class="simon-hidden-canvas" aria-hidden="true"></canvas>
+
+  <!-- Popup: every free model has been tried and none has quota -->
+  <div v-if="noQuotaOpen" class="simon-overlay simon-overlay--top" :class="{ 'is-dark': dark }" @click.self="noQuotaOpen = false">
+    <div class="simon-dialog simon-dialog--small" role="alertdialog" aria-modal="true" :aria-label="t.noQuota.title">
+      <div class="simon-body">
+        <h2 class="simon-quota-title">{{ t.noQuota.title }}</h2>
+        <p class="simon-quota-body">{{ t.noQuota.body }}</p>
+        <div class="simon-row">
+          <button class="simon-primary" type="button" @click="noQuotaOpen = false">{{ t.noQuota.ok }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -146,6 +159,7 @@ import { SIMON_MESSAGES, SOURCE_URL, UPSTREAM_URL, toSimonLocale } from './messa
 import { MAX_PROMPT_CHARS, RoastError, roastPrompt, type Heat, type RoastResult } from './roast'
 import { checkTaiwanWording, type TaiwanCheckResult } from './taiwan'
 import { downloadCanvas, drawScoreCard } from './scoreCard'
+import { NO_QUOTA_EVENT } from './quotaGuard'
 
 type TabKey = 'roast' | 'taiwan' | 'about'
 const tabKeys: TabKey[] = ['roast', 'taiwan', 'about']
@@ -155,6 +169,11 @@ const locale = computed(() => toSimonLocale(String(i18n.global.locale.value || '
 const t = computed(() => SIMON_MESSAGES[locale.value])
 
 const open = ref(false)
+const noQuotaOpen = ref(false)
+function onNoQuota() {
+  syncDark()
+  noQuotaOpen.value = true
+}
 const tab = ref<TabKey>('roast')
 const dark = ref(false)
 
@@ -259,17 +278,21 @@ function syncDark() {
 }
 let observer: MutationObserver | undefined
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') open.value = false
+  if (e.key !== 'Escape') return
+  if (noQuotaOpen.value) noQuotaOpen.value = false
+  else open.value = false
 }
 onMounted(() => {
   syncDark()
   observer = new MutationObserver(syncDark)
   observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
   window.addEventListener('keydown', onKey)
+  window.addEventListener(NO_QUOTA_EVENT, onNoQuota)
 })
 onBeforeUnmount(() => {
   observer?.disconnect()
   window.removeEventListener('keydown', onKey)
+  window.removeEventListener(NO_QUOTA_EVENT, onNoQuota)
   clearInterval(loadingTimer)
 })
 watch(open, (v) => {
@@ -462,6 +485,10 @@ textarea {
 .simon-links { display: flex; gap: 16px; flex-wrap: wrap; }
 .simon-links a { color: var(--accent); font-weight: 700; }
 .simon-hidden-canvas { display: none; }
+.simon-overlay--top { z-index: 2200; }
+.simon-dialog--small { width: min(420px, 100%); }
+.simon-quota-title { margin: 4px 0 8px; font-size: 20px; font-weight: 900; }
+.simon-quota-body { margin: 0 0 8px; line-height: 1.7; font-size: 15px; }
 @media (max-width: 600px) {
   .simon-fab { left: 12px; bottom: 12px; padding: 10px 16px; font-size: 14px; }
   .simon-scores .score strong { font-size: 48px; }

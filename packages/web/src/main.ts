@@ -19,6 +19,10 @@ import { createApp, watch } from 'vue'
 import { installI18nOnly, installPinia, i18n, router } from '@prompt-optimizer/ui'
 import '@prompt-optimizer/ui/dist/style.css'
 import App from './App.vue'
+import { installQuotaGuard } from './simon/quotaGuard'
+
+// Show a popup when every free model is out of quota (see src/simon/quotaGuard.ts).
+installQuotaGuard()
 
 const app = createApp(App)
 // 只安装i18n插件，语言初始化将在App.vue中服务准备好后进行
