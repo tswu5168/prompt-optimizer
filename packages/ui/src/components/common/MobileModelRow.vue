@@ -82,7 +82,7 @@ const theme = useThemeVars()
 }
 .mobile-model-row-subtitle {
   width: 100%;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
   white-space: nowrap;
   overflow: hidden;
@@ -106,7 +106,7 @@ const theme = useThemeVars()
   align-items: center;
   gap: 4px 8px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
 }
 .mobile-model-row-enabled { white-space: nowrap; }

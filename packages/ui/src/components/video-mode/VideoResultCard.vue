@@ -156,10 +156,10 @@ const download = async () => {
 <style scoped>
 .video-result-card { min-width: 0; min-height: 0; height: 100%; }
 .result-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-block: 8px; }
-.usage { font: inherit; font-size: 12px; color: v-bind('theme.textColor2'); font-variant-numeric: tabular-nums; }
+.usage { font: inherit; font-size: 13px; color: v-bind('theme.textColor2'); font-variant-numeric: tabular-nums; }
 button.usage { padding: 2px 0; background: none; border: 0; cursor: pointer; }
 .usage:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.result-meta, p { margin-block: 6px; font-size: 12px; overflow-wrap: anywhere; }
+.result-meta, p { margin-block: 6px; font-size: 13px; overflow-wrap: anywhere; }
 .result-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: v-bind('theme.textColor3'); }
 .task-elapsed { font-variant-numeric: tabular-nums; white-space: nowrap; }
 video { display: block; width: 100%; max-height: 50vh; object-fit: contain; background: #000; border-radius: v-bind('theme.borderRadius'); }

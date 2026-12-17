@@ -37,4 +37,8 @@ defineExpose<OptimizeWorkspaceHandle>({
   display: flex; flex-direction: column; flex: 0 0 auto; min-height: 0; overflow: visible;
 }
 .optimize-workspace-layout--compact .optimize-workspace-scroll { border-top: 1px solid var(--compact-border); padding-top: 8px; }
+/* 賽腦爺 edition: the result area takes the remaining phone height instead of leaving it blank. */
+.optimize-workspace-layout--compact .optimize-workspace-scroll { flex: 1 0 auto; }
+.optimize-workspace-layout--compact .optimize-workspace-scroll > :deep(*) { flex: 1 0 auto; }
+.optimize-workspace-layout--compact .optimize-original-scroll :deep(textarea) { min-height: 7.5em; }
 </style>

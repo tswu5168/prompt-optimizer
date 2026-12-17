@@ -467,7 +467,7 @@ defineExpose({
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 10px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .image-model-mobile-result {

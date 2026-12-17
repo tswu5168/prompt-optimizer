@@ -41,7 +41,7 @@ const summary = computed(() => props.entries.map(entry => `${entry.label} ${getR
 const fullSummary = computed(() => [summary.value, props.warning].filter(Boolean).join(' · '))
 </script>
 <style scoped>
-.compare-role-summary { min-width: 28px; max-width: 100%; font-size: 12px; height: 28px; padding: 0 4px; }
+.compare-role-summary { min-width: 28px; max-width: 100%; font-size: 13px; height: 28px; padding: 0 4px; }
 .compare-role-summary :deep(.n-button__content) { min-width: 0; overflow: hidden; }
 .compare-role-summary__text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .compare-role-summary__warning { flex: none; margin-left: 4px; }

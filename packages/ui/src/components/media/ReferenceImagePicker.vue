@@ -390,7 +390,7 @@ defineExpose({ triggerUpload })
   font-weight: 500;
 }
 .reference-image-picker__hint {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.45;
 }
 .hidden-input {
@@ -537,7 +537,7 @@ defineExpose({ triggerUpload })
 }
 .image-card__replace {
   flex-shrink: 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 .image-card__extra {
   width: 100%;

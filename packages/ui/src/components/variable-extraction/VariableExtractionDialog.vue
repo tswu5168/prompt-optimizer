@@ -39,13 +39,13 @@
           <NSpace vertical>
             <NRadio value="temporary">
               <span>{{ t('variableExtraction.temporaryVariable') }}</span>
-              <NText depth="3" :style="{ marginLeft: '8px', fontSize: '12px' }">
+              <NText depth="3" :style="{ marginLeft: '8px', fontSize: '13px' }">
                 {{ t('variableExtraction.temporaryVariableDesc') }}
               </NText>
             </NRadio>
             <NRadio value="global">
               <span>{{ t('variableExtraction.globalVariable') }}</span>
-              <NText depth="3" :style="{ marginLeft: '8px', fontSize: '12px' }">
+              <NText depth="3" :style="{ marginLeft: '8px', fontSize: '13px' }">
                 {{ t('variableExtraction.globalVariableDesc') }}
               </NText>
             </NRadio>

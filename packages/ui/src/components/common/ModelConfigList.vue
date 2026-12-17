@@ -194,7 +194,7 @@ const handleMobileAction = (action: string, model: ModelConfigListItem) => {
   flex-wrap: wrap;
   gap: 4px 10px;
   color: var(--compact-muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
 }
 

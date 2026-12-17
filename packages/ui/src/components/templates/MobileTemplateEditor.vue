@@ -121,7 +121,7 @@ const onMessageAction = (key: string | number, index: number) => {
   flex-direction: column;
   gap: 6px;
   min-width: 0;
-  font-size: 12px;
+  font-size: 13px;
 }
 .mobile-template-editor pre {
   white-space: pre-wrap;
@@ -138,7 +138,7 @@ const onMessageAction = (key: string | number, index: number) => {
   min-width: 0;
 }
 .mobile-template-role {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--compact-muted);
 }
@@ -148,7 +148,7 @@ const onMessageAction = (key: string | number, index: number) => {
   gap: 8px;
 }
 .mobile-template-options {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
   border-bottom: 1px solid var(--compact-border);
   padding-bottom: 10px;
@@ -172,6 +172,6 @@ const onMessageAction = (key: string | number, index: number) => {
 }
 .mobile-template-help {
   align-self: flex-start;
-  font-size: 12px;
+  font-size: 13px;
 }
 </style>

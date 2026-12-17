@@ -18,6 +18,7 @@
 import { createApp, watch } from 'vue'
 import { installI18nOnly, installPinia, i18n, router } from '@prompt-optimizer/ui'
 import '@prompt-optimizer/ui/dist/style.css'
+import './simon/theme.css'
 import App from './App.vue'
 import { installQuotaGuard } from './simon/quotaGuard'
 
@@ -47,7 +48,7 @@ if (typeof document !== 'undefined') {
   // Web-only browser chrome; no shared layout or theme rules are changed.
   const syncBrowserTheme = () => {
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
-      'content', document.documentElement.classList.contains('dark') ? '#18181c' : '#ffffff',
+      'content', document.documentElement.classList.contains('dark') ? '#18181c' : '#f2f5f3',
     )
   }
   syncBrowserTheme()

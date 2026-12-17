@@ -127,17 +127,17 @@ html.simon-has-ad .simon-fab { bottom: calc(var(--simon-ad-h) + 12px) !important
   gap: 8px;
   padding: 4px 8px;
   box-sizing: border-box;
-  background: #f6f3fa;
-  border-top: 1px solid #e7e3ee;
+  background: #e9eeeb;
+  border-top: 1px solid #7d8b84;
   overflow: hidden;
 }
-.simon-ad-dock.is-dark { background: #1c1a22; border-top-color: #34303d; }
+.simon-ad-dock.is-dark { background: #1c1f24; border-top-color: #3a414b; }
 .simon-ad-dock__label {
   position: absolute;
   left: 8px;
   top: 4px;
-  font-size: 11px;
-  color: #8a8595;
+  font-size: 13px;
+  color: #4a5568;
 }
 .simon-ad-dock__slot {
   display: block;
@@ -150,8 +150,8 @@ html.simon-has-ad .simon-fab { bottom: calc(var(--simon-ad-h) + 12px) !important
   top: 4px;
   border: none;
   background: transparent;
-  font-size: 11px;
-  color: #8a8595;
+  font-size: 13px;
+  color: #4a5568;
   text-decoration: underline;
   cursor: pointer;
 }

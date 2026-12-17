@@ -89,6 +89,6 @@ watch([key, revision], async ([selection], _, onCleanup) => {
 </script>
 
 <style scoped>
-.reference-model-switch { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 12px; }
+.reference-model-switch { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; font-size: 13px; }
 .model-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

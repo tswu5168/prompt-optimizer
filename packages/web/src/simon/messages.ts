@@ -17,7 +17,7 @@ export function toSimonLocale(locale: string): SimonLocale {
 
 const zhTW = {
   fab: '毒舌評審',
-  title: 'Simon 實驗室',
+  title: '賽腦爺批改室',
   subtitle: '先被罵，再變強。',
   tabs: { roast: '毒舌評審', taiwan: '台灣用語檢查', about: '關於本站' },
   roast: {
@@ -81,7 +81,7 @@ const zhTW = {
 
 const enUS: typeof zhTW = {
   fab: 'Roast My Prompt',
-  title: 'Simon Lab',
+  title: 'The Grading Desk',
   subtitle: 'Get roasted. Get better.',
   tabs: { roast: 'Prompt Roast', taiwan: 'Taiwan Wording Check', about: 'About' },
   roast: {
@@ -145,7 +145,7 @@ const enUS: typeof zhTW = {
 
 const jaJP: typeof zhTW = {
   fab: '辛口審査',
-  title: 'Simon ラボ',
+  title: '賽腦爺の添削室',
   subtitle: 'まず酷評、それから強くなる。',
   tabs: { roast: '辛口審査', taiwan: '台湾用語チェック', about: 'このサイトについて' },
   roast: {

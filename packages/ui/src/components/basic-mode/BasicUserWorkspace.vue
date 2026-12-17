@@ -1674,7 +1674,7 @@ defineExpose({
 }
 .basic-user-workspace:not(.compact-two-region) .test-area-top { gap: 6px; }
 .basic-user-workspace:not(.compact-two-region) .test-group-count { flex-shrink: 0; gap: 6px !important; }
-.basic-user-workspace:not(.compact-two-region) .test-area-label { font-size: 12px; }
+.basic-user-workspace:not(.compact-two-region) .test-area-label { font-size: 13px; }
 .basic-user-workspace:not(.compact-two-region) .test-group-count :deep(.n-radio-button) { padding: 0 9px; font-size: 13px; }
 .test-comparison-entry { flex: 1 1 0; min-width: 28px; }
 .test-global-actions { flex-shrink: 0; }

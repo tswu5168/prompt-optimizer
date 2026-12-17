@@ -190,7 +190,7 @@ const handleImageSubModeChange = (mode: ImageSubMode) => {
 
     .app-core-nav :deep(.nav-mode-selector .n-radio-button) {
         padding-inline: 5px;
-        font-size: 12px;
+        font-size: 13px;
     }
 }
 </style>

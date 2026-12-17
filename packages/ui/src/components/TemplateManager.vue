@@ -294,7 +294,7 @@
           <NSpace justify="space-between" align="center">
             <NText>
               {{ t('template.content') }}
-              <NText depth="3" style="font-size: 12px; margin-left: 8px;">
+              <NText depth="3" style="font-size: 13px; margin-left: 8px;">
                 {{ t('templateManager.simpleTemplateHint') }}
               </NText>
             </NText>
@@ -325,7 +325,7 @@
           <NSpace justify="space-between" align="center">
             <NText>
               {{ t('templateManager.messageTemplates') }}
-              <NText depth="3" style="font-size: 12px; margin-left: 8px;">
+              <NText depth="3" style="font-size: 13px; margin-left: 8px;">
                 {{ t('templateManager.advancedTemplateHint') }}
               </NText>
             </NText>
@@ -574,7 +574,7 @@
 
       <template #action>
         <NSpace justify="space-between" style="width: 100%;">
-          <NText depth="3" style="font-size: 12px;">
+          <NText depth="3" style="font-size: 13px;">
             {{ t('templateManager.characterCount', { count: fullscreenEditor.content.length }) }}
           </NText>
           <NSpace>

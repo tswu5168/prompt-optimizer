@@ -13,16 +13,19 @@
   --ui-radius-pill: 9999px;
 
   /* Typography */
-  --ui-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --ui-font-sans: "Noto Sans TC", "Noto Sans JP", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei UI", "Microsoft JhengHei", "Hiragino Sans", "Yu Gothic UI", -apple-system, "Segoe UI", sans-serif;
+  --ui-font-serif: "Noto Serif TC", "Noto Serif JP", "Noto Serif CJK TC", "PMingLiU", "Songti TC", serif;
   --ui-font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --ui-text-xs: 12px;
-  --ui-text-sm: 13px;
-  --ui-text-base: 14px;
-  --ui-text-md: 15px;
-  --ui-text-lg: 16px;
-  --ui-text-xl: 18px;
+  --ui-text-xs: 13px;
+  --ui-text-sm: clamp(13px, 0.78rem + 0.12vw, 14px);
+  --ui-text-base: clamp(14.5px, 0.85rem + 0.15vw, 16px);
+  --ui-text-md: clamp(15px, 0.9rem + 0.18vw, 17px);
+  --ui-text-lg: clamp(16px, 0.95rem + 0.25vw, 18.5px);
+  --ui-text-xl: clamp(18px, 1.05rem + 0.35vw, 21px);
 
   /* Spacing & Layout */
+  --ui-line-height: 1.7;
+  --ui-letter-spacing: 0.02em;
   --ui-space-1: 4px;
   --ui-space-2: 8px;
   --ui-space-3: 12px;
@@ -36,43 +39,43 @@
   --ui-duration-fast: 140ms;
   --ui-duration-base: 180ms;
 
-  /* Theme 1 — Light: Precision Paper (cool alabaster + crisp paper + airy indigo tint) */
-  --ui-bg: #f4f5f8;
+  /* Theme 1 — Light: 賽腦爺稿紙 (manuscript paper, ink text, grid green, correction red) */
+  --ui-bg: #f2f5f3;
   --ui-surface: #ffffff;
-  --ui-surface-subtle: #f8f9fc;
-  --ui-surface-well: #f2f4f8;
-  --ui-surface-muted: #eef0f6;
-  --ui-surface-hover: #e7eaf2;
-  --ui-surface-active: #dfe3ee;
+  --ui-surface-subtle: #f7f9f8;
+  --ui-surface-well: #f1f4f2;
+  --ui-surface-muted: #eaefec;
+  --ui-surface-hover: #e1e8e4;
+  --ui-surface-active: #d5dfd9;
 
   /* Borders & Dividers */
-  --ui-border: #e3e6ef;
-  --ui-border-strong: #cdd3e1;
-  --ui-divider: #eceff5;
+  --ui-border: #7d8b84; /* lines are dark ink-grey; cell and card fills stay light */
+  --ui-border-strong: #4a5568;
+  --ui-divider: #a9b6ae;
 
   /* Text Hierarchy */
-  --ui-text-1: #111420;
-  --ui-text-2: #475065;
-  --ui-text-3: #5d667b;
-  --ui-text-disabled: #8f98a8;
+  --ui-text-1: #17212b;
+  --ui-text-2: #364152;
+  --ui-text-3: #4a5568;
+  --ui-text-disabled: #7a8494;
 
   /* Brand & Airy Soft-Tinted Primary */
-  --ui-primary: #eef0fe;
-  --ui-primary-hover: #e2e6fd;
-  --ui-primary-pressed: #d5dbfb;
-  --ui-primary-border: #cbd1f8;
-  --ui-primary-fg: #3f35b8;
-  --ui-accent: #4c40d4;
-  --ui-accent-soft: #eef0fe;
-  --ui-accent-border: #cbd1f8;
-  --ui-focus-ring: 0 0 0 2px rgba(76, 64, 212, 0.16);
+  --ui-primary: #e6f1ec;
+  --ui-primary-hover: #d6e8df;
+  --ui-primary-pressed: #c3ddd0;
+  --ui-primary-border: #a9cdbb;
+  --ui-primary-fg: #18573f;
+  --ui-accent: #1f6b52;
+  --ui-accent-soft: #e6f1ec;
+  --ui-accent-border: #a9cdbb;
+  --ui-focus-ring: 0 0 0 2px rgba(31, 107, 82, 0.16);
 
   /* Status (WCAG AA compliant on light surfaces) */
   --ui-success: #047857;
   --ui-success-soft: #ecfdf3;
   --ui-warning: #a15407;
   --ui-warning-soft: #fffbeb;
-  --ui-error: #c81e1e;
+  --ui-error: #b42318;
   --ui-error-soft: #fef2f2;
   --ui-info: #1d4ed8;
   --ui-info-soft: #eff6ff;
@@ -85,8 +88,8 @@
   --ui-shadow-modal: 0 20px 48px rgba(15, 23, 42, 0.14), 0 4px 12px rgba(15, 23, 42, 0.06);
 
   /* Scrollbars */
-  --ui-scrollbar-thumb: rgba(17, 20, 32, 0.16);
-  --ui-scrollbar-thumb-hover: rgba(17, 20, 32, 0.30);
+  --ui-scrollbar-thumb: rgba(23, 33, 43, 0.16);
+  --ui-scrollbar-thumb-hover: rgba(23, 33, 43, 0.30);
 
   /* Compatibility aliases for tailwind.config.js */
   --color-primary: var(--ui-accent);

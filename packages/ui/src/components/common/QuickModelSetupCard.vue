@@ -614,7 +614,7 @@ const handleKeydown = (event: KeyboardEvent) => {
   font-weight: 650;
   line-height: 1.35;
   color: var(--ui-text-1);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
 }
 
 .quick-model-setup--compact .quick-model-setup__title {

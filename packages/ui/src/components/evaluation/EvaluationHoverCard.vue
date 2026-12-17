@@ -356,7 +356,7 @@ const handleApplyPatch = (operation: PatchOperation) => {
 }
 
 .meta-text {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .hover-card-loading {
@@ -420,7 +420,7 @@ const handleApplyPatch = (operation: PatchOperation) => {
 }
 
 .section-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
 }
 
@@ -440,7 +440,7 @@ const handleApplyPatch = (operation: PatchOperation) => {
 
 .dimension-label {
   min-width: 56px;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .dimension-progress {
@@ -450,18 +450,18 @@ const handleApplyPatch = (operation: PatchOperation) => {
 .dimension-score {
   min-width: 24px;
   text-align: right;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .patch-instruction {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   word-break: break-word;
   color: var(--ui-text-1);
 }
 
 .patch-diff-inline {
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .patch-apply-btn {

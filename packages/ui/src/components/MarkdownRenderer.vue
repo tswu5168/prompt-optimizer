@@ -269,7 +269,7 @@ onBeforeUnmount(() => { resetCodeButtons(); disposed = true; generation++; clien
 .markdown-content h1 {
   margin: var(--md-title-spacing, var(--ui-space-6) 0 var(--ui-space-3));
   font-size: calc(var(--ui-text-xl) * 1.3);
-  letter-spacing: -0.02em;
+  letter-spacing: 0.01em;
 }
 
 .markdown-content h2 {

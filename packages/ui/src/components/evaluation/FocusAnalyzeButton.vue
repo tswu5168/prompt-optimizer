@@ -348,6 +348,6 @@ const handleStart = () => {
 }
 
 .focus-hint {
-  font-size: 12px;
+  font-size: 13px;
 }
 </style>

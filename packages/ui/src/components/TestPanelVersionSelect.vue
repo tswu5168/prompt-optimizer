@@ -181,8 +181,8 @@ const handleUpdate = (nextValue: string | number | null) => {
   line-height: 1.55;
 }
 .source-hover-preview { min-width: 0; }
-.source-hover-preview__title { font-size: 12px; font-weight: 600; margin-bottom: 8px; }
-.source-hover-preview__meta { font-size: 12px; opacity: .7; margin-bottom: 6px; }
+.source-hover-preview__title { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+.source-hover-preview__meta { font-size: 13px; opacity: .7; margin-bottom: 6px; }
 .source-hover-preview__content { max-height: min(240px, 45vh); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; }
 .source-hover-preview__full { margin-top: 10px; }
 </style>

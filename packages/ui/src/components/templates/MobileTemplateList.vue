@@ -76,7 +76,7 @@ const onAction = (key: string | number, template: Template) => {
   gap: 8px;
 }
 .mobile-template-count {
-  font-size: 12px;
+  font-size: 13px;
   margin-top: 2px;
 }
 .mobile-template-row {
@@ -108,7 +108,7 @@ const onAction = (key: string | number, template: Template) => {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.6;
   color: var(--compact-muted);
   margin-top: 4px;
@@ -118,7 +118,7 @@ const onAction = (key: string | number, template: Template) => {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 6px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--compact-muted);
 }
 .mobile-template-meta strong {

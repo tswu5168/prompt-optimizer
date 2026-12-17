@@ -576,7 +576,7 @@ const deleteChain = async (chainId: string) => {
   font: inherit;
 }
 .mobile-history-row-meta {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
 }
 .mobile-history-row-meta strong {
@@ -595,7 +595,7 @@ const deleteChain = async (chainId: string) => {
 }
 .mobile-history-open time, .mobile-history-record-meta {
   color: var(--compact-muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 .mobile-history-row > :deep(.n-button) {
   margin-top: 4px;
@@ -613,7 +613,7 @@ const deleteChain = async (chainId: string) => {
 .mobile-history-original summary {
   cursor: pointer;
   color: var(--compact-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .mobile-history-content pre {
   white-space: pre-wrap;
@@ -635,7 +635,7 @@ const deleteChain = async (chainId: string) => {
 }
 .mobile-history-restore > span {
   min-width: 0;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
 }
 .mobile-history-restore > :deep(.n-button) {

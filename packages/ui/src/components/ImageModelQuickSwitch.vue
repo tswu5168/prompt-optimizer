@@ -289,12 +289,12 @@ watch(
 }
 
 .image-model-quick-switch__title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .image-model-quick-switch__hint {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
 }
 </style>

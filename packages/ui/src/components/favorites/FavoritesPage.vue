@@ -185,7 +185,7 @@ onBeforeUnmount(() => {
   font-size: var(--ui-text-xl);
   font-weight: 650;
   line-height: 1.35;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
 }
 
 .favorites-page-return {

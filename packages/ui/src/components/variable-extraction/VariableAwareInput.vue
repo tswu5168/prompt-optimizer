@@ -1083,7 +1083,7 @@ defineExpose({
     right: 10px;
     bottom: 6px;
     z-index: 1;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1;
     color: var(--n-text-color-3);
     pointer-events: none;

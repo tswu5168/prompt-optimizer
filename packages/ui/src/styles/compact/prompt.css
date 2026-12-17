@@ -48,7 +48,7 @@
   justify-content: space-between;
   align-items: center;
   color: var(--compact-muted);
-  font-size: 12px;
+  font-size: 13px;
   gap: 8px;
   flex-shrink: 0;
   padding: 0 2px;
@@ -67,7 +67,7 @@
 }
 
 .compact-iterate-reference summary {
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   color: var(--compact-muted);
 }

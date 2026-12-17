@@ -1023,12 +1023,12 @@ async function generate() {
 }
 
 .video-clip-range__label {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
 }
 
 .video-clip-range__summary {
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 

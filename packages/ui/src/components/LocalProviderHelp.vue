@@ -73,7 +73,7 @@ async function copyCommand() {
 </script>
 
 <style scoped>
-.local-provider-help { margin-top: 6px; font-size: 12px; }
+.local-provider-help { margin-top: 6px; font-size: 13px; }
 summary { cursor: pointer; color: var(--n-text-color); width: fit-content; }
 .local-provider-help__body { padding: 6px 0; line-height: 1.6; }
 p { margin: 6px 0; }

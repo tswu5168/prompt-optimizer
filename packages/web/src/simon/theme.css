@@ -1,0 +1,146 @@
+/*
+ * 賽腦爺 提示詞最佳話 — reading layer on top of the shared design tokens.
+ * Palette and type scale live in packages/ui/src/styles/tokens.css (light theme).
+ * This file only sets reading rhythm: line height, tracking, paragraph spacing,
+ * the serif voice for the brand, and fluid sizing.
+ */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-base);
+  line-height: var(--ui-line-height, 1.7);
+  letter-spacing: var(--ui-letter-spacing, 0.02em);
+  color: var(--ui-text-1);
+  background: var(--ui-bg);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* Latin text reads better without extra tracking. */
+html[lang="en"] body {
+  letter-spacing: 0;
+}
+
+/* Inputs and editors: the prompt is the work, give it room. */
+textarea,
+.n-input__textarea-el,
+.n-input .n-input__textarea-mirror,
+.cm-content,
+.cm-line {
+  line-height: 1.75 !important;
+  letter-spacing: var(--ui-letter-spacing, 0.02em);
+}
+
+.n-input__placeholder,
+textarea::placeholder,
+input::placeholder {
+  color: var(--ui-text-3) !important;
+  opacity: 1;
+}
+
+/* AI output: real paragraphs with air between them. */
+.markdown-content {
+  font-size: var(--ui-text-md);
+  line-height: 1.8;
+}
+.markdown-content p {
+  margin: 0 0 0.85em;
+}
+.markdown-content li + li {
+  margin-top: 0.3em;
+}
+.markdown-content :is(h1, h2, h3) {
+  font-family: var(--ui-font-serif);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--ui-text-1);
+}
+
+/* The brand speaks in the teacher's serif. */
+.theme-title {
+  font-family: var(--ui-font-serif) !important;
+  font-weight: 900 !important;
+  font-size: var(--ui-text-xl) !important;
+  letter-spacing: 0.06em !important;
+  color: var(--ui-text-1) !important;
+}
+
+/* Panel titles: solid ink, not grey. */
+.ui-panel-title,
+.n-card-header__main {
+  color: var(--ui-text-1);
+  font-weight: 700;
+}
+
+/* Tables: dark lines, light cells. */
+table,
+.markdown-content table,
+.markdown-content th,
+.markdown-content td,
+.n-table,
+.n-table th,
+.n-table td,
+.n-data-table-th,
+.n-data-table-td {
+  border-color: var(--ui-border-strong) !important;
+}
+.markdown-content th,
+.n-table th,
+.n-data-table-th {
+  background: var(--ui-surface-subtle) !important;
+  color: var(--ui-text-1) !important;
+  font-weight: 700;
+}
+.markdown-content td,
+.n-table td,
+.n-data-table-td {
+  background: var(--ui-surface) !important;
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+/* Empty test columns: the hint is the next step, so make it readable. */
+.n-empty__description,
+.studio-empty-state__description {
+  font-size: var(--ui-text-md) !important;
+  color: var(--ui-text-2) !important;
+  line-height: 1.75 !important;
+  max-width: min(30em, 92%) !important;
+}
+.studio-empty-state__title {
+  font-size: var(--ui-text-lg) !important;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Phones: the result card fills the space under the prompt instead of leaving it blank. */
+.optimize-workspace-layout--compact .optimize-workspace-scroll > .compact-result-card {
+  flex: 1 0 auto !important;
+}
+.optimize-workspace-layout--compact .compact-result-card > .n-card-content {
+  display: flex !important;
+  flex-direction: column;
+}
+.optimize-workspace-layout--compact .compact-result-card .compact-shared-prompt {
+  flex: 1 0 auto !important;
+}
+.optimize-workspace-layout--compact .compact-result-card .output-display-core {
+  flex: 1 0 auto !important;
+}

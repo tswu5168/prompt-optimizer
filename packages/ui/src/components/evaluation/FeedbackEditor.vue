@@ -174,7 +174,7 @@ const handleSubmit = () => {
 }
 
 .feedback-hint {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .feedback-actions {

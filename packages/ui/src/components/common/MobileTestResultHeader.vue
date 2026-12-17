@@ -42,9 +42,9 @@ const promptTitle = computed(() => t(props.variant.hasPromptSnapshot ? 'workspac
 .mobile-result-header { position: sticky; top: 0; z-index: 3; padding: 0 4px; background: var(--compact-paper); border-bottom: 1px solid var(--compact-border); }
 .mobile-result-heading { display: flex; align-items: center; gap: 6px; min-height: 34px; font-size: 13px; }
 .mobile-result-heading strong { font-size: 15px; }
-.mobile-result-source { color: var(--compact-ink); font-size: 12px; }
+.mobile-result-source { color: var(--compact-ink); font-size: 13px; }
 .mobile-result-heading .n-button { flex-shrink: 0; min-width: 34px; min-height: 34px; }
-.mobile-result-prompt { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: stretch; justify-content: center; gap: 1px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--compact-muted); cursor: pointer; text-align: left; font: inherit; font-size: 11px; }
+.mobile-result-prompt { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: stretch; justify-content: center; gap: 1px; min-height: 44px; padding: 3px 0; border: 0; background: transparent; color: var(--compact-muted); cursor: pointer; text-align: left; font: inherit; font-size: 13px; }
 .mobile-result-prompt svg { flex-shrink: 0; }
 .mobile-result-prompt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mobile-result-prompt:focus-visible { outline: 2px solid #7295c3; outline-offset: 2px; }

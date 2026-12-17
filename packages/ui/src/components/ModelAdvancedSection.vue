@@ -344,7 +344,7 @@ function resolveMessageApi(): MessageApi {
 .advanced-inherited__content { flex: 1; min-width: 0; }
 .advanced-inherited__name, .advanced-inherited__value { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .advanced-inherited__name { font-size: 13px; }
-.advanced-inherited__value { font-size: 12px; }
+.advanced-inherited__value { font-size: 13px; }
 .advanced-custom__actions { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 8px; }
 .advanced-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .model-advanced-section--embedded :deep(.advanced-control) { min-width: 0; max-width: 100%; }

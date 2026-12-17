@@ -199,7 +199,7 @@ watch(() => props.modelKey, () => { advancedOpen.value = false })
 </script>
 
 <style scoped>
-.local-model-parameters__scope { color: var(--local-muted, inherit); font-size: 12px; }
+.local-model-parameters__scope { color: var(--local-muted, inherit); font-size: 13px; }
 .model-parameter-summary { white-space: nowrap; }
 .local-model-parameters { min-width: 0; }
 .local-model-parameters__quick { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 12px; margin-bottom: 8px; font-size: 13px; }

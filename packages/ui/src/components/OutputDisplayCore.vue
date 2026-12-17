@@ -1125,7 +1125,7 @@ defineExpose({ resetReasoningState, forceRefreshContent, forceExitEditing, getVi
 }
 
 .output-token-usage-pill {
-  font-size: 11px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
   color: var(--ui-text-2);
   opacity: 0.72;
@@ -1146,7 +1146,7 @@ defineExpose({ resetReasoningState, forceRefreshContent, forceExitEditing, getVi
   flex-direction: column;
   gap: 2px;
   min-width: 116px;
-  font-size: 12px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 

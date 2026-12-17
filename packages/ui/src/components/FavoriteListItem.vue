@@ -78,10 +78,10 @@
           </div>
           <div class="footer-right">
             <n-space size="small">
-              <n-text depth="3" style="font-size: 12px">
+              <n-text depth="3" style="font-size: 13px">
                 {{ formatDate(favorite.updatedAt) }}
               </n-text>
-              <n-text depth="3" style="font-size: 12px">
+              <n-text depth="3" style="font-size: 13px">
                 <template #icon>
                   <n-icon><Eye /></n-icon>
                 </template>

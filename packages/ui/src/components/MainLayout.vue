@@ -82,7 +82,7 @@ import { useResizeObserver } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 import { NButton, NLayout, NLayoutHeader, NLayoutContent, NFlex, NText } from 'naive-ui'
 import ToastUI from './Toast.vue'
-import logoImage from '../assets/logo.png'
+import logoImage from '../assets/simon-logo.svg'
 import AppPreviewImage from './media/AppPreviewImage.vue'
 import { openExternalUrl } from '../utils/open-external-url'
 import { i18n } from '../plugins/i18n'
@@ -95,8 +95,8 @@ const logoSrc = logoImage
 const createFallbackSvg = () => {
   const svg = `data:image/svg+xml,${encodeURIComponent(`
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-      <rect width="32" height="32" rx="6" fill="#3b82f6"/>
-      <text x="16" y="21" text-anchor="middle" fill="white" font-family="system-ui" font-size="14" font-weight="bold">P</text>
+      <rect width="32" height="32" rx="6" fill="#17212b"/>
+      <text x="16" y="21" text-anchor="middle" fill="white" font-family="system-ui" font-size="16" font-weight="bold">賽</text>
     </svg>
   `)}`
   return svg
@@ -133,7 +133,7 @@ const logoSize = computed(() => {
 })
 
 const openBrandWebsite = async () => {
-  await openExternalUrl('https://always200.com', { logPrefix: 'MainLayout' })
+  await openExternalUrl('https://simonsynapse.net', { logPrefix: 'MainLayout' })
 }
 </script>
 
@@ -319,7 +319,7 @@ const openBrandWebsite = async () => {
   font-size: var(--ui-text-md);
   font-weight: 650;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 

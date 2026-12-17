@@ -261,10 +261,10 @@ const handleConfirmSelection = async () => {
 .batch-example-group + .batch-example-group { border-block-start: 1px solid var(--n-divider-color); padding-block-start: 12px; }
 .batch-example-prompt { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 4.5em; overflow: auto; }
 .batch-example-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.batch-example-model { margin-inline-start: 8px; font-size: 12px; }
+.batch-example-model { margin-inline-start: 8px; font-size: 13px; }
 .batch-example-preview {
   padding-inline-start: 24px;
-  font-size: 12px;
+  font-size: 13px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   display: -webkit-box;
@@ -272,5 +272,5 @@ const handleConfirmSelection = async () => {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.batch-example-count { display: block; margin-top: 12px; font-size: 12px; }
+.batch-example-count { display: block; margin-top: 12px; font-size: 13px; }
 </style>

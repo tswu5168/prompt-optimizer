@@ -200,7 +200,7 @@ onUnmounted(() => {
 
 /* Pure Naive UI implementation - dropdown and hover styles handled by Naive UI */
 .select-hint {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--n-text-color-3);
 }
 

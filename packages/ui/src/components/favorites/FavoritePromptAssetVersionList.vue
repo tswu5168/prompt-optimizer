@@ -160,7 +160,7 @@ const formatVersionDate = (timestamp: number) => {
 }
 
 .favorite-prompt-asset-version-list__date {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .favorite-prompt-asset-version-list__preview {

@@ -64,7 +64,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 24px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
   padding: 20px 0 0;
   display: flex;
@@ -125,7 +125,7 @@
   justify-content: center;
   gap: 2px;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
   cursor: pointer;
   position: relative;
 }
@@ -261,7 +261,7 @@
 }
 
 .workspace-compact .compact-menu-preference-label {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
 }
 
@@ -298,7 +298,7 @@
 
 .workspace-compact .compact-mode-group > h3 {
   margin: 0 0 7px;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--compact-muted);
 }
@@ -382,7 +382,7 @@
   }
 
   .workspace-compact .compact-menu-preference-label {
-    font-size: 11px;
+    font-size: 13px;
   }
 
 }

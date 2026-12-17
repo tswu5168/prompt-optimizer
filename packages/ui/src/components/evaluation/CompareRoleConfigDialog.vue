@@ -793,7 +793,7 @@ function handleConfirm() {
   line-height: 1.45;
   min-width: 0;
   color: var(--ui-text-2);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .compare-role-config__slot-alert {

@@ -18,7 +18,7 @@
 }
 
 .compact-two-region .image-input-controls .image-input-label {
-  font-size: 12px !important;
+  font-size: 13px !important;
   color: var(--compact-muted);
   display: none;
 }
@@ -65,7 +65,7 @@
 .compact-two-region.image-multiimage-workspace .image-card__label {
   flex: 0 0 auto;
   min-width: 24px;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 

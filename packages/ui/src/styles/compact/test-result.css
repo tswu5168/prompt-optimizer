@@ -139,7 +139,7 @@
 
 .compact-two-region .test-config-scroll .test-settings-label {
   margin-bottom: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--compact-muted);
   display: none;
 }
@@ -287,7 +287,7 @@
 
 .compact-two-region .test-plan-actions .test-run-controls .n-button {
   padding: 0 10px;
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
   min-width: 84px;
 }
@@ -313,7 +313,7 @@
 
 .compact-two-region .test-answer-content .output-view-menu {
   padding: 0 4px;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .compact-two-region .test-answer-content .output-toolbar-actions {

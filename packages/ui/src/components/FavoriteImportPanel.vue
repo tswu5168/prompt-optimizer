@@ -525,7 +525,7 @@ const handleImportConfirm = async () => {
 }
 
 .favorite-import-panel--compact .favorite-import-panel__strategy-option > .n-text {
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.4;
 }
 

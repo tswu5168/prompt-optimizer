@@ -1,6 +1,6 @@
 <template>
   <NSpace v-if="available" align="center" :size="8" data-testid="model-network-status">
-    <NText v-if="lastTest" depth="3" style="font-size: 12px" role="status">
+    <NText v-if="lastTest" depth="3" style="font-size: 13px" role="status">
       {{ t('networkSettings.lastTest', { route: routeLabel }) }}
     </NText>
     <NButton v-if="lastTest" text size="tiny" @click="openSettings">{{ t('networkSettings.title') }}</NButton>

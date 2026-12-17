@@ -418,7 +418,7 @@ const acknowledge = async (run: VideoRun) => {
 .column-note, .column-picker { grid-column: 1 / -1; min-width: 0; }
 .column-note { font-size: var(--ui-text-xs); font-weight: 400; line-height: 1.4; overflow-wrap: anywhere; }
 .model-parameters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.parameters .n-text, .notice { font-size: 12px; }
+.parameters .n-text, .notice { font-size: 13px; }
 .notice { display: block; margin-top: 6px; }
 .column-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ui-space-1) var(--ui-space-2); align-items: center; }
 .folded-source { min-height: 32px; justify-content: start; font-size: 13px; }

@@ -47,4 +47,11 @@ const { t } = useI18n()
 .optimization-controls--compact .optimization-controls__actions { min-width: 0; }
 .optimization-controls--compact .optimization-controls__field :deep(.text-model-selector) { height: 44px; }
 .optimization-controls--compact .optimization-controls__actions :deep(.n-button) { min-width: 48px; height: 44px; padding: 0 10px; }
+/* 賽腦爺 edition: on narrow phones, selectors share one row and the actions get a full-width row. */
+@media (max-width: 520px) {
+  .optimization-controls--compact { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .optimization-controls--compact.optimization-controls--single { grid-template-columns: minmax(0, 1fr); }
+  .optimization-controls--compact .optimization-controls__actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+  .optimization-controls--compact .optimization-controls__actions :deep(.n-button) { flex: 1 1 0; font-size: 16px; }
+}
 </style>

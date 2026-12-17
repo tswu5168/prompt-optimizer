@@ -1969,7 +1969,7 @@ defineExpose({
 .variant-cell__support {
   display: block;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
 }
 .variant-cell__run { flex-shrink: 0; }

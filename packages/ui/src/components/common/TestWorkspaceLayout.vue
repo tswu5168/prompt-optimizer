@@ -112,11 +112,11 @@ const { t } = useI18n()
 .test-workspace-layout--compact .test-answer-content { margin-top: 10px; }
 .test-plan-heading { display: flex; align-items: center; justify-content: space-between; min-height: 36px; gap: 8px; font-size: 14px; }
 .test-plan-heading > strong { white-space: nowrap; }
-.test-config-toggle { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 6px; border: 0; border-radius: 8px; font: inherit; font-size: 12px; background: var(--compact-soft); color: var(--compact-ink); cursor: pointer; }
+.test-config-toggle { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 6px; border: 0; border-radius: 8px; font: inherit; font-size: 13px; background: var(--compact-soft); color: var(--compact-ink); cursor: pointer; }
 .test-config-toggle:focus-visible { outline: 2px solid #7295c3; outline-offset: 2px; }
-.test-config-summary { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--compact-muted); background: var(--compact-soft); border-radius: 8px; padding: 6px 8px; margin-top: 4px; font-size: 12px; }
+.test-config-summary { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--compact-muted); background: var(--compact-soft); border-radius: 8px; padding: 6px 8px; margin-top: 4px; font-size: 13px; }
 .test-plan-actions { display: flex; align-items: center; gap: 6px; min-width: 0; }
-.test-plan-options { position: relative; font-size: 12px; font-weight: 400; color: var(--compact-muted); }
+.test-plan-options { position: relative; font-size: 13px; font-weight: 400; color: var(--compact-muted); }
 .test-plan-options summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; padding: 0 6px; }
 .test-plan-options-content { position: absolute; right: 0; top: 100%; width: min(300px, 80vw); z-index: 5; padding: 16px; border: 1px solid var(--compact-border); border-radius: 12px; background: var(--compact-paper); box-shadow: 0 8px 24px #10182818; }
 </style>

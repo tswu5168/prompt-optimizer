@@ -1016,7 +1016,7 @@ defineExpose({
     border: 1px solid var(--ui-border);
     border-radius: var(--ui-radius-pill);
     background: var(--ui-surface-muted);
-    font-size: 11px;
+    font-size: 13px;
     line-height: 1;
     font-variant-numeric: tabular-nums;
     transition:
